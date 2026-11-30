@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill in the whole matrix &middot; KB8029</title>
+<!--
+  The fill-it-in exercise on its own page, with the two things that make it
+  bearable to do by hand: the substitution matrix in use, beside the grid, and
+  a calculator.
+
+  As with dp.html, there is almost nothing here. The matrix, the settings bar,
+  the substitution table and the calculator all come from js/dp-matrix.js, the
+  same file the book pages load. The panels are the `scoringTable` and
+  `calculator` options, which are off everywhere else.
+-->
+<script src="js/dp-matrix.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2933;
+         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; }
+  p.sub { color: #52606d; margin: 0 0 1.5em; }
+  p.foot { color: #52606d; font-size: 0.88em; margin-top: 2em; }
+  a { color: #0d6efd; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fill in the whole matrix</h1>
+  <p class="sub">Every cell, by hand, and then have it marked. This is the exercise worth doing
+  before the exam, and the two panels beside the grid are there so that what you practise is the
+  recurrence rather than mental arithmetic: the substitution matrix being scored with is on the
+  page, and so is a calculator.</p>
+  <div id="dp"></div>
+  <p class="foot"><strong>How to work it.</strong> The border row and column are filled in for you,
+  because they are the definition rather than the method. Go left to right, top to bottom: a cell
+  needs only the three cells above it and to its left. Click into a cell and the pair of residues
+  it concerns lights up in the substitution matrix, so there is no hunting for the row. The
+  calculator takes the keyboard as well as the mouse once you have clicked on it, and
+  <em>Put it in the cell</em> writes its answer into the cell you were last in. Each number
+  is marked as you enter it &mdash; green if it is right, red if it is not &mdash; a moment after you
+  stop typing, so that a cell is not judged half-written. <em>Check the matrix</em> gives the tally
+  and says how many cells are still empty.</p>
+  <p class="foot"><strong>Then trace it back.</strong> When every cell is right, the alignment
+  appears and with it a button for the second half of the exercise: stepping the traceback from the
+  last cell to the first, choosing for yourself where there is a tie. It is reachable only from a
+  correct matrix, because it draws the finished grid, and offering it any earlier would be the
+  button this page deliberately does not have. There is nothing here that fills the grid in for
+  you: check as often as you like, but the numbers come from you.
+  <a href="dp.html">The other page</a> will show them if you are stuck.</p>
+  <p class="foot"><strong>The settings are not decoration.</strong> <em>New pair</em> gives a fresh
+  exercise of the length you ask for, which is the point of the page: a matrix you have already
+  seen the answer to teaches nothing the second time. Changing the gap cost with a filled matrix on
+  screen shows which alignment survives it and which was an artefact of the penalty. Switching
+  Scoring between BLOSUM62 and plain match/mismatch changes the panel beside the grid too, because
+  it always shows the scores actually in use.</p>
+  <p class="foot">The gap cost here is linear, charged per gap position; real programs use an affine
+  penalty that charges more to open a gap than to extend one, which
+  <a href="session04.html#sec-s04-gaps">Session 4</a> explains and this page cannot show. Nothing
+  you type leaves the tab: this is a static file, and there is no server to send a sequence to. See
+  also <a href="dp.html">the same matrix with all its modes</a>,
+  <a href="blast.html">how BLAST works</a> and <a href="hmm.html">profile HMMs</a>.</p>
+</main>
+<script>
+renderDP("dp", {
+  controls: true,
+  mode: "fill",
+  scoringTable: true,
+  calculator: true,
+  // BLOSUM62 by default: a substitution matrix on the page is only worth the
+  // space when there is something in it to look up, and the lecture's pair is
+  // short enough that twenty-five cells is a reasonable amount of hand work.
+  // Gap -4 rather than -8, because -8 makes every gap too expensive to use and
+  // the traceback comes out a straight diagonal.
+  a: "AWGHE", b: "AWHEA", scoring: "blosum62", gap: -4,
+  // No "Reveal the answers" here. This page is meant to be worked, and a
+  // button that fills the grid for you is the one thing that would stop it
+  // being worked. dp.html keeps it, because that page is for playing with.
+  reveal: false,
+  liveCheck: true,      // mark each number as it is entered
+  tracebackStep: true   // and offer the traceback once the grid is right
+});
+</script>
+</body>
+</html>

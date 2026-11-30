@@ -91,7 +91,18 @@ function dpDefaults(cfg) {
     chooseAlignment: false,
     caption: null,
     controls: false,   // show the settings bar above the matrix
-    modes: null        // several modes with a switcher, e.g. ["step","guess","fill"]
+    modes: null,       // several modes with a switcher, e.g. ["step","guess","fill"]
+    // Two side panels, for the page where the whole matrix is filled by hand.
+    // Off everywhere else: with both off the DOM is exactly what it was, which
+    // the Session 4 slide screenshots depend on.
+    scoringTable: false,  // the substitution matrix actually in use, beside the grid
+    calculator: false,    // a four-function calculator, so the arithmetic is not in the head
+    // "Reveal the answers" is right for a page someone is playing with and
+    // wrong for an exercise that counts, so it is a switch rather than a rule.
+    // It governs "Fill it in" only; "Guess a cell" keeps its own "Show me".
+    reveal: true,
+    liveCheck: false,     // mark each cell as it is typed, rather than only on demand
+    tracebackStep: false  // offer the traceback once the matrix is right
   }, cfg || {});
   c.a = String(c.a).toUpperCase().replace(/[^A-Z*]/g, "");
   c.b = String(c.b).toUpperCase().replace(/[^A-Z*]/g, "");
@@ -288,6 +299,38 @@ function dpStyle() {
     .dpm .dpm-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .dpm .dpm-ask input[type=number] { width: 5.5em; padding: 5px 8px; border: 1px solid rgba(0,0,0,0.25);
       border-radius: 6px; font: inherit; background: transparent; color: inherit; }
+    /* The matrix and its two helpers side by side, stacking on a narrow screen. */
+    .dpm .dpm-withaside { display: flex; flex-wrap: wrap; gap: 1.1em 1.6em; align-items: flex-start; }
+    .dpm .dpm-withaside .dpm-body { flex: 1 1 22rem; min-width: 0; }
+    .dpm .dpm-aside { flex: 0 1 17rem; display: flex; flex-direction: column; gap: 1em; }
+    .dpm .dpm-panel { border: 1px solid rgba(0,0,0,0.14); border-radius: 8px; padding: 0.7em 0.8em 0.8em;
+      background: rgba(0,0,0,0.02); }
+    .dpm .dpm-panel h5 { margin: 0 0 0.45em; font-size: 0.86em; font-weight: 600; letter-spacing: 0.01em; }
+    .dpm .dpm-panel .dpm-note { margin: 0.5em 0 0; font-size: 0.78em; color: rgba(0,0,0,0.6); }
+    /* The substitution matrix is a reference table, not a working grid, so it
+       is small enough that twenty residues still fit beside the matrix. */
+    .dpm .dpm-subm table { margin: 0; }
+    .dpm .dpm-subm td, .dpm .dpm-subm th { width: auto; height: auto; min-width: 1.7em;
+      padding: 2px 4px; font-size: 0.86em; line-height: 1.4; }
+    .dpm .dpm-subm.dpm-subm-all td, .dpm .dpm-subm.dpm-subm-all th { min-width: 1.4em;
+      padding: 1px 2px; font-size: 0.72em; line-height: 1.3; }
+    .dpm .dpm-subm td.dpm-sub-hit { background: #0d6efd; color: #fff; font-weight: 600; }
+    .dpm .dpm-subm th.dpm-sub-hit { background: #cfe2ff; font-weight: 700; }
+    .dpm .dpm-subm .dpm-scroll { max-height: 19em; overflow: auto; }
+    .dpm .dpm-gapline { margin: 0.5em 0 0; font-size: 0.8em; }
+    .dpm .dpm-calc-screen { font-variant-numeric: tabular-nums; font-size: 1.15em; text-align: right;
+      padding: 0.3em 0.45em; border: 1px solid rgba(0,0,0,0.18); border-radius: 6px; background: #fff;
+      overflow-x: auto; white-space: nowrap; min-height: 1.6em; }
+    .dpm .dpm-calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .dpm .dpm-calc-keys button { padding: 7px 0; font-size: 0.95em; background: rgba(0,0,0,0.06); color: inherit; }
+    .dpm .dpm-calc-keys button:hover { background: rgba(0,0,0,0.13); }
+    .dpm .dpm-calc-keys button.dpm-op { background: rgba(13,110,253,0.12); }
+    .dpm .dpm-calc-keys button.dpm-op:hover { background: rgba(13,110,253,0.22); }
+    .dpm .dpm-calc-keys button.dpm-eq { background: #0d6efd; color: #fff; }
+    .dpm .dpm-calc-keys button.dpm-eq:hover { background: #0b5ed7; }
+    .dpm .dpm-calc-keys button.dpm-wide { grid-column: span 2; }
+    .dpm .dpm-calc .dpm-use { width: 100%; margin-top: 6px; font-size: 0.86em; }
+    .dpm .dpm-calc:focus-within { outline: 2px solid rgba(13,110,253,0.35); outline-offset: 3px; border-radius: 8px; }
   `;
   document.head.appendChild(style);
 }
@@ -428,6 +471,225 @@ function dpAlignmentBox(cfg, dp, tb = dpTraceback(cfg, dp), complete = true) {
   return { box: box, tb: tb };
 }
 
+// ------------------------------------------------------- the two side panels
+
+const DP_PROTEIN_ORDER = "ACDEFGHIKLMNPQRSTVWY";
+
+// Which letters the table should show. The two sequences are what the student
+// needs; the whole alphabet is one click away, because a student who only ever
+// sees five residues of BLOSUM62 learns that it is a lookup and not that it is
+// a model of which substitutions are tolerated.
+function dpPanelLetters(cfg, all) {
+  if (all) {
+    const order = dpGuessAlphabet(cfg) === "dna" ? "ACGT" : DP_PROTEIN_ORDER;
+    return order.split("");
+  }
+  const seen = {};
+  (cfg.a + cfg.b).split("").forEach(function (c) { seen[c] = true; });
+  const order = dpGuessAlphabet(cfg) === "dna" ? "ACGT" : DP_PROTEIN_ORDER;
+  const known = order.split("").filter(function (c) { return seen[c]; });
+  const rest = Object.keys(seen).filter(function (c) { return order.indexOf(c) < 0; }).sort();
+  return known.concat(rest);
+}
+
+// The substitution matrix this run is actually scoring with: BLOSUM62 when
+// that is selected, and the match/mismatch grid when it is not, so the panel
+// never disagrees with the matrix beside it. Returns a `highlight` that marks
+// one pair, which is how focusing a cell answers "what do these two score?"
+// without the student hunting for the row.
+function dpScoringPanel(cfg) {
+  const score = dpScorer(cfg);
+  const el = dpEl("div", "dpm-panel dpm-subm");
+  const head = dpEl("h5", null, cfg.scoring === "blosum62" ? "BLOSUM62" : "Match and mismatch");
+  el.appendChild(head);
+  const host = dpEl("div");
+  el.appendChild(host);
+
+  const gap = dpEl("p", "dpm-gapline");
+  gap.innerHTML = "Gap <strong>" + dpSigned(cfg.gap) + "</strong> per position.";
+  el.appendChild(gap);
+
+  let all = false;
+  const toggle = dpEl("button", "dpm-secondary", "Show every residue");
+  toggle.style.fontSize = "0.8em";
+  toggle.style.padding = "4px 10px";
+  toggle.style.marginTop = "6px";
+
+  let cells = {};
+  function build() {
+    const letters = dpPanelLetters(cfg, all);
+    cells = {};
+    host.textContent = "";
+    const table = dpEl("table");
+    const hr = dpEl("tr");
+    hr.appendChild(dpEl("th", null, ""));
+    letters.forEach(function (c) {
+      const th = dpEl("th", null, c);
+      th.scope = "col";
+      th.dataset.col = c;
+      hr.appendChild(th);
+    });
+    table.appendChild(hr);
+    letters.forEach(function (x) {
+      const tr = dpEl("tr");
+      const th = dpEl("th", null, x);
+      th.scope = "row";
+      th.dataset.row = x;
+      tr.appendChild(th);
+      cells[x] = {};
+      letters.forEach(function (y) {
+        const td = dpEl("td", null, dpNum(score(x, y)));
+        cells[x][y] = td;
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
+    });
+    const scroll = dpEl("div", "dpm-scroll");
+    scroll.appendChild(table);
+    host.appendChild(scroll);
+  }
+  build();
+
+  // Only worth offering when it would actually show more than is there.
+  if (dpPanelLetters(cfg, true).length > dpPanelLetters(cfg, false).length) {
+    toggle.onclick = function () {
+      all = !all;
+      toggle.textContent = all ? "Only these sequences" : "Show every residue";
+      el.classList.toggle("dpm-subm-all", all);
+      build();
+    };
+    el.appendChild(toggle);
+  }
+
+  function clear() {
+    host.querySelectorAll(".dpm-sub-hit").forEach(function (n) { n.classList.remove("dpm-sub-hit"); });
+  }
+
+  return {
+    el: el,
+    // `x` is the row residue (sequence A), `y` the column residue (sequence B).
+    highlight: function (x, y) {
+      clear();
+      if (!x || !y) return;
+      const td = cells[x] && cells[x][y];
+      if (!td) return;
+      td.classList.add("dpm-sub-hit");
+      const rowTh = host.querySelector('th[data-row="' + x + '"]');
+      const colTh = host.querySelector('th[data-col="' + y + '"]');
+      if (rowTh) rowTh.classList.add("dpm-sub-hit");
+      if (colTh) colTh.classList.add("dpm-sub-hit");
+      if (td.scrollIntoView) td.scrollIntoView({ block: "nearest", inline: "nearest" });
+    },
+    clear: clear
+  };
+}
+
+// A four-function calculator. Deliberately not an expression parser: the sums
+// here are two small integers at a time, and a calculator that behaves like
+// every other calculator is one less thing to explain. `onUse` receives the
+// displayed value when the student presses the button under the keys.
+function dpCalculator(onUse) {
+  const el = dpEl("div", "dpm-panel dpm-calc");
+  el.tabIndex = 0;
+  el.appendChild(dpEl("h5", null, "Calculator"));
+  const screen = dpEl("div", "dpm-calc-screen", "0");
+  screen.setAttribute("role", "status");
+  screen.setAttribute("aria-live", "polite");
+  el.appendChild(screen);
+
+  let acc = null;      // the left operand, once an operator is pending
+  let op = null;       // the pending operator
+  let entry = "0";     // what the screen shows
+  let typing = false;  // has anything been keyed since the last operator?
+
+  function show() { screen.textContent = entry.replace(/-/g, "−"); }
+  function value() { return parseFloat(entry); }
+  function fmt(v) {
+    if (!isFinite(v)) return "0";
+    return String(Math.round(v * 1e6) / 1e6);
+  }
+
+  function digit(d) {
+    if (!typing) { entry = d === "." ? "0." : d; typing = true; }
+    else if (d === ".") { if (entry.indexOf(".") < 0) entry += "."; }
+    else entry = entry === "0" ? d : entry + d;
+    show();
+  }
+
+  function compute(a, o, b) {
+    if (o === "+") return a + b;
+    if (o === "-") return a - b;
+    if (o === "*") return a * b;
+    if (o === "/") return b === 0 ? NaN : a / b;
+    return b;
+  }
+
+  function operator(next) {
+    // Nothing keyed since the last operator means the student is changing
+    // their mind about the operator, not asking for another sum.
+    if (op !== null && typing) acc = compute(acc, op, value());
+    else acc = value();
+    entry = fmt(acc);
+    op = next;
+    typing = false;
+    show();
+  }
+
+  function equals() {
+    if (op === null) { typing = false; return; }
+    acc = compute(acc, op, value());
+    entry = fmt(acc);
+    op = null;
+    typing = false;
+    show();
+  }
+
+  function clearAll() { acc = null; op = null; entry = "0"; typing = false; show(); }
+  function negate() { entry = entry.charAt(0) === "-" ? entry.slice(1) : "-" + entry; typing = true; show(); }
+  function back() { entry = entry.length > 1 ? entry.slice(0, -1) : "0"; if (entry === "-") entry = "0"; show(); }
+
+  const KEYS = [
+    ["C", clearAll, "dpm-op"], ["±", negate, "dpm-op"], ["⌫", back, "dpm-op"], ["÷", function () { operator("/"); }, "dpm-op"],
+    ["7", null, ""], ["8", null, ""], ["9", null, ""], ["×", function () { operator("*"); }, "dpm-op"],
+    ["4", null, ""], ["5", null, ""], ["6", null, ""], ["−", function () { operator("-"); }, "dpm-op"],
+    ["1", null, ""], ["2", null, ""], ["3", null, ""], ["+", function () { operator("+"); }, "dpm-op"],
+    ["0", null, "dpm-wide"], [".", null, ""], ["=", equals, "dpm-eq"]
+  ];
+  const keys = dpEl("div", "dpm-calc-keys");
+  KEYS.forEach(function (k) {
+    const b = dpEl("button", k[2] || null, k[0]);
+    b.type = "button";
+    b.onclick = k[1] || function () { digit(k[0]); };
+    keys.appendChild(b);
+  });
+  el.appendChild(keys);
+
+  if (onUse) {
+    const use = dpEl("button", "dpm-secondary dpm-use", "Put it in the cell");
+    use.type = "button";
+    use.onclick = function () { onUse(entry); };
+    el.appendChild(use);
+    el.appendChild(dpEl("p", "dpm-note", "Puts the answer in the matrix cell you were last in."));
+  }
+
+  // Keys work while the focus is anywhere in this panel, so a student can key
+  // a sum without reaching for the mouse. Outside it, typing goes to the matrix.
+  el.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (k >= "0" && k <= "9") digit(k);
+    else if (k === ".") digit(".");
+    else if (k === "+" || k === "-" || k === "*" || k === "/") operator(k);
+    else if (k === "=" || k === "Enter") equals();
+    else if (k === "Backspace") back();
+    else if (k === "Escape") clearAll();
+    else return;
+    e.preventDefault();
+  });
+
+  return { el: el, value: function () { return entry; } };
+}
+
 // ------------------------------------------------------------------ the modes
 
 function dpRenderStep(root, cfg, dp) {
@@ -498,7 +760,7 @@ function dpRenderStep(root, cfg, dp) {
   draw(0);
 }
 
-function dpRenderTraceback(root, cfg, dp) {
+function dpRenderTraceback(root, cfg, dp, hooks) {
   const t = dpTable(cfg, dp, {});
   root.appendChild(t.wrap);
   for (let i = 0; i <= dp.n; i++) {
@@ -514,6 +776,11 @@ function dpRenderTraceback(root, cfg, dp) {
   const choiceField = dpField("Tied predecessor", choose);
   choiceField.className = "dpm-trace-choice";
   controls.append(back, next, all, reset, choiceField);
+  if (cfg.tracebackStep && hooks && hooks.setMode) {
+    const again = dpEl("button", "dpm-secondary", "Fill it in again");
+    again.onclick = function () { hooks.setMode("fill"); };
+    controls.appendChild(again);
+  }
   root.appendChild(controls);
   const status = dpEl("p", "dpm-say");
   status.setAttribute("aria-live", "polite");
@@ -675,7 +942,7 @@ function dpRenderGuess(root, cfg, dp) {
   pose();
 }
 
-function dpRenderFill(root, cfg, dp) {
+function dpRenderFill(root, cfg, dp, hooks) {
   const t = dpTable(cfg, dp, { inputs: true });
   root.appendChild(t.wrap);
   for (let i = 0; i <= dp.n; i++) for (let j = 0; j <= dp.m; j++) {
@@ -684,9 +951,11 @@ function dpRenderFill(root, cfg, dp) {
 
   const controls = dpEl("div", "dpm-controls");
   const check = dpEl("button", null, "Check the matrix");
-  const reveal = dpEl("button", "dpm-secondary", "Reveal the answers");
+  const reveal = cfg.reveal === false ? null : dpEl("button", "dpm-secondary", "Reveal the answers");
   const clear = dpEl("button", "dpm-secondary", "Clear");
-  controls.appendChild(check); controls.appendChild(reveal); controls.appendChild(clear);
+  controls.appendChild(check);
+  if (reveal) controls.appendChild(reveal);
+  controls.appendChild(clear);
   root.appendChild(controls);
 
   const fb = dpEl("div", "dpm-feedback");
@@ -698,11 +967,52 @@ function dpRenderFill(root, cfg, dp) {
     for (let i = 1; i <= dp.n; i++) for (let j = 1; j <= dp.m; j++) fn(t.cells[i][j], i, j, t.cells[i][j].querySelector("input"));
   }
 
+  // Entering a cell tells the panels which pair of residues is in question, so
+  // the substitution score is pointed at rather than looked up.
+  if (hooks && hooks.onCell) {
+    each(function (td, i, j, inp) {
+      inp.addEventListener("focus", function () { hooks.onCell(i, j, inp); });
+    });
+  }
+
+  function judge(td, i, j, inp) {
+    td.classList.remove("dpm-right", "dpm-wrong");
+    const raw = inp.value.trim().replace(/\u2212/g, "-");
+    // A lone minus, or nothing, is a cell still being typed rather than a wrong one.
+    if (!/^-?\d+$/.test(raw)) return;
+    td.classList.add(parseInt(raw, 10) === dp.V[i][j] ? "dpm-right" : "dpm-wrong");
+  }
+
+  // Marking as you type, for the version used in the lab. After a pause rather
+  // than on every keystroke: "12" would otherwise be judged as "1" on the way
+  // through, and a cell that flashes red while you are still typing it teaches
+  // nothing. Leaving the cell settles it at once.
+  if (cfg.liveCheck) {
+    let timer = null;
+    each(function (td, i, j, inp) {
+      inp.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { judge(td, i, j, inp); }, 400);
+      });
+      inp.addEventListener("blur", function () { clearTimeout(timer); judge(td, i, j, inp); });
+    });
+  }
+
   function finish() {
     const a = dpAlignmentBox(cfg, dp);
     a.tb.path.forEach(function (p) { t.cells[p[0]][p[1]].classList.add("dpm-path"); });
     out.textContent = "";
     out.appendChild(a.box);
+    // The traceback is the second half of the exercise, and it is reachable
+    // only from here: it draws the finished matrix, so offering it earlier
+    // would be the "reveal the answers" button under another name.
+    if (cfg.tracebackStep && hooks && hooks.setMode) {
+      const go = dpEl("button", null, "Trace it back step by step");
+      go.onclick = function () { hooks.setMode("traceback"); };
+      const wrap = dpEl("div", "dpm-controls");
+      wrap.appendChild(go);
+      out.appendChild(wrap);
+    }
   }
 
   check.onclick = function () {
@@ -727,7 +1037,7 @@ function dpRenderFill(root, cfg, dp) {
     }
   };
 
-  reveal.onclick = function () {
+  if (reveal) reveal.onclick = function () {
     each(function (td, i, j, inp) { inp.value = dpNum(dp.V[i][j]); td.classList.remove("dpm-wrong"); td.classList.add("dpm-right"); });
     fb.className = "dpm-feedback correct";
     fb.textContent = "Filled in. Compare it with what you had.";
@@ -827,6 +1137,8 @@ function dpSettings(cfg, redraw) {
   const gap = dpInput("number", cfg.gap);
   const kind = dpSelect([["global", "global (Needleman\u2013Wunsch)"],
                          ["local", "local (Smith\u2013Waterman)"]], cfg.local ? "local" : "global");
+  const helpers = dpSelect([["hide", "Hidden"], ["show", "Matrix + calculator"]],
+                           (cfg.scoringTable || cfg.calculator) ? "show" : "hide");
 
   const matchField = dpField("Match", match);
   const mismatchField = dpField("Mismatch", mismatch);
@@ -839,6 +1151,7 @@ function dpSettings(cfg, redraw) {
   }
 
   function apply() {
+    const on = helpers.value === "show";
     const next = dpDefaults({
       a: seqA.value || cfg.a,
       b: seqB.value || cfg.b,
@@ -850,9 +1163,17 @@ function dpSettings(cfg, redraw) {
       questions: cfg.questions,
       showPointers: cfg.showPointers,
       caption: cfg.caption,
-      mode: cfg.mode,
+      // Changing anything here is a new exercise. Staying in the traceback
+      // would hand over the filled matrix for it, which is the one thing the
+      // page is built not to do.
+      mode: cfg.tracebackStep && cfg.mode === "traceback" ? "fill" : cfg.mode,
       modes: cfg.modes,
-      controls: cfg.controls
+      controls: cfg.controls,
+      scoringTable: on,
+      calculator: on,
+      reveal: cfg.reveal,
+      liveCheck: cfg.liveCheck,
+      tracebackStep: cfg.tracebackStep
     });
     Object.keys(next).forEach(function (k) { cfg[k] = next[k]; });
     seqA.value = cfg.a;
@@ -873,7 +1194,7 @@ function dpSettings(cfg, redraw) {
     if (alpha.value === "dna" && parseInt(gap.value, 10) < -4) gap.value = -2;
     apply();
   };
-  [seqA, seqB, scoring, match, mismatch, gap, kind].forEach(function (el) { el.onchange = apply; });
+  [seqA, seqB, scoring, match, mismatch, gap, kind, helpers].forEach(function (el) { el.onchange = apply; });
 
   bar.appendChild(dpField("Sequence A (rows)", seqA));
   bar.appendChild(dpField("Sequence B (columns)", seqB));
@@ -885,6 +1206,7 @@ function dpSettings(cfg, redraw) {
   bar.appendChild(mismatchField);
   bar.appendChild(dpField("Gap", gap));
   bar.appendChild(dpField("Alignment", kind));
+  bar.appendChild(dpField("Helpers", helpers));
   sync();
   return bar;
 }
@@ -952,6 +1274,25 @@ function renderDP(containerId, config) {
   root.appendChild(body);
   container.appendChild(root);
 
+  // The side column is put in only when something asks for it and taken out
+  // again when nothing does, so a widget without the helpers has exactly the
+  // DOM it has always had -- which the Session 4 slide screenshots rely on.
+  let asideRow = null, asideHost = null;
+  function aside(wanted) {
+    if (wanted && !asideRow) {
+      asideRow = dpEl("div", "dpm-withaside");
+      asideHost = dpEl("div", "dpm-aside");
+      root.replaceChild(asideRow, body);
+      asideRow.appendChild(body);
+      asideRow.appendChild(asideHost);
+    } else if (!wanted && asideRow) {
+      root.replaceChild(body, asideRow);
+      asideRow = null;
+      asideHost = null;
+    }
+    return asideHost;
+  }
+
   function draw() {
     const dp = computeDP(cfg);
     heading.textContent = cfg.caption || DP_TITLES[cfg.mode] || DP_TITLES.step;
@@ -962,9 +1303,34 @@ function renderDP(containerId, config) {
       });
     }
     body.textContent = "";
+
+    // The panels are rebuilt with the matrix: a new scoring scheme or a new
+    // gap cost has to reach them, and a stale substitution table would be
+    // worse than none at all.
+    const host = aside(cfg.scoringTable || cfg.calculator);
+    const hooks = { setMode: function (m) { cfg.mode = m; draw(); } };
+    if (host) {
+      host.textContent = "";
+      let focused = null;
+      const panel = cfg.scoringTable ? dpScoringPanel(cfg) : null;
+      if (panel) host.appendChild(panel.el);
+      if (cfg.calculator) {
+        host.appendChild(dpCalculator(function (v) {
+          if (!focused) return;
+          focused.value = v.replace(/-/g, "\u2212");
+          focused.dispatchEvent(new Event("input", { bubbles: true }));
+          focused.focus();
+        }).el);
+      }
+      hooks.onCell = function (i, j, inp) {
+        focused = inp;
+        if (panel) panel.highlight(cfg.a[i - 1], cfg.b[j - 1]);
+      };
+    }
+
     if (cfg.mode === "guess") dpRenderGuess(body, cfg, dp);
-    else if (cfg.mode === "fill") dpRenderFill(body, cfg, dp);
-    else if (cfg.mode === "traceback") dpRenderTraceback(body, cfg, dp);
+    else if (cfg.mode === "fill") dpRenderFill(body, cfg, dp, hooks);
+    else if (cfg.mode === "traceback") dpRenderTraceback(body, cfg, dp, hooks);
     else dpRenderStep(body, cfg, dp);
   }
   draw();

@@ -12,6 +12,7 @@ project:
     - open.html
     - watch.html
     - dp.html
+    - dp-fill.html
     - blast.html
     - hmm.html
     # our own build of the TensorFlow Playground; see
