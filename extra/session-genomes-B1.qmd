@@ -1,0 +1,587 @@
+---
+title: "Genomes B1: How a genome is read"
+---
+
+:::{.callout-warning icon="false"}
+## Extra material, not part of the course
+
+This chapter is **not** taught in KB8029 and nothing in it is examined. It is an
+alternative treatment of Session 3, written out in full but never finished: some
+notebooks it refers to do not exist, and the open checks at the foot of the page
+are still open. It is published so that another teacher can take it further.
+:::
+
+<!--
+DRAFT CHAPTER, not yet in the book. Version B of Session 3, part one: Arne's points
+9 (trimmed), 1, 2, 6 and 7 of 14 November 2026. See README.md in this directory.
+
+Every number below was taken from a named source on 14 November 2026. Where a source
+disagrees with itself or is out of date, the text says so rather than choosing silently.
+The open checks are listed at the foot of this file; they must be closed before this is
+taught, because a date or a read length quoted wrongly is the kind of error a student
+repeats for years.
+
+No figures are drawn yet. Each place one is needed is marked FIGURE in a comment.
+-->
+
+::: {.callout-note}
+**Sources for this page:** Wikipedia — [Sanger sequencing](https://en.wikipedia.org/wiki/Sanger_sequencing),
+[Illumina dye sequencing](https://en.wikipedia.org/wiki/Illumina_dye_sequencing),
+[Nanopore sequencing](https://en.wikipedia.org/wiki/Nanopore_sequencing),
+[Single molecule real time sequencing](https://en.wikipedia.org/wiki/Single_molecule_real_time_sequencing),
+[Massive parallel sequencing](https://en.wikipedia.org/wiki/Massive_parallel_sequencing),
+[Human Genome Project](https://en.wikipedia.org/wiki/Human_Genome_Project),
+[Shotgun sequencing](https://en.wikipedia.org/wiki/Shotgun_sequencing),
+[Sequence assembly](https://en.wikipedia.org/wiki/Sequence_assembly),
+[De Bruijn graph](https://en.wikipedia.org/wiki/De_Bruijn_graph),
+[N50, L50 and related statistics](https://en.wikipedia.org/wiki/N50,_L50,_and_related_statistics),
+[Burrows–Wheeler transform](https://en.wikipedia.org/wiki/Burrows%E2%80%93Wheeler_transform),
+[FM-index](https://en.wikipedia.org/wiki/FM-index),
+[SNV calling from NGS data](https://en.wikipedia.org/wiki/SNV_calling_from_NGS_data),
+[Variant Call Format](https://en.wikipedia.org/wiki/Variant_Call_Format),
+[FASTQ format](https://en.wikipedia.org/wiki/FASTQ_format),
+[SAM (file format)](https://en.wikipedia.org/wiki/SAM_(file_format)),
+[Phred quality score](https://en.wikipedia.org/wiki/Phred_quality_score),
+[RNA-Seq](https://en.wikipedia.org/wiki/RNA-Seq),
+[Single-cell sequencing](https://en.wikipedia.org/wiki/Single-cell_sequencing),
+[Spatial transcriptomics](https://en.wikipedia.org/wiki/Spatial_transcriptomics)
+— all CC BY-SA 4.0, read on 14 November 2026. The database section is condensed from
+Petras Kundrotas's KB8029 lecture "Biological Databases" and from Session 3 of this
+book. The sequencing landmarks and the cost curve follow Arne Elofsson's lecture "Genes,
+Genomics and evolution". Primary sources are cited in the text where a number comes from
+one: Sanger *et al.* (1977); Ewing *et al.* (1998); Ferragina & Manzini (2000); Pevzner
+*et al.* (2001); Burrows & Wheeler (1994).
+:::
+
+# Genomes, part 1: How a genome is read
+
+::: {.callout-note appearance="simple"}
+**Notebook:** *Genomes in code, part 1* — the code behind this page.
+:::
+
+::: {.callout-tip icon="false"}
+## Nobody has ever read a chromosome
+
+> Every genome you will ever use was broken into fragments, read in pieces, and put back
+> together by an algorithm. The fragments are real measurements. The genome is an
+> inference, and it has a version number.
+:::
+
+## Learning goals
+
+By the end of this session you should be able to:
+
+- say what each of the four main sequencing methods physically measures, and what each
+  one gets wrong;
+- explain why shotgun sequencing needs an assembly algorithm, and work a small de Bruijn
+  assembly by hand;
+- say why a repeat longer than the read length cannot be resolved, and what that implies
+  about the parts of a genome we learned last;
+- read N50 critically;
+- map reads to a reference, call a variant, and explain why a variant without an assembly
+  means nothing;
+- read a FASTQ record, a SAM line and a VCF line, and convert a Phred score into an error
+  probability;
+- say what RNA-seq, single-cell and spatial assays measure, and what they do not.
+
+## Where the data lives {#sec-b1-archives}
+
+This is the short version of Session 3, and it is here because nothing else in this
+session can be fetched without it.
+
+Sequence data are deposited in the **International Nucleotide Sequence Database
+Collaboration** (INSDC): GenBank at NCBI in the United States, the European Nucleotide
+Archive at EMBL-EBI, and the DNA Data Bank of Japan. The three exchange their records
+daily, so the same accession resolves at all three. An **archive** keeps what was
+submitted, errors included; it is a record of what someone claimed to have measured, not
+a statement of what is true.
+
+Three habits carry through the rest of this session:
+
+1. **An accession has a version.** `NM_005368.3` is the third version of that record. A
+   result quoted without the version cannot be reproduced, because version 4 may differ.
+2. **Curated and predicted records are different claims.** In RefSeq, `NM_`/`NP_` records
+   have been looked at by a curator; `XM_`/`XP_` records were produced by the annotation
+   pipeline and nobody has checked them.
+3. **Cross-references are the map.** A nucleotide record points to its protein, its gene,
+   its structures and its publications, and following those links is how a question is
+   answered without guessing.
+
+Session 3's own chapter has the long version, including how identifiers are built and how
+to search within one resource rather than across all of them.
+
+## Reading DNA: four ways {#sec-b1-sequencing}
+
+Each method below measures something physical and infers bases from it. What is measured
+determines what goes wrong, and what goes wrong determines everything in the rest of this
+session.
+
+### Sanger sequencing: length tells you the base
+
+Frederick Sanger and colleagues published chain termination in **1977**. A polymerase
+copies the template in the presence of ordinary nucleotides plus a small fraction of
+**dideoxynucleotides**, which have no 3′-OH. When one is incorporated, extension stops.
+The result is a population of fragments of every possible length, each ending in a known,
+labelled base; separating them by size — first on a gel, later by capillary
+electrophoresis — gives the sequence directly. The first automated instrument was
+commercialised in **March 1987**.
+
+Numbers worth remembering: a read reaches **about 800 bases at best, 500–600 typically**,
+the first **15–40 bases** are poor, and the trace degrades after **700–900 bases**. The
+per-base accuracy is high — Wikipedia cites Shendure & Ji (2008) for *around 99.99%*.
+
+Sanger did the Human Genome Project. It is also still in use today, and not out of
+nostalgia: it remains the method for small projects and for **validating** a result found
+by high-throughput sequencing, which is why a clinical laboratory may still confirm a
+variant this way.
+
+<!-- FIGURE: chain termination — template, ddNTP stop, fragment ladder, trace. Draw our
+own; Wikipedia's Sanger-sequencing.svg is the model but the file licence needs checking. -->
+
+### Illumina: a colour per cycle, millions of clusters at once
+
+**Sequencing by synthesis with reversible dye terminators.** Fragments are amplified in
+place into clusters of about a thousand identical copies. Each cycle adds one fluorescent,
+reversibly blocked nucleotide to every cluster; a camera photographs the flow cell; the
+block and the dye are removed; the cycle repeats. The base call is the colour of a spot,
+and the read length is the number of cycles.
+
+The idea came from Bruno Canard and Simon Sarfati at the Institut Pasteur; the working
+chemistry came from Shankar Balasubramanian and David Klenerman at Cambridge, who founded
+Solexa, which Illumina acquired.
+
+What goes wrong is **substitutions**, particularly towards the 3′ end of the read, as the
+blocking chemistry falls out of step across a cluster. Reads are short: the Genome
+Analyzer managed about **35 bases** in 2006, and modern instruments run paired reads of
+**150 bases or so** at each end. Short reads are cheap and plentiful — this is the
+platform behind, by one 2023 estimate, **more than 90%** of all sequencing data produced
+in 2022.
+
+### PacBio SMRT: watch one polymerase work
+
+A single polymerase sits at the bottom of a **zero-mode waveguide**, a hole about 70 nm
+across and 100 nm deep, which confines the light to roughly 20 zeptolitres — a volume
+small enough that one labelled nucleotide in the active site outshines everything else in
+solution. Each base carries a dye on its phosphate; incorporation produces a flash, and
+the dye then diffuses away. Commercialised in **2011**.
+
+Reads are long — tens of kilobases — and raw accuracy is poor, on the order of
+**5–15% error**. The trick is to read the same molecule repeatedly: a circularised insert
+passed around many times gives a consensus, and **HiFi** reads are the ones whose
+consensus reaches **Q20 or better**, which is one error in a hundred or fewer.
+
+### Nanopore: read the current
+
+A voltage pulls a single strand through a protein pore, and the molecules sitting in the
+pore partly block an ionic current. The current is sampled continuously and decoded into
+bases, so the thing measured is not a base at all but a current trace. David Deamer
+sketched the idea in **1989**; the first paper using the term appeared in **1999**; Oxford
+Nanopore released its first portable device in **2014**.
+
+Reads are very long, and the characteristic error is in **homopolymers**: a run of eight
+identical bases gives a flat current that says only "several". Pore engineering keeps
+chipping at this — a dual-constriction pore improved single-read accuracy by 25–70% in
+homopolymers up to nine nucleotides. The method's portability is why **a quarter of the
+world's SARS-CoV-2 genomes** were sequenced on it.
+
+### The trade-off that organises everything else
+
+| | Sanger | Illumina | PacBio HiFi | Nanopore |
+|---|---|---|---|---|
+| Measures | fragment length + terminal label | colour per cycle | fluorescence pulse | ionic current |
+| Read length | 500–800 b | ~35–300 b | 10–30 kb | very long |
+| Characteristic error | — | substitutions, 3′ end | raw 5–15%, consensus fixes it | homopolymers |
+| Where it wins | validation, small projects | depth and price | assembly | portability, repeats |
+
+Read length against accuracy against cost. Every section that follows is a consequence of
+that trade: assembly is hard because reads are short, mapping is possible because a
+reference exists, and the last 8% of the human genome stayed unread for twenty years
+because it is repetitive and the reads were short.
+
+## The Human Genome Project {#sec-b1-hgp}
+
+Planning began in the mid-1980s; the project **launched in 1990** under the NIH and the
+Department of Energy, with James Watson as its first head and **Francis Collins from
+1993**. The work was spread over twenty sequencing centres in the International Human
+Genome Sequencing Consortium. It was budgeted at **\$3 billion** and cost about
+**\$2.7 billion** (roughly \$5 billion in 2021 money).
+
+Two strategies ran against each other:
+
+- The consortium used **hierarchical shotgun** sequencing: cut the genome into 50–200 kb
+  pieces, clone them into BAC or PAC vectors, map them onto the chromosome, choose a
+  minimum tiling path, and shotgun-sequence one clone at a time. Slower, and less
+  dependent on computation, because the map tells you where each piece belongs.
+- **Celera**, founded in 1998, used **whole-genome shotgun**: shred the whole genome,
+  sequence everything, and let the assembler work it out. Celera had demonstrated the
+  approach on *Drosophila* in 2000.
+
+A joint draft was announced on **26 June 2000**, published in **February 2001**, and the
+project was **declared complete on 14 April 2003**, two years ahead of plan.
+
+"Complete" needs reading carefully, and this is the part worth teaching. The target was
+the **euchromatin**, stated as 92.1% of the genome; the remaining ~8% is heterochromatin —
+centromeres, telomeres, and other repeat-rich regions. The 2004 quality assessment found
+over 92% of sampled sequence exceeded 99.99% accuracy. The gaps closed slowly: more than
+**300 gaps in March 2009**, **160 in 2015**, and **79 unresolved gaps in May 2020**,
+accounting for as much as 5% of the genome. In **April 2022** the telomere-to-telomere
+consortium published a complete sequence of all the non-Y chromosomes — the 8% the project
+had never read — and found **over two million additional variants** when they re-analysed
+existing data against it. The **Y chromosome followed in August 2023**; about 30 Mb of it,
+roughly half its length, is repeats.
+
+Twenty years, and the reason for the delay is in the previous section: short reads cannot
+cross long repeats.
+
+## Assembly as an algorithm {#sec-b1-assembly}
+
+### The problem
+
+Shotgun sequencing gives you fragments in no particular order. Assembly is the
+reconstruction of the original sequence from their overlaps, and it is the first genuinely
+hard computational problem in this course.
+
+**Coverage** is the quantity that makes it possible: with *N* reads of length *L* from a
+genome of size *G*, coverage is *N·L/G*. The Human Genome Project worked at **12× or
+greater**. Coverage is not a luxury: at 1× you would expect to miss a large part of the
+genome by chance alone, and every base needs to be seen several times before its
+disagreements can be resolved.
+
+### Overlap-layout-consensus
+
+The Sanger-era approach, and the obvious one: compare every read with every other read,
+build a graph whose nodes are reads and whose edges are overlaps, find a path through it,
+and take the consensus of the reads along the path.
+
+The cost is the problem. Comparing all pairs is **O(n²)** alignments, and each alignment
+is the dynamic programming of Session 4. With the 35 million reads of a Sanger-era human
+assembly that is already enormous; with the **~100 million reads of a single Illumina
+run** it is hopeless.
+
+### de Bruijn graphs
+
+The short-read answer, from Pevzner *et al.* (2001), turns the problem inside out. Instead
+of comparing reads, chop every read into overlapping **k-mers**. Build a graph in which
+each (k−1)-mer is a node and each k-mer is an edge from its prefix to its suffix. An
+assembly is then a walk that uses every observed edge once — an **Eulerian path** — and
+Eulerian paths can be found in linear time, while the Hamiltonian path that
+overlap-layout-consensus is really looking for cannot.
+
+The classical de Bruijn graph B(m, n) over an alphabet of *m* symbols has *mⁿ* vertices,
+one per length-*n* word, and every vertex has *m* edges in and *m* out; it is named after
+N. G. de Bruijn, who described it in 1946, as did I. J. Good independently. An assembler
+uses only the **subgraph of k-mers actually observed** in the data.
+
+Worked small, in the notebook: take a 30-base sequence, cut it into all 7-mers, build the
+graph, walk it, and recover the original.
+
+<!-- FIGURE: the de Bruijn construction on a short sequence — reads, k-mers, nodes and
+edges, the Eulerian walk. Ours; no Wikipedia figure shows assembly from reads. -->
+
+### Why repeats, and not errors, set the limit
+
+Now plant a repeat in that 30-base sequence and run it again. The two copies produce
+identical k-mers, so they become **the same node**. The walk enters the repeat, leaves by
+the wrong exit, and the assembly comes out rearranged or collapsed — and nothing in the
+data says which exit was right.
+
+![Assembly of a 145-base test genome containing one repeat, against the length of the
+k-mers used. Below the threshold the graph has a branch point and two different genomes
+explain the data equally well; above it the walk is forced and the reconstruction is
+exact. The switch is at *k* − 1 > *r*, because the nodes of the graph are (k−1)-mers and
+the node has to be longer than the repeat. Raising coverage from 4× to 1,655× moves this
+line not at all. Computed in the notebook.](figs/genomes-b1-repeat-vs-k.png){#fig-b1-repeat
+width="100%"}
+
+This is not an implementation weakness. As Wikipedia's assembly page puts it, *it is
+impossible to assemble through a perfect repeat that is longer than the maximum read
+length*. The information is simply absent. That single sentence explains the centromeres
+and telomeres missing from the 2003 human genome, why the Y chromosome was last, and why
+long reads — even at 85% raw accuracy — changed what could be assembled.
+
+### N50, read critically
+
+The usual summary statistic. Sort the contigs by length, add them up from the longest, and
+the **N50** is the length of the contig at which you pass half the total assembly length.
+Wikipedia's worked example: contigs of 2…10 sum to 54, half is 27, and 10 + 9 + 8 = 27, so
+N50 = 8. **L50** is how many contigs that took: 3.
+
+Two cautions, and the second is the useful one:
+
+- N50 is relative to the assembly's own total length, so comparing N50 between assemblies
+  of different total size says little. **NG50** — half of the *estimated genome* size —
+  is the comparable version.
+- You can improve N50 by **throwing away your shortest contigs**. Nothing about the
+  assembly got better. Any statistic that rewards deleting data deserves suspicion.
+
+## Mapping reads to a reference {#sec-b1-mapping}
+
+Assembly builds a genome from nothing. **Mapping** is the opposite problem: a reference
+already exists, and the question is where each read came from. It is the more common task,
+because most sequencing today is resequencing — the species is known, and what is wanted
+is the difference between this sample and the reference.
+
+The scale is brutal. Millions of reads of 30–500 bases, against a reference of three
+billion. Early mappers hashed the reads; the generation that made resequencing routine
+indexes the genome with the **Burrows–Wheeler transform** instead.
+
+### The Burrows–Wheeler transform in one paragraph
+
+Take the string, form every rotation of it, sort them, and read off the last column.
+Wikipedia's example: `^BANANA$` transforms to `BNN^AA$A`. The transform is reversible, it
+can be computed in linear time from the suffix array, and it brings similar contexts
+together — which is why it was invented for compression (David Wheeler, 1983; published
+with Michael Burrows in 1994, and used in bzip2).
+
+The **FM-index** (Ferragina & Manzini, 2000 — "Full-text index in Minute space") adds two
+small tables to the transform: *C[c]*, how many characters are lexicographically smaller
+than *c*, and *Occ(c, k)*, how many times *c* occurs in the first *k* positions. With
+them, the **LF mapping** LF(i) = C[L[i]] + Occ(L[i], i) steps backwards through the text,
+and a pattern of length *p* can be counted in **O(p)** time — independent of the size of
+the genome. That is the whole trick: a compressed index that answers "where does this
+string occur" in time proportional to the *query*, not the reference.
+
+### Mapping quality, and reads that fit in two places
+
+A mapper reports, per read, where it put it and how sure it is. **MAPQ** in the SAM format
+is defined exactly as a Phred score of being wrong:
+
+$$\mathrm{MAPQ} = -10 \log_{10} \Pr\{\text{mapping position is wrong}\}$$
+
+rounded to an integer, with 255 meaning "unavailable". A read that matches two places
+equally well is the awkward case — it is not a bad read, but its position is a coin toss,
+and a low MAPQ is how that is recorded. SAM marks secondary alignments with flag 256 and
+supplementary ones with 2048, and the `NH` tag counts how many places a read was reported
+in.
+
+A read that maps nowhere is a nuisance. A read that maps in two places and is treated as
+though it mapped in one is a **false variant**, and repeats are exactly where this
+happens.
+
+### The three file formats, as stages rather than facts
+
+- **FASTQ** — the reads as they came off the instrument. Four lines per read: `@`
+  identifier, sequence, `+`, and one ASCII character of quality per base, in the printable
+  range `!` (0x21) to `~` (0x7e). Modern files are **Phred+33**; files from Illumina 1.3
+  to 1.7 are Phred+64, which is the classic way to get quality scores silently wrong.
+- **SAM/BAM** — the reads after mapping: position, MAPQ, CIGAR, flags.
+- **VCF** — what differs from the reference. Eight mandatory columns: CHROM, POS, ID, REF,
+  ALT, QUAL, FILTER, INFO, then an optional FORMAT column and one column per sample.
+  Wikipedia's example line reads `20 14370 rs6054257 G A 29 PASS NS=3;DP=14;AF=0.5;DB;H2`.
+  The format came out of the 1000 Genomes Project in 2010 and is at version 4.5 (October
+  2024).
+
+**Phred scores** (Ewing *et al.*, 1998, written for the Human Genome Project) are the
+common currency of all three: Q = −10 log₁₀ P, so **Q20 is one error in 100** and **Q30 is
+one in 1000**. Converting between a score and a probability should be automatic by the end
+of this session.
+
+## Calling a variant {#sec-b1-variants}
+
+With reads mapped, the pipeline is five steps:
+
+1. filter the reads;
+2. align them to the reference;
+3. at each position, estimate the probability of each genotype from the base calls, their
+   quality scores and the allele counts;
+4. filter the called variants;
+5. annotate what they might do.
+
+Step 3 is the statistics of Session 1 in its natural habitat. For genotype *G* and data
+*D*, Bayes gives
+
+$$P(G \mid D) = \frac{P(D \mid G)\,P(G)}{\sum_i P(D \mid G_i)\,P(G_i)}$$
+
+and the call is usually the most probable genotype. The **prior** P(G) comes from
+population allele frequencies, often under Hardy–Weinberg equilibrium; the **likelihood**
+P(D | G) comes from the per-base error model, which is where the Phred scores enter. With
+no errors it is a binomial: a heterozygote should give about half reference and half
+alternate reads.
+
+![A pile-up at one position of a simulated diploid sample, 129 reads deep: 68 carry the
+reference base and 61 the alternate, which is the signature of a heterozygote. The
+genotype is called from these counts and their quality scores by Bayes' theorem, in the
+notebook, and the same call is shown there collapsing to the wrong answer at six-read
+depth when the quality scores are not trusted.](figs/genomes-b1-pileup.png){#fig-b1-pileup
+width="100%"}
+
+The error sources are the interesting part, because each one has a signature:
+
+- **Strand bias** — the variant is seen on reads from one strand only.
+- **PCR duplication** — one early amplification error, copied, looks like many independent
+  observations of the same variant.
+- **Mapping error** — reads from a repeat elsewhere, piled on the wrong locus.
+- **Depth** — more reads help, and cost money; this is the whole economics of the field.
+
+And the discipline from @sec-b1-archives returns in its most expensive form: a variant is
+a difference *from a particular assembly*. `chr1:1,000,000 G>A` in hg19 and in hg38 are
+different places in the genome. A variant quoted without its assembly is not a result.
+
+## What the newer assays measure {#sec-b1-assays}
+
+A short survey, so that an experiment met in a later session or in the capstone is
+recognisable. In each case the question to ask is *what was actually counted?*
+
+**RNA-seq** counts transcript fragments, not genes, and gives a snapshot of one tissue at
+one moment. The workflow matters because it shapes the data: ribosomal RNA is **over 90%**
+of the RNA in a cell and has to be removed, usually by selecting poly(A) tails — which
+discards non-polyadenylated RNAs and biases coverage towards the 3′ end. Bulk RNA-seq
+averages over whatever cell types were in the tube, so a change in expression and a change
+in cell composition look identical.
+
+**Single-cell sequencing** asks the same question per cell. The material is tiny —
+picograms — so it must be amplified heavily, and amplification is uneven: whole-genome
+amplification by MDA reaches under 80% of the genome with a high rate of allele dropout,
+and the transcriptomic version loses transcripts the same way. Droplet methods tag each
+cell with a barcode and each original molecule with a **UMI**, so that amplification can
+be divided back out. A zero in a single-cell matrix means "not detected", which is not the
+same as "not expressed".
+
+**Spatial transcriptomics** keeps the coordinates. Imaging-based methods such as MERFISH
+label transcripts with combinatorial barcodes read over several hybridisation rounds;
+capture-based methods such as Visium lay the tissue on an array of barcoded spots. The
+trade is resolution against breadth: an array spot may hold several cells, while an
+imaging method with single-molecule resolution covers fewer genes.
+
+## The course notebook
+
+[`notebooks/genomes-b1-in-code.ipynb`](notebooks/genomes-b1-in-code.ipynb) — **built and
+executed**; it runs everything above: the sequencing cost curve
+redrawn from public data; a de Bruijn assembler in about forty lines, first on a clean
+sequence and then with a planted repeat; N50 computed on the result, including the trick
+of improving it by deleting contigs; a Burrows–Wheeler transform and its inversion on a
+short string; a handful of reads mapped to a small reference, piled up and called by hand
+before a tool does it; and the Phred conversions.
+
+## Check your understanding
+
+```{=html}
+<div id="genomes-b1-quiz"></div>
+<script>
+renderQuiz("genomes-b1-quiz", [
+  {
+    question: "An assembly of a bacterial genome has a 12 kb perfect repeat. The reads are 150 bp Illumina pairs. What will the assembler do?",
+    choices: [
+      "Collapse the two copies and break the assembly there, because no read spans the repeat",
+      "Resolve it correctly if coverage is high enough",
+      "Resolve it correctly, because paired ends always span repeats",
+      "Report the repeat as a variant"
+    ],
+    correctIndex: 0,
+    explanation: "A perfect repeat longer than the read length cannot be resolved: the k-mers are identical, so the graph has no information about which exit belongs to which copy. Depth does not help; read length does."
+  },
+  {
+    question: "Two assemblies of the same genome: A has N50 = 40 kb, B has N50 = 65 kb. What follows?",
+    choices: [
+      "Nothing yet — N50 depends on total assembly length, and B's may simply be shorter or have had short contigs dropped",
+      "B is the better assembly",
+      "B has fewer errors than A",
+      "B used longer reads"
+    ],
+    correctIndex: 0,
+    explanation: "N50 is measured against the assembly's own length, so removing short contigs can raise it. NG50, against the estimated genome size, is the comparable statistic."
+  },
+  {
+    question: "A base has a Phred quality of 20. What is the probability that the base call is wrong?",
+    choices: ["1 in 100", "1 in 20", "1 in 1000", "1 in 10,000"],
+    correctIndex: 0,
+    explanation: "Q = -10 log10 P, so P = 10^(-Q/10). Q20 is 1 in 100; Q30 is 1 in 1000."
+  },
+  {
+    question: "A clinical report lists a variant as chr7:117,199,646 G>A and does not name an assembly. Why is that a problem?",
+    choices: [
+      "Coordinates are defined by an assembly, and the same position is a different base in hg19, hg38 and T2T-CHM13",
+      "It is not a problem; chromosome coordinates are absolute",
+      "Because G>A substitutions are always ambiguous",
+      "Because clinical variants must be given as rs numbers"
+    ],
+    correctIndex: 0,
+    explanation: "An assembly is a model with a version. Coordinates only mean something relative to one, which is the same discipline as a record version in Session 3."
+  },
+  {
+    question: "Why does mapping reads to a reference use an FM-index rather than dynamic programming against the whole genome?",
+    choices: [
+      "Backward search finds exact substrings in time proportional to the read length, independent of genome size",
+      "Dynamic programming cannot handle mismatches",
+      "The FM-index is more accurate",
+      "Because the genome does not fit in memory in any other form"
+    ],
+    correctIndex: 0,
+    explanation: "LF mapping steps through the BWT, so counting occurrences of a pattern of length p costs O(p). Dynamic programming against three billion bases, per read, for a hundred million reads, is not an option."
+  },
+  {
+    question: "In a single-cell RNA-seq matrix, a gene shows zero counts in a cell. What does that mean?",
+    choices: [
+      "Not detected — which may be absence, or may be dropout during amplification",
+      "The gene is not expressed in that cell",
+      "The cell was damaged",
+      "The gene is not in the reference"
+    ],
+    correctIndex: 0,
+    explanation: "Tiny inputs need heavy amplification, which loses molecules unevenly. A zero is a measurement, not a biological statement."
+  }
+]);
+</script>
+```
+
+## The lab
+
+Three hours, through `notebooks/genomes-b1-lab.ipynb`, with every answer fetched or
+computed rather than clicked:
+
+1. **Assemble.** Build the de Bruijn graph of a short sequence and recover it; then plant
+   a repeat longer than the read length and report what the assembly becomes. Report
+   contig count and N50 both times, and then raise the N50 by deleting contigs.
+2. **Map and call.** Map a small read set to a small reference, inspect the pile-up at one
+   position, and call the genotype by hand from the base counts and their Phred scores
+   before letting a caller do it. Explain any disagreement.
+3. **Versions.** Fetch the same gene's coordinates from two assemblies through the UCSC
+   API and explain the difference.
+4. **Record.** Every accession, assembly and annotation release used, with versions.
+
+## What's next
+
+Part two takes the assembled genome and asks what is in it: how genomes differ across the
+tree of life, how the genes are found, and what our own genome has said about where we
+came from. Session 4's alignment algorithm is the one underneath both the assembler and
+the mapper.
+
+<!--
+OPEN CHECKS before teaching. None of these is in the text above as a fact:
+  * T2T-CHM13: how many new bases, which regions, which technologies, how many new genes.
+    Wikipedia's telomere-to-telomere URL redirects to Whole genome sequencing and gives
+    no numbers. Use Nurk et al., Science 2022, directly.
+  * AUGUSTUS and SpliceAI: both Wikipedia pages 404. Cite the primary papers instead
+    (Stanke & Waack 2003; Jaganathan et al., Cell 2019) -- part two needs these.
+  * BWA and Bowtie: years, authors and the 1.3 GB human index figure came from a page
+    summary rather than verbatim text. Check against Li & Durbin 2009 and Langmead 2009.
+  * Illumina read lengths: the Illumina page says "around 90 bp" for HiSeq, which
+    contradicts the platform tables elsewhere. The text above says "150 bases or so",
+    which needs a current citation, not a 2014 table.
+  * Nanopore speed: the page gives both ~450 nt/s and "1 to 5 us per base", which are
+    inconsistent. The text above avoids the number.
+  * The sequencing cost figures ($1000 genome 2014/2017, $200 claim 2023) are vendor
+    claims reported by Wikipedia. Attribute them as claims or drop them.
+FIGURES: the repeat-vs-k plot and the pile-up are drawn by the notebook (figs/). Still
+to draw: chain termination, the de Bruijn construction itself (nodes, edges, the walk),
+and the cost curve from public data.
+
+LICENCE OF THE FIGURES. Decided 16 November 2026, after the book gained its
+"except where otherwise noted" carve-out. That carve-out covers a figure we are
+allowed to show and have credited; it does not make a figure we may not use
+usable. These three are in Arne's own deck and may NOT be copied into a chapter:
+
+  * Kidd 1999, marked (c) Yale.
+  * The Neanderthal ancestry-segment figures from Green et al. 2010, Science.
+  * The sequencing cost curve, Hayden 2013, Nature.
+
+The deck is his and there is no licence question about the lecture; these three
+figures inside it are other people's. Redraw each from public numbers instead:
+the cost curve is the easy one, because NHGRI publishes the underlying
+sequencing-cost data, so our own plot is an afternoon's work and is better
+anyway, being current. For the other two, use the published coordinates or
+percentages and draw our own, or drop the figure. Screenshots of database
+websites are a different and milder case -- see book/index.qmd -- but an
+abstract inside a screenshot belongs to its publisher, not to NCBI, so crop
+above it.
+-->

@@ -1,6 +1,6 @@
 # Welcome {.unnumbered}
 
-This is an open, interactive companion to the redesigned KB8029 Bioinformatics course. Rather than teaching classical bioinformatics and machine learning as two separate blocks, this book follows the course's integrated session-by-session structure — see the [Course Schedule](schedule.qmd) for the full plan, or `course-redesign.md` in the repository root for the rationale behind it.
+This is an open, interactive companion to the redesigned KB8029 Bioinformatics course. Rather than teaching classical bioinformatics and machine learning as two separate blocks, this book follows the course's integrated session-by-session structure — see the [Course Schedule](schedule.qmd) for the full plan, or [`course-redesign.md`](https://github.com/ElofssonLab/kb8029-book/blob/main/course-redesign.md) in the repository for the rationale behind it.
 
 ::: {.content-visible when-format="html"}
 **Offline or printed?** All course pages are also available as a single PDF: [KB8029-course-notes.pdf](/KB8029-course-notes.pdf). The notebooks are not included; they are openly available on the website.
@@ -18,7 +18,7 @@ This is an open, interactive companion to the redesigned KB8029 Bioinformatics c
 
 Every page names which source(s) it draws on, and because of the CC BY-SA license, pages adapted from *Dive into Deep Learning* or Wikipedia are themselves shared here under CC BY-SA 4.0.
 
-**Licence.** Everything written for this course is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), except where otherwise noted. Some figures are other people's work — screenshots of database websites, and figures from published papers — reproduced here to teach about the thing they show. Each is credited where it appears, in the "Sources and figure provenance" box at the top of its page, and that credit rather than this licence governs its reuse. We cannot license what we do not own.
+**Licence.** The text, figures and slides written for this course are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the code — notebook cells, the interactive pages, the build scripts — is [MIT](https://opensource.org/licenses/MIT), so it can be reused without share-alike. Both are set out in [LICENSE](https://github.com/ElofssonLab/kb8029-book/blob/main/LICENSE) in the repository, except where otherwise noted. Some figures are other people's work — screenshots of database websites, and figures from published papers — reproduced here to teach about the thing they show. Each is credited where it appears, in the "Sources and figure provenance" box at the top of its page, and that credit rather than this licence governs its reuse. We cannot license what we do not own.
 
 **Students are never pointed at raw source material directly** — Wikipedia in particular is written to be browsed outward via its own links, which makes "how far should I read?" an unanswerable question. Every session gets one bounded, authored page instead, with sources listed for further reading, never as an inline dependency.
 

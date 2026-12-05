@@ -1,0 +1,436 @@
+---
+title: "Genomes B2: What a genome contains"
+---
+
+:::{.callout-warning icon="false"}
+## Extra material, not part of the course
+
+This chapter is **not** taught in KB8029 and nothing in it is examined. It is an
+alternative treatment of Session 3, written out in full but never finished: some
+notebooks it refers to do not exist, and the open checks at the foot of the page
+are still open. It is published so that another teacher can take it further.
+:::
+
+<!--
+DRAFT CHAPTER, not yet in the book. Version B of Session 3, part two: Arne's points
+3, 5, 4 and 8 of 14 November 2026. See README.md in this directory, and part one
+(session-genomes-B1.qmd), which this continues.
+
+Sources are named for every number. The human-evolution section follows Arne's own
+lecture "Genes, Genomics and evolution"; its dates and percentages are the oldest
+material in this chapter and every one of them needs rechecking against the current
+literature before it is taught. The open checks are at the foot of the file.
+-->
+
+::: {.callout-note}
+**Sources for this page:** Wikipedia — [Genome size](https://en.wikipedia.org/wiki/Genome_size),
+[C-value](https://en.wikipedia.org/wiki/C-value),
+[Repeated sequence (DNA)](https://en.wikipedia.org/wiki/Repeated_sequence_(DNA)),
+[Transposable element](https://en.wikipedia.org/wiki/Transposable_element),
+[Telomere](https://en.wikipedia.org/wiki/Telomere),
+[Centromere](https://en.wikipedia.org/wiki/Centromere),
+[Gene prediction](https://en.wikipedia.org/wiki/Gene_prediction),
+[GENSCAN](https://en.wikipedia.org/wiki/GENSCAN),
+[Hidden Markov model](https://en.wikipedia.org/wiki/Hidden_Markov_model),
+[Viterbi algorithm](https://en.wikipedia.org/wiki/Viterbi_algorithm),
+[Open reading frame](https://en.wikipedia.org/wiki/Open_reading_frame),
+[RNA splicing](https://en.wikipedia.org/wiki/RNA_splicing)
+— all CC BY-SA 4.0, read on 14 November 2026. The genome comparison, the phylogeny
+examples and the human-evolution section follow Arne Elofsson's lecture "Genes, Genomics
+and evolution", updated; primary sources are cited in the text: Vendrely & Vendrely
+(1948); Swift (1950); Thomas (1971); Burge & Karlin (1997), *J Mol Biol* 268:78-94;
+Krings *et al.* (1997), *Cell* 90:19-30; Green *et al.* (2010), *Science* 328:710-722;
+de Koning *et al.* (2011).
+:::
+
+# Genomes, part 2: What a genome contains
+
+::: {.callout-note appearance="simple"}
+**Notebook:** *Genomes in code, part 2* — the code behind this page.
+:::
+
+::: {.callout-tip icon="false"}
+## The onion test
+
+> An onion has a larger genome than you do. So does garlic, and a salamander cell can
+> carry forty times your DNA. Any story about what a genome is *for* has to survive that
+> first.
+:::
+
+## Learning goals
+
+By the end of this session you should be able to:
+
+- compare genomes by size, gene number and repeat content, and explain why size does not
+  track complexity;
+- say what the C-value paradox was and what resolved it;
+- say what telomeres and centromeres are made of, and connect that to why they were
+  assembled last;
+- describe the structure of a eukaryotic gene, and explain why gene finding is easy in
+  bacteria and hard in us;
+- define a hidden Markov model, run the Viterbi algorithm over a short sequence by hand,
+  and say what a modern sequence model does instead;
+- read a phylogenetic tree and say what evidence it rests on;
+- state what genomes have established about human origins, and where the limits of that
+  evidence lie.
+
+## How genomes differ {#sec-b2-sizes}
+
+### Size
+
+Genome size is measured in base pairs or in picograms of DNA — **one picogram is
+978 megabases**. The human nuclear genome is about **6.4 Gbp per diploid female cell**
+(**6.51 pg**), roughly 6.3 Gbp in a male cell; the mitochondrial genome is **16,569 bp**;
+the whole thing is about **41% GC**.
+
+The range across life is the point of this section:
+
+- The smallest known cellular genome is the insect endosymbiont *Nasuia
+  deltocephalinicola* at **112 kb**. *Buchnera*, another endosymbiont, has **643 kb**
+  against *E. coli*'s **4.6 Mb** — both are bacteria, and the difference is that an
+  endosymbiont has outsourced most of its biology to its host.
+- Animals vary **more than 3,300-fold**, land plants about **1,000-fold**, and protists —
+  if the largest claims hold — by **more than 300,000-fold**. Wikipedia's own page flags
+  the high end as questioned, which is itself worth teaching: the famous "largest genome"
+  figures are old measurements that have not been confirmed by sequencing.
+
+### Size does not track complexity
+
+Garlic and onion have genomes larger than ours. Some salamander cells carry forty times
+the DNA of a human cell. Nobody argues that an onion is forty times less complicated than
+a newt, or that either outranks us.
+
+This is the **C-value paradox**. Vendrely & Vendrely (1948) found that nuclear DNA content
+is nearly constant within a species, which suggested DNA was the genetic material and
+that its amount should mean something; Hewson Swift named the quantity the **C-value** in
+1950, and C. A. Thomas Jr. named the paradox in **1971**.
+
+The resolution came with the discovery of **repetitive DNA** in the late 1960s: most of
+the extra DNA is not genes. The relationship between gene number and genome size is close
+to linear for bacteria, archaea, viruses and organelles, and breaks down entirely for
+eukaryotes. Because the puzzle now has an answer, T. Ryan Gregory proposed renaming it the
+**C-value enigma** — the remaining question is not "why so much DNA" but "why *this* much
+in *this* lineage".
+
+<!-- FIGURE: genome size against gene number, log-log, bacteria/archaea/eukaryotes in
+different colours, computed in the notebook from the NCBI datasets API. The lesson is
+the straight line for prokaryotes and the cloud for eukaryotes. -->
+
+### What the extra DNA is
+
+In humans, **over two-thirds** of the sequence is repetitive (de Koning *et al.*, 2011),
+and transposable elements alone are usually quoted at about **45%**. The main classes:
+
+| Class | What it is | Size |
+|---|---|---|
+| LINEs | autonomous retrotransposons, copy via RNA | typically 3–7 kb |
+| SINEs (e.g. *Alu*) | non-autonomous, borrow LINE machinery | 100–300 bp, under 600 |
+| LTR elements | retrovirus-like, with long terminal repeats | — |
+| DNA transposons | cut-and-paste, largely inactive in us | under 2% of the genome |
+| Satellite DNA | long tandem arrays, centromeric and pericentromeric | alpha-satellite unit 177 bp |
+| Microsatellites | short tandem repeats | unit 2–10 nt |
+| Minisatellites | longer tandem repeats | unit 10–60 nt |
+
+Tandem repeats are not merely filler: expansions of **CAG** in *HTT* cause Huntington's
+disease, **CCG** in *FMR1* fragile X, **GAA** in *FXN* Friedreich's ataxia, **CTG** in
+*DM1*, and **GGGGCC** in *C9orf72* ALS/FTD. A class of disease exists because a repeat
+count changed.
+
+### The ends and the middles
+
+**Telomeres** are tandem **TTAGGG** repeats in vertebrates, capping each chromosome, with
+a single-stranded 3′ overhang of roughly 75–300 nucleotides. Cultured human cells lose
+**50–100 bp** per division, which is the counter behind the **Hayflick limit** of about
+50–70 divisions. **Centromeres** are built from **alpha-satellite** arrays, megabases long
+on the larger chromosomes, packaged as heterochromatin.
+
+Now put that beside part one. Both structures are long arrays of a short unit repeated
+thousands of times — exactly the configuration that a read shorter than the array cannot
+resolve. That is why the Human Genome Project stopped at the euchromatin, why these
+regions were the last to be finished, and why it took long reads to do it. **The
+biology of the repeat and the limit of the algorithm are the same fact seen twice.**
+
+## Finding the genes {#sec-b2-genefinding}
+
+### Why bacteria are easy
+
+A bacterial gene is one contiguous **open reading frame**, typically hundreds to thousands
+of bases, with well-understood promoter signals and little space between genes. And the
+statistics are generous: in random sequence a stop codon turns up about every **21
+codons**, so an uninterrupted run of 300 codons is wildly unlikely by chance. Find the long
+ORFs and you have most of the genes — which is why a prokaryotic gene finder such as
+GLIMMER is both simple and accurate.
+
+A caution that matters for the lab: a long ORF is *evidence*, not proof. Wikipedia's own
+page says a minimum length of 100 or 150 codons is often imposed, and that a long ORF
+alone "is not conclusive evidence for the presence of a gene".
+
+### Why we are hard
+
+A human protein-coding gene is typically broken into **a dozen or so exons, each under
+200 bases, some as short as 20–30**, separated by introns that can be orders of magnitude
+longer, in a genome where genes are sparse. The ORF definition does not even apply: a
+start-to-stop reading frame is a property of the **spliced mRNA**, not of the genomic DNA,
+because introns are free to contain stop codons.
+
+So the signals have to be found instead. Splice sites are nearly invariant at two
+positions — the intron begins **GU** and ends **AG** — with a branch point 20–50
+nucleotides upstream of the acceptor and a polypyrimidine tract before it. That is a very
+small amount of information to locate an exon boundary in three billion bases, and it is
+why the problem is hard rather than merely tedious. Most human multi-exon genes are
+**alternatively spliced** — estimates run to 95% of transcripts — so there is often no
+single right answer, and roughly a third of disease-causing mutations act through
+splicing.
+
+### Hidden Markov models, properly this time
+
+A gene has parts that follow one another in order: intergenic, promoter, 5′ UTR, exon,
+donor site, intron, acceptor site, exon, … That is a sequence of **states**, and we see
+not the states but the bases they emit. This is exactly a **hidden Markov model**:
+
+- a set of hidden states;
+- **transition probabilities** between them (an exon is usually followed by a donor site,
+  rarely by another exon directly);
+- **emission probabilities**, the distribution over bases in each state (coding sequence
+  has codon-position periodicity; a donor site is almost always GU).
+
+Given a sequence, the question is which path through the states best explains it, and the
+answer is the **Viterbi algorithm**: the same dynamic programming as Session 4, with
+probabilities in place of scores. Keep, for each position and each state, the probability
+of the best path that arrives there,
+
+$$P(t, s) = \max_r \; P(t-1, r)\, a_{rs}\, b_s(o_t)$$
+
+with back-pointers, and read the path off at the end. It costs **O(T·|S|²)** for a
+sequence of length *T* and *|S|* states. The model's own parameters are fitted from
+annotated genes, usually with Baum–Welch.
+
+**GENSCAN** (Burge & Karlin, 1997) is this idea done properly: a generalised HMM with a
+three-periodic fifth-order Markov model for coding regions, and a dedicated treatment of
+donor sites. On the Burset–Guigó benchmark of 570 vertebrate genes it reaches
+**0.93 nucleotide sensitivity and specificity**, and **0.78 / 0.81 at the exon level** —
+and, on realistic genomic sequence, predicts only 10–15% of *gene structures* entirely
+correctly. Both numbers are true, and the gap between them is the lesson: getting most
+nucleotides right is not the same as getting a gene right.
+
+Two things close the gap in practice. **Evidence**: aligned mRNAs, ESTs, proteins from
+related species and, now, RNA-seq reads, which pin exon boundaries directly — this is what
+MAKER and AUGUSTUS add to the model. And **learned models**: a convolutional network
+reading tens of thousands of bases of context around a candidate site rather than a
+hand-built state machine. That is the same shift this course meets again in Sessions 10
+and 11, on protein sequence.
+
+### And it is still curated
+
+Which closes the loop with part one: in RefSeq, `NM_` is a curated gene model and `XM_` is
+one the pipeline produced and nobody checked. An annotation release has a version like
+everything else. A gene model is a **prediction about an assembly**, made by a program, at
+a date.
+
+## The tree of life {#sec-b2-tree}
+
+Short, because Session 4 already builds a tree from an alignment; the purpose here is to
+connect that machinery to the largest picture it serves.
+
+Before sequences, relationships were inferred from anatomy, and anatomy can mislead:
+the giant panda was argued about for roughly a century — bear or raccoon? — until
+molecular data settled it. The same logic, applied to ribosomal RNA, gave Carl Woese and
+George Fox the **archaea** in 1977 and turned two kingdoms into three domains. A tree
+from sequence is still an inference with assumptions, but it is one whose evidence can be
+written down.
+
+What a student needs here is only: leaves are the observed sequences, internal nodes are
+inferred ancestors, branch lengths carry change rather than time unless the tree says
+otherwise, and the three families of method — distance, parsimony, likelihood — differ in
+what they assume about how change happens. The details belong to the comparative genomics
+course that follows this one.
+
+## Ourselves {#sec-b2-human}
+
+The payoff, and the part where a genome stopped being a reference and became a historical
+document.
+
+**How close are we to the other apes?** Close enough that the interesting questions are
+about the differences rather than the similarities, and the comparison is a sequence
+alignment of the kind this course has already taught.
+
+**Ancient DNA is a method before it is a result.** DNA from a fossil is fragmented,
+chemically damaged in characteristic ways, and vastly outnumbered by DNA from bacteria,
+from the excavator and from the laboratory. The field became credible when contamination
+could be told from signal — damage patterns, fragment lengths, independent replication —
+and that is why the early claims were not believed. Teach this before any conclusion that
+rests on it.
+
+**What the conclusions became.** Krings *et al.* (1997) sequenced Neanderthal
+mitochondrial DNA and found it outside the range of modern human variation, which was read
+at the time as no interbreeding. The nuclear genome — three billion bases rather than
+sixteen thousand — said otherwise: Green *et al.* (2010) published a draft Neanderthal
+genome and found segments of Neanderthal ancestry in modern non-African genomes, usually
+quoted as **1–4%**. A **Denisovan** population was then identified in 2008 from a single
+finger bone in a Siberian cave, and contributes to some living populations too. The
+paradigm changed because the data got bigger, not because anyone argued better.
+
+**What human genomes say about human variation**, and this is the section to get right:
+
+- Genetic diversity is **highest in African populations**, and diversity elsewhere is
+  largely a subset of it — the signature of an expansion out of Africa.
+- **Most variation is within populations, not between them.** Fewer than 8% of alleles are
+  continent-specific, and more than half of those are African.
+- Allele frequencies differ between populations, but differing frequencies do not make
+  discrete categories. The genetic evidence does not support races as biological
+  divisions, and saying so is a statement about the data, not a sentiment attached to it.
+
+**And what a variant does not tell you.** A C-to-T change in a database is a difference,
+not a destiny. Interpretation needs evidence — the same question this course keeps asking
+of every record.
+
+## The course notebook
+
+`notebooks/genomes-b2-in-code.ipynb`: genome size against gene number across the tree of
+life, pulled from the NCBI datasets API and plotted log-log; repeat content of a few
+chromosomes; a ten-line ORF finder run on a bacterial genome and then on a human region,
+with the hit counts compared; a two-state HMM run by hand with Viterbi, then a gene-model
+HMM; a small splice-site classifier compared against the annotation; and one tree built
+from a real alignment with Session 4's machinery.
+
+## Check your understanding
+
+```{=html}
+<div id="genomes-b2-quiz"></div>
+<script>
+renderQuiz("genomes-b2-quiz", [
+  {
+    question: "An onion genome is larger than a human genome. What does that rule out?",
+    choices: [
+      "That genome size measures organismal complexity — most eukaryotic DNA is repetitive, not genes",
+      "That onions have genes",
+      "That genome size can be measured accurately",
+      "That humans have more chromosomes than onions"
+    ],
+    correctIndex: 0,
+    explanation: "This is the C-value paradox, named by Thomas in 1971 and resolved by the discovery of repetitive DNA: gene number tracks genome size for prokaryotes and not for eukaryotes."
+  },
+  {
+    question: "You run a 300-codon ORF finder over a human genomic region and find almost nothing, though the region contains three genes. Why?",
+    choices: [
+      "Human coding sequence is split into exons of under 200 bases, and introns may contain stop codons, so no long ORF exists in the genomic DNA",
+      "The genes are on the other strand",
+      "Human genes do not start with ATG",
+      "The region is repetitive"
+    ],
+    correctIndex: 0,
+    explanation: "The start-to-stop definition of an ORF applies to the spliced mRNA, not to genomic DNA. That is the whole reason eukaryotic gene finding needs a model of gene structure."
+  },
+  {
+    question: "In a hidden Markov model of gene structure, what do the emission probabilities describe?",
+    choices: [
+      "The distribution of bases produced by each state, e.g. that a donor site almost always begins GU",
+      "How likely an exon is to be followed by an intron",
+      "The probability that a gene is real",
+      "The error rate of the sequencer"
+    ],
+    correctIndex: 0,
+    explanation: "Transitions describe the move between hidden states; emissions describe what each state produces. Viterbi then finds the state path that best explains the observed sequence."
+  },
+  {
+    question: "GENSCAN reaches 0.93 nucleotide-level sensitivity but predicts only 10-15% of gene structures entirely correctly. How can both be true?",
+    choices: [
+      "A gene is right only if every exon boundary is right; getting most nucleotides right still leaves most multi-exon genes with at least one wrong boundary",
+      "The benchmark was wrong",
+      "Nucleotide sensitivity is measured on a different species",
+      "The two numbers are from different programs"
+    ],
+    correctIndex: 0,
+    explanation: "With a dozen exons per gene, a per-boundary error rate that looks small compounds. This is why evidence - RNA-seq, proteins, homology - matters so much in annotation."
+  },
+  {
+    question: "Why were centromeres and telomeres the last parts of the human genome to be assembled?",
+    choices: [
+      "They are long tandem arrays of short repeats, and a repeat longer than the read cannot be resolved",
+      "They contain no genes, so nobody tried",
+      "They cannot be cloned",
+      "They are chemically modified"
+    ],
+    correctIndex: 0,
+    explanation: "Alpha-satellite arrays run to megabases and TTAGGG repeats to kilobases. The limit is read length, which is why long-read sequencing finished the job in 2022."
+  },
+  {
+    question: "Fewer than 8% of human alleles are continent-specific. What follows?",
+    choices: [
+      "Most human genetic variation is within populations rather than between them, so allele frequencies do not define discrete biological races",
+      "Human populations are genetically identical",
+      "Ancestry cannot be inferred from genetic data",
+      "Africa has the least genetic diversity"
+    ],
+    correctIndex: 0,
+    explanation: "Frequencies differ between populations, which is why ancestry inference works at all; what they do not do is partition people into discrete categories. African populations carry the greatest diversity."
+  }
+]);
+</script>
+```
+
+## The lab
+
+Three hours, through `notebooks/genomes-b2-lab.ipynb`:
+
+1. **Compare.** Pull genome size and gene number for a dozen species through the NCBI
+   datasets API, plot them, and say in two sentences what the plot rules out.
+2. **Find genes the easy way.** Run the ORF finder on a bacterial genome; check the hits
+   against the annotation; report precision and recall.
+3. **Fail honestly.** Run the same finder on a human region and explain what happened,
+   with numbers.
+4. **Model it.** Run Viterbi by hand over a short sequence with a two-state model, then
+   run the trained model and compare its exons with the curated annotation. Report one
+   case where the model and the curator disagree, and say which you believe and why.
+5. **Record** every accession, assembly and annotation release used.
+
+## What's next
+
+Session 4 gives the alignment algorithm that the trees in this session are built from, and
+Session 5 shows how the annotation of one genome is carried to another by profile methods.
+Session 11 does to protein sequence what @sec-b2-genefinding does to DNA.
+
+<!--
+OPEN CHECKS before teaching:
+  * AUGUSTUS and SpliceAI have no usable Wikipedia pages (both 404 on 14 Nov 2026). Cite
+    Stanke & Waack (2003) and Jaganathan et al. (Cell 2019) directly, and get SpliceAI's
+    reported accuracy from the paper rather than from memory.
+  * Human evolution dates and percentages: the 1-4% Neanderthal figure, the Denisova
+    account and the "fewer than 8%" allele statistic come from Arne's lecture slides and
+    are a decade old or more. Recheck each against current literature (Rosenberg et al.
+    2002 for the allele figure; the Reich group's later papers for admixture).
+  * Human genome size: Wikipedia's own pages disagree (6.37 Gbp vs 6.06 Gbp diploid,
+    different reference builds). The text quotes "about 6.4 Gbp per diploid female cell";
+    fix it to one build and name the build.
+  * The "largest genome" claims (Amoeba dubia and friends) are flagged as questioned on
+    Wikipedia itself. The text says so rather than quoting a number -- keep it that way
+    unless a sequenced figure can be cited.
+  * Centromere sizes per chromosome come from a table tagged "citation needed". Not used
+    above; do not add them without a primary source.
+  * The 45% transposable-element figure needs its primary source (the TE page carries
+    maintenance tags); de Koning et al. 2011 supports the "over two-thirds" figure.
+  * Woese & Fox 1977 and the giant panda example come from Arne's slides; verify both
+    before they go on a slide of ours.
+FIGURES still to draw: genome size vs gene number (log-log); gene structure with exons,
+introns, GU-AG and the branch point; the HMM state diagram for a gene; a repeat-class
+pie chart or stacked bar for the human genome.
+
+LICENCE OF THE FIGURES. Decided 16 November 2026, after the book gained its
+"except where otherwise noted" carve-out. That carve-out covers a figure we are
+allowed to show and have credited; it does not make a figure we may not use
+usable. These three are in Arne's own deck and may NOT be copied into a chapter:
+
+  * Kidd 1999, marked (c) Yale.
+  * The Neanderthal ancestry-segment figures from Green et al. 2010, Science.
+  * The sequencing cost curve, Hayden 2013, Nature.
+
+The deck is his and there is no licence question about the lecture; these three
+figures inside it are other people's. Redraw each from public numbers instead:
+the cost curve is the easy one, because NHGRI publishes the underlying
+sequencing-cost data, so our own plot is an afternoon's work and is better
+anyway, being current. For the other two, use the published coordinates or
+percentages and draw our own, or drop the figure. Screenshots of database
+websites are a different and milder case -- see book/index.qmd -- but an
+abstract inside a screenshot belongs to its publisher, not to NCBI, so crop
+above it.
+-->

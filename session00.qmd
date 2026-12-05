@@ -56,6 +56,8 @@ Read the page before the lecture: the lectures assume you have seen the material
 | The capstone project | [Capstone project](capstone.qmd) |
 | Past exams | [Exam preparation](schedule.qmd#exam-preparation) |
 | Further reading for the whole course | [References](references.qmd) |
+| The source of this book: every page, notebook and interactive page | [github.com/ElofssonLab/kb8029-book](https://github.com/ElofssonLab/kb8029-book) (CC BY-SA 4.0 for the text, MIT for the code) |
+| Extra material, not part of the course and not examined | [Genomes B1](extra/session-genomes-B1.qmd) and [Genomes B2](extra/session-genomes-B2.qmd), an alternative Session 3 that was written but never taught |
 
 ## People
 

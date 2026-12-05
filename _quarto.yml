@@ -9,6 +9,8 @@ project:
     - js/playground-embed.js
     - exams/*
     - kb8029.ics
+    # the one notebook the extra genome chapters actually have
+    - extra/notebooks/genomes-b1-in-code.ipynb
     - open.html
     - watch.html
     - dp.html

@@ -47,6 +47,13 @@ book:
     - capstone.qmd
     - references.qmd
 
+  # Written but never taught: an alternative Session 3, kept here so that another
+  # teacher can pick it up. Each page says so at the top. Appendices rather than
+  # chapters, so the twelve-session run reads unchanged.
+  appendices:
+    - extra/session-genomes-B1.qmd
+    - extra/session-genomes-B2.qmd
+
   sidebar:
     tools:
       - icon: file-earmark-pdf
