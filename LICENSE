@@ -1,0 +1,64 @@
+# Licence
+
+KB8029 Bioinformatics, Stockholm University — course book, notebooks and
+interactive pages. Copyright © 2026–2027 Arne Elofsson and contributors.
+
+Two licences apply, because prose and code are reused in different ways.
+
+## Text, figures and slides: CC BY-SA 4.0
+
+The chapters (`*.qmd`), their figures, and the written material in the
+notebooks are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence.
+
+- Human-readable summary: https://creativecommons.org/licenses/by-sa/4.0/
+- Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+You may share and adapt this material, including commercially, provided you
+give credit and license your adaptations under the same terms.
+
+Share-alike is not a preference here but an obligation we inherit. The course
+builds on *Dive into Deep Learning* (Zhang, Lipton, Li & Smola) and on
+Wikipedia, both CC BY-SA 4.0, so material derived from them stays CC BY-SA 4.0.
+It also draws on EMBL-EBI Training, RCSB PDB-101 (educational tier) and Lukas
+Käll's *bibook*, all CC BY 4.0, which this licence is compatible with.
+
+## Code: MIT
+
+The code — notebook cells, `js/`, and the build and helper scripts — is
+licensed under the MIT licence:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+## What these licences do not cover
+
+Material from third parties keeps its own terms, and some of it is not ours to
+relicense:
+
+- Figures, data and text quoted from published papers, databases and websites,
+  which are credited where they appear and in `references.qmd`.
+- Past exam papers under `exams/`, which are Stockholm University examination
+  documents, published here for revision.
+- Any material whose source is named in the text as not openly licensed. In
+  particular, nothing is reproduced from Pevsner's *Bioinformatics and
+  Functional Genomics*, which is not open access and is cited only as a
+  reading reference.
+
+If you reuse a substantial part of this course, a note to arne@bioinfo.se is
+welcome but not required.
