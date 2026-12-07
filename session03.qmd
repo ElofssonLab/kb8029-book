@@ -53,7 +53,7 @@ A **biological database** is an organised collection of biological data that sup
 
 **We still need to check the evidence.** Inspect the underlying data and their quality, how an annotation was obtained, and whether cited experiments support the claim. Inclusion in a trusted database does not by itself establish that every annotation is correct. Search the literature for additional findings, and record accessions, sequence versions and retrieval dates so that the data used in an analysis can be checked again. [Behind database records](#behind-database-records) explains how experiments, analysis and curation contribute to this information.
 
-[**Further reading**]{#further-reading}
+### Further reading {#further-reading}
 
 - BBC Bitesize, [Information Systems](https://www.bbc.co.uk/bitesize/guides/zpdq7ty/revision/1){target="_blank" rel="noopener noreferrer"}, a short illustrated introduction to records and fields.
 
@@ -108,7 +108,7 @@ An older publication may consequently point to a website that no longer works. R
 A surviving example is [run SRR9451988](https://www.ebi.ac.uk/ena/browser/view/SRR9451988){target="_blank" rel="noopener noreferrer"}, linked to [experiment SRX6217698](https://www.ncbi.nlm.nih.gov/sra/SRX6217698){target="_blank" rel="noopener noreferrer"}. Its record describes a Trace conversion and a DNA library labelled HBB. The organism is olive baboon, *Papio anubis*, rather than the human HBB used in our main example. The label is a search clue, not proof that every read overlaps HBB. This optional example illustrates why checking the organism and available evidence remains necessary when the access route changes.
 :::
 
-[**Further reading**]{#further-reading-1}
+### Further reading {#further-reading-1}
 
 - EMBL-EBI Training, [The role of public databases](https://www.ebi.ac.uk/training/online/courses/bioinformatics-terrified/the-role-of-public-databases/){target="_blank" rel="noopener noreferrer"}, a short introduction to the centres that maintain and share biological data.
 - EMBL-EBI Training, [Data sharing collaborations](https://www.ebi.ac.uk/training/online/courses/bioinformatics-terrified/the-role-of-public-databases/data-sharing-collaborations/){target="_blank" rel="noopener noreferrer"}, connecting INSDC to collaborations for proteins, structures and other data.
@@ -134,7 +134,7 @@ How much DNA we examine depends on the biological question. To work out which am
 
 GenBank, ENA and Japan's DDBJ Annotated/Assembled Sequences preserve sequences deposited by researchers, from chromosome sequences to smaller DNA fragments. RefSeq maintains **reference sequences** that researchers use as common starting points for describing and comparing genomes, transcripts and proteins. A reference record contains the sequence, its identifier and annotations, such as the locations of genes or coding regions. Ensembl provides genome assemblies together with gene and transcript annotations. You may therefore find information about the same DNA region in several resources. Check what each record represents and how its annotations were obtained. Raw sequencing reads, an assembled sequence and an annotated reference are different kinds of data, even when they concern the same organism or gene.
 
-[**Further reading**]{#further-reading-2}
+### Further reading {#further-reading-2}
 
 - NHGRI, [Chromosome](https://www.genome.gov/genetics-glossary/Chromosome){target="_blank" rel="noopener noreferrer"}, a short introduction to chromosomes and how they carry genetic information.
 - NCBI, [Genome assembly glossary](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/glossary/){target="_blank" rel="noopener noreferrer"}, explaining assemblies and their components.
@@ -147,7 +147,7 @@ RNA-level resources describe the RNA products transcribed from DNA, including pr
 
 A transcript record describes an RNA sequence and its relationship to a gene. RefSeq and Ensembl provide reference transcripts and annotations, while GenBank, ENA and DDBJ preserve submitted RNA sequences. The mature transcript of a spliced gene contains joined exons, including untranslated regions where present. Its sequence therefore differs from the genomic region containing introns.
 
-**Further reading**
+#### Further reading {#transcript-sequences-further-reading .unnumbered .unlisted}
 
 - NCBI, [About RefSeq](https://www.ncbi.nlm.nih.gov/refseq/about/){target="_blank" rel="noopener noreferrer"}, introducing reference sequences and their annotations.
 
@@ -168,7 +168,7 @@ flowchart TB
 
 ***Two transcripts, same gene?*** Follow their links to the gene record. Transcripts assigned to the same gene share a linked gene identifier within the same organism, database and annotation release. For example, several human Ensembl transcript identifiers beginning with `ENST` can link to one gene identifier beginning with `ENSG`. Keep the separate transcript identifiers and versions when selecting sequences. Across databases, follow cross-references and check their context rather than compare identifier text alone. The notebook provides a [supplied-transcript parsing example](notebooks/session03-databases-in-code.html#hbb-transcript-checks){target="_blank" rel="noopener noreferrer"}; the lab asks you to investigate the biological relationships.
 
-**Further reading**
+#### Further reading {#one-gene-several-transcripts-further-reading .unnumbered .unlisted}
 
 - Ensembl, [Stable identifiers and versions](https://www.ensembl.org/info/genome/stable_ids/index.html){target="_blank" rel="noopener noreferrer"}, explaining how gene and transcript records are identified.
 
@@ -176,7 +176,7 @@ flowchart TB
 
 Noncoding RNAs are also transcripts, but function without encoding proteins. RNAcentral integrates noncoding RNA sequences from specialist resources. Rfam groups related structured RNAs and regulatory RNA elements into families using sequence and base-pairing information. A sequence record and a family record answer different questions. For example, Rfam's [RF00005](https://rfam.org/family/RF00005){target="_blank" rel="noopener noreferrer"} groups transfer RNAs (tRNAs). These help assemble proteins by delivering amino acids to ribosomes, including when HBB mRNA is translated into beta-globin. The connection to HBB is through protein synthesis: these tRNAs are not HBB transcripts.
 
-**Further reading**
+#### Further reading {#noncoding-rna-further-reading .unnumbered .unlisted}
 
 - [RNAcentral introduction](https://rnacentral.org/about-us){target="_blank" rel="noopener noreferrer"} and [Rfam introduction](https://docs.rfam.org/en/latest/about-rfam.html){target="_blank" rel="noopener noreferrer"}, distinguishing sequence integration from RNA families.
 - NHGRI, [Transfer RNA (tRNA)](https://www.genome.gov/genetics-glossary/Transfer-RNA-tRNA){target="_blank" rel="noopener noreferrer"}, explaining its role in protein synthesis.
@@ -187,7 +187,7 @@ Expression data describe where RNA is detected and how abundant it is. A transcr
 
 Gene expression produces RNA and, for protein-coding genes, protein. Expression measurements concern these products, such as the amount of RNA detected in a sample. DNA sequence, DNA copy number and regulatory features are examined separately because they describe the genetic instructions and their regulation. RNA and protein abundance can differ because translation and protein degradation affect how much protein accumulates.
 
-**Further reading**
+#### Further reading {#rna-expression-further-reading .unnumbered .unlisted}
 
 - [Expression Atlas introduction](https://www.ebi.ac.uk/gxa/about.html){target="_blank" rel="noopener noreferrer"} and [GEA sequencing submissions](https://www.ddbj.nig.ac.jp/gea/submit-sequence-e.html){target="_blank" rel="noopener noreferrer"}, explaining expression results and their underlying data.
 
@@ -195,7 +195,7 @@ Gene expression produces RNA and, for protein-coding genes, protein. Expression 
 
 An RNA sequence can be written using U or represented with T, as in `AGCUUCGA` and `AGCTTCGA`. DDBJ explicitly uses the second convention for RNA records, including noncoding RNA. **Using T does not establish that a sequence is genomic DNA or that a physical cDNA copy was made.** Read the record's molecule type and annotations to identify what the sequence represents.
 
-**Further reading**
+#### Further reading {#rna-letters-further-reading .unnumbered .unlisted}
 
 - DDBJ, [Codes for nucleotide sequence](https://www.ddbj.nig.ac.jp/ddbj/sequence-e.html#code){target="_blank" rel="noopener noreferrer"}, the passage stating the T-for-U writing convention.
 
@@ -218,7 +218,7 @@ A protein structure record may contain a model derived from experimental measure
 
 A resolution and a pLDDT are therefore not the same kind of number. Resolution describes experimental detail, whereas pLDDT estimates confidence in a prediction. Inspect the supporting data, methods and limitations even when two molecular pictures look similar. Session 6 examines protein structures, and Session 12 shows how AlphaFold predicts them.
 
-**Further reading**
+#### Further reading {#structure-further-reading .unnumbered .unlisted}
 
 - [wwPDB archive access](https://www.wwpdb.org/ftp/pdb-ftp-sites){target="_blank" rel="noopener noreferrer"}, including RCSB PDB, PDBe and PDBj.
 - [AlphaFold DB](https://alphafold.ebi.ac.uk/){target="_blank" rel="noopener noreferrer"}, providing predicted structures and confidence information.
@@ -231,7 +231,7 @@ For example, InterPro identifies a globin domain in HBB and assigns the protein 
 
 **SCOP (Structural Classification of Proteins)** classifies domains with known three-dimensional structures according to structural similarities and evolutionary relationships. Sequence-based domain matches and structural classifications provide related ways to investigate a protein.
 
-**Further reading**
+#### Further reading {#domains-families-further-reading .unnumbered .unlisted}
 
 - [InterPro](https://www.ebi.ac.uk/interpro/){target="_blank" rel="noopener noreferrer"}, integrating protein family, domain and site signatures, including Pfam.
 - [SCOP](https://scop.mrc-lmb.cam.ac.uk/){target="_blank" rel="noopener noreferrer"}, a classification of known protein structures and their domains.
@@ -247,7 +247,7 @@ Interaction resources organise different kinds of evidence about relationships b
 
 The meaning of a network connection depends on the resource and its evidence. Two proteins might bind directly, occur in the same complex without touching, or contribute to the same biological process. A STRING association can therefore support a functional relationship without establishing physical contact. Check the evidence behind a particular connection before describing the proteins as binding partners.
 
-**Further reading**
+#### Further reading {#interactions-further-reading .unnumbered .unlisted}
 
 - [IntAct](https://www.ebi.ac.uk/intact/){target="_blank" rel="noopener noreferrer"} and [BioGRID introduction](https://wiki.thebiogrid.org/doku.php/aboutus){target="_blank" rel="noopener noreferrer"}, for curated interaction evidence.
 - STRING, [What is a STRING network?](https://string-db.org/help/scores/){target="_blank" rel="noopener noreferrer"}, explaining the relationships represented by network connections.
@@ -257,7 +257,7 @@ The meaning of a network connection depends on the resource and its evidence. Tw
 
 Knowing a protein sequence does not tell us how much protein is present or where it occurs. The **Human Protein Atlas** provides information about human proteins across tissues, cells and subcellular locations, including microscopy and abundance measurements. Microscopy can reveal which parts of a cell contain a protein. Comparing protein amounts requires suitable measurements and information about how the samples were analysed. RNA and protein measurements must also be distinguished because translation and protein degradation affect protein abundance.
 
-**Further reading**
+#### Further reading {#abundance-location-further-reading .unnumbered .unlisted}
 
 - [Human Protein Atlas introduction](https://www.proteinatlas.org/about){target="_blank" rel="noopener noreferrer"}, explaining its complementary resources and methods.
 
@@ -275,7 +275,7 @@ Experiments produce measurements and observations that provide a starting point 
 
 The observations need their experimental context. The organism, sample, conditions, methods and measurement units help us interpret what was recorded and compare it with other work. This is why archives connect data files to [project, sample and experiment information](#connected-records-from-one-investigation). Data and their context together make it possible to check and reanalyse an investigation.
 
-**Further reading**
+#### Further reading {#experiments-further-reading .unnumbered .unlisted}
 
 - NHGRI, [DNA sequencing](https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet){target="_blank" rel="noopener noreferrer"} and [Phenotype](https://www.genome.gov/genetics-glossary/Phenotype){target="_blank" rel="noopener noreferrer"}, introducing sequence measurements and observable characteristics.
 - EMBL-EBI Training, [How is ENA structured?](https://www.ebi.ac.uk/training/online/courses/ena-quick-tour/what-is-ena/how-is-ena-structured/){target="_blank" rel="noopener noreferrer"}, connecting sequencing data to their project and sample descriptions.
@@ -286,7 +286,7 @@ Analysis turns observations into interpretable results and can infer additional 
 
 Other analyses assign domains from sequence information or produce three-dimensional structural models. Some structural models are fitted to experimental measurements, while others are computational predictions. Both involve analysis, but their supporting evidence differs. We therefore need to know the method and input data behind the result, rather than treating every derived result as the same kind of prediction.
 
-**Further reading**
+#### Further reading {#analysis-further-reading .unnumbered .unlisted}
 
 - RCSB PDB-101, [Methods for determining structure](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/methods-for-determining-structure){target="_blank" rel="noopener noreferrer"}, explaining how measurements contribute to atomic models.
 
@@ -296,7 +296,7 @@ Curation assesses experimental findings and computational results, then organise
 
 Curation is a process that can examine both experimental and computational information. A reviewed record can therefore contain experimentally supported findings alongside predictions or other interpretations. The review status tells us how the record has been assessed, while the evidence attached to an individual annotation tells us how that claim is supported.
 
-**Further reading**
+#### Further reading {#curation-further-reading .unnumbered .unlisted}
 
 - EMBL-EBI Training, [Manual curation](https://www.ebi.ac.uk/training/online/courses/uniprot-exploring-protein-sequence-and-functional-info/where-does-the-data-come-from/functional-information/manual-curation/){target="_blank" rel="noopener noreferrer"} and [Data evidence](https://www.ebi.ac.uk/training/online/courses/uniprot-exploring-protein-sequence-and-functional-info/where-does-the-data-come-from/data-evidence/){target="_blank" rel="noopener noreferrer"}, explaining how experimental findings and computational analyses contribute to reviewed records.
 
@@ -434,7 +434,7 @@ Check what relationship each link represents. It may connect corresponding recor
 
 The [course notebook](notebooks/session03-databases-in-code.html#uniprot-record-checks){target="_blank" rel="noopener noreferrer"} demonstrates how to retrieve specified records and inspect their identifiers and connections programmatically.
 
-[**Further watching**]{#further-watching}
+### Further watching {#further-watching}
 
 EMBL-EBI's [**Explore gene and transcript specific information**](https://www.ebi.ac.uk/training/online/courses/ensembl-data-platform/accessing-navigating-ensembl/explore-gene-and-transcript-specific-info/){target="_blank" rel="noopener noreferrer"} contains a video demonstrating gene searching, gene and transcript identifiers, and cross-references to external resources.
 
@@ -448,7 +448,7 @@ While watching, consider which identifier specifies the gene, which specifies a 
 
 For a demonstration closer to the protein-search example, [**How to search UniProtKB**](https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/proteomics-resources-at-the-ebi/uniprotkb/){target="_blank" rel="noopener noreferrer"} is a suitable alternative.
 
-[**Further reading**]{#further-reading-3}
+### Further reading {#further-reading-3}
 
 - NLM, [What are accession numbers at NCBI?](https://support.nlm.nih.gov/knowledgebase/article/KA-03434/en-us){target="_blank" rel="noopener noreferrer"}, a short explanation of accession formats, prefixes and sequence versions.
 - HGNC, [Frequently asked questions](https://www.genenames.org/help/faq/){target="_blank" rel="noopener noreferrer"}, explaining approved gene symbols and descriptive names.
@@ -543,7 +543,7 @@ print(entry["sequence"]["length"])
 The output is `P68871`, `Homo sapiens` and `147`. Those fields confirm which record came back. Keeping the file with its request URL, accession and retrieval date lets us trace the result later. The course notebook extends the example to annotations and cross-references. [JSON for P68871](https://rest.uniprot.org/uniprotkb/P68871.json) · [Notebook record check](notebooks/session03-databases-in-code.html#uniprot-record-checks){target="_blank" rel="noopener noreferrer"}.
 :::
 
-[**Further reading**]{#further-reading-4}
+### Further reading {#further-reading-4}
 
 - UCSC, [Configuring the Genome Browser display](https://genome.ucsc.edu/goldenPath/help/hgTracksHelp.html#TRACK_CONFIG), explains how to change the tracks and the detail they display.
 - EMBL-EBI Training, [Downloading sequences from Ensembl](https://www.ebi.ac.uk/training/online/courses/ensembl-data-platform/retrieving-ensembl-data/downloading-sequences/), shows how to choose genomic, transcript, coding and protein sequence exports.
@@ -724,11 +724,11 @@ An AI-generated reading list may also omit relevant work. Comparing its suggesti
 
 A more careful prompt can encourage direct links, explicit uncertainty and a shorter list when evidence is limited. These improve the request, while the source evidence determines how much confidence to place in the answer.
 
-[**Further watching**]{#literature-further-watching}
+### Further watching {#literature-further-watching}
 
 - NLM, [PubMed Online Training](https://www.nlm.nih.gov/bsd/disted/pubmed.html){target="_blank" rel="noopener noreferrer"}: short Quick Tours on topic searching, finding a citation and reaching the full text. The topic-search and full-text videos take approximately one and two minutes respectively.
 
-[**Further reading**]{#literature-further-reading}
+### Further reading {#literature-further-reading}
 
 - NLM, [PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/){target="_blank" rel="noopener noreferrer"}, for current search syntax, Search Details, filters and full-text access.
 - EMBL-EBI Training, [Europe PMC quick tour](https://www.ebi.ac.uk/training/online/courses/europepmc-quick-tour/what-is-europe-pmc/){target="_blank" rel="noopener noreferrer"}, for another route into life-sciences literature.
