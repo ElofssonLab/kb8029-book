@@ -588,7 +588,7 @@ down-weighting near-duplicates so that an over-represented subfamily
 does not dominate the counts. The exact recipe varies between programs,
 but the principle is what matters.
 
-**2. Add pseudocounts.** Turning raw counts straight into frequencies
+[**2. Add pseudocounts.**]{#pseudocounts-zero-frequencies} Turning raw counts straight into frequencies
 causes two problems. First, a residue that never appears at a position
 gets a frequency of exactly zero, and its log-odds score becomes
 $-\infty$. Second, with only 5 sequences, the absence of a residue might

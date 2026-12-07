@@ -6,9 +6,10 @@ title: "Genomes B2: What a genome contains"
 ## Extra material, not part of the course
 
 This chapter is **not** taught in KB8029 and nothing in it is examined. It is an
-alternative treatment of Session 3, written out in full but never finished: some
-notebooks it refers to do not exist, and the open checks at the foot of the page
-are still open. It is published so that another teacher can take it further.
+alternative treatment of Session 3, written out in full but never taught: the open
+checks at the foot of the page are still open, and the notebooks are minimal ones,
+written to run rather than to teach. It is published so that another teacher can take
+it further.
 :::
 
 <!--
@@ -286,12 +287,16 @@ of every record.
 
 ## The course notebook
 
-`notebooks/genomes-b2-in-code.ipynb`: genome size against gene number across the tree of
-life, pulled from the NCBI datasets API and plotted log-log; repeat content of a few
-chromosomes; a ten-line ORF finder run on a bacterial genome and then on a human region,
-with the hit counts compared; a two-state HMM run by hand with Viterbi, then a gene-model
-HMM; a small splice-site classifier compared against the annotation; and one tree built
-from a real alignment with Session 4's machinery.
+[`notebooks/genomes-b2-in-code.ipynb`](notebooks/genomes-b2-in-code.ipynb) — **built and
+executed**, and minimal: genome size against gene number across the tree of life, pulled
+from the NCBI datasets API and plotted log-log; repeat content of the same window in
+three species, from RepeatMasker; a ten-line ORF finder run on a bacterial genome and
+then on a human region, with the counts compared and the longest human reading frame
+traced to the transposon it sits in; a two-state HMM run by hand with Viterbi; and every
+`GT` in a 190 kb region counted against the splice donors that are really there. Two
+things this chapter asks for are **not** in it, and the notebook says so: a
+trained gene-model HMM, which is the lab's task 4, and a tree, which belongs with
+Session 4's alignment code.
 
 ## Check your understanding
 
@@ -371,7 +376,7 @@ renderQuiz("genomes-b2-quiz", [
 
 ## The lab
 
-Three hours, through `notebooks/genomes-b2-lab.ipynb`:
+Three hours, through [`notebooks/genomes-b2-lab.ipynb`](notebooks/genomes-b2-lab.ipynb):
 
 1. **Compare.** Pull genome size and gene number for a dozen species through the NCBI
    datasets API, plot them, and say in two sentences what the plot rules out.

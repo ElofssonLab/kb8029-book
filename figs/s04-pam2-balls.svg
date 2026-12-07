@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="405" viewBox="0 0 760 405" role="img" aria-labelledby="title desc">
+  <title id="title">Two-step paths from green to green</title>
+  <desc id="desc">The probability of staying the same color in one step is 80 percent. Either color change has probability 10 percent. The paths through green, red and blue contribute 64, 1 and 1 percent, respectively. The probability of ending green after two steps is 66 percent.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 7 8" refX="6.8" refY="4" markerWidth="7" markerHeight="8" orient="auto">
+      <path d="M0 0 7 4 0 8Z" fill="#526579"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172b41; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .rule { font-size: 16px; fill: #465b70; }
+      .column { font-size: 15px; font-weight: 650; fill: #465b70; }
+      .edge-label { font-size: 16px; font-weight: 600; }
+      .state-label { font-size: 17px; font-weight: 700; fill: #fff; }
+      .product { font-size: 18px; font-variant-numeric: tabular-nums; }
+      .sum-label { font-size: 15px; font-weight: 650; fill: #365064; }
+      .sum { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .notation { font-size: 21px; font-weight: 600; }
+    </style>
+    <g id="red">
+      <circle r="20" fill="#AC3045"/>
+      <text class="state-label" text-anchor="middle" y="6">R</text>
+    </g>
+    <g id="green">
+      <circle r="20" fill="#247154"/>
+      <text class="state-label" text-anchor="middle" y="6">G</text>
+    </g>
+    <g id="blue">
+      <circle r="20" fill="#285DA1"/>
+      <text class="state-label" text-anchor="middle" y="6">B</text>
+    </g>
+  </defs>
+
+  <rect width="760" height="405" rx="10" fill="#fff"/>
+  <text class="heading" x="26" y="38">Two-step paths from green to green</text>
+  <text class="rule" x="26" y="64">Toy model per step: 80% to stay the same color, 10% for each of the two other colors.</text>
+
+  <g text-anchor="middle">
+    <text class="column" x="76" y="105">Start</text>
+    <text class="column" x="273" y="105">After one step</text>
+    <text class="column" x="470" y="105">After two steps</text>
+    <text class="column" x="630" y="105">Path probability</text>
+    <path d="M26 114H734" stroke="#d7e1ea"/>
+
+    <g fill="none" stroke="#526579" stroke-width="1.75" marker-end="url(#arrow)">
+      <path d="M105 150H244"/>
+      <path d="M302 150H441"/>
+      <path d="M105 215H244"/>
+      <path d="M302 215H441"/>
+      <path d="M105 280H244"/>
+      <path d="M302 280H441"/>
+    </g>
+
+    <g class="edge-label">
+      <text x="174" y="140">80%</text>
+      <text x="371" y="140">80%</text>
+      <text x="174" y="205">10%</text>
+      <text x="371" y="205">10%</text>
+      <text x="174" y="270">10%</text>
+      <text x="371" y="270">10%</text>
+    </g>
+
+    <use href="#green" x="76" y="150"/>
+    <use href="#green" x="273" y="150"/>
+    <use href="#green" x="470" y="150"/>
+    <use href="#green" x="76" y="215"/>
+    <use href="#red" x="273" y="215"/>
+    <use href="#green" x="470" y="215"/>
+    <use href="#green" x="76" y="280"/>
+    <use href="#blue" x="273" y="280"/>
+    <use href="#green" x="470" y="280"/>
+
+    <g class="product">
+      <text x="630" y="156">80% × 80% = <tspan font-weight="700">64%</tspan></text>
+      <text x="630" y="221">10% × 10% = <tspan font-weight="700">1%</tspan></text>
+      <text x="630" y="286">10% × 10% = <tspan font-weight="700">1%</tspan></text>
+    </g>
+  </g>
+
+  <rect x="26" y="324" width="708" height="60" rx="7" fill="#edf5fa"/>
+  <text class="sum-label" x="44" y="347">Total probability of G → G</text>
+  <text class="sum" x="44" y="372">64% + 1% + 1% = 66%</text>
+  <text class="notation" text-anchor="end" x="716" y="363">M₂ = M₁ × M₁</text>
+</svg>

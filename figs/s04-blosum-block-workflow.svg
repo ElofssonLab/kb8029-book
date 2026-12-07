@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="670" viewBox="0 0 760 670" role="img" aria-labelledby="title desc">
+  <title id="title">From a gapped alignment to a weighted block</title>
+  <desc id="desc">Ten protein segments are aligned across 13 positions. Highlighted positions 5 through 9 contain no gaps and form a five-position block. At 80 percent identity, cluster 1 contains rows 1 through 8, cluster 2 contains row 9, and cluster 3 contains row 10. In the larger cluster, A, C and D have weight one at the first three positions. At position four E, H and Q have respective weights six eighths, one eighth and one eighth. At position five F, Y and L have weights four eighths, two eighths and two eighths. Singleton residues have weight one.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 7 8" refX="6.8" refY="4" markerWidth="7" markerHeight="8" orient="auto">
+      <path d="M0 0 7 4 0 8Z" fill="#526579"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172b41; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .panel-heading { font-size: 17px; font-weight: 700; }
+      .th, .row-label { font-size: 14px; font-weight: 650; fill: #3f566b; }
+      .res, .selected, .gap { font-family: "Cascadia Mono", Consolas, monospace; font-size: 16px; }
+      .res, .selected { font-weight: 650; }
+      .selected { fill: #6b4316; }
+      .gap { fill: #566b7f; }
+      .cluster-source { font-size: 12.5px; font-weight: 500; fill: #3f566b; }
+      .weight { font-family: "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 500; fill: #356181; }
+      .connector { font-size: 14px; font-weight: 650; fill: #405c73; }
+      .note { font-size: 14px; fill: #405c73; }
+    </style>
+  </defs>
+  <rect width="760" height="670" rx="10" fill="#fff"/>
+  <text x="28" y="38" text-anchor="start" class="heading">From a gapped alignment to a weighted block</text>
+  <text x="28" y="70" text-anchor="start" class="panel-heading">Parent alignment</text>
+  <text x="406" y="70" text-anchor="middle" class="connector">Ungapped columns 5–9</text>
+  <rect x="28" y="82" width="704" height="231" fill="#fff"/>
+<rect x="28" y="82" width="704" height="21" fill="#f1f5f9"/>
+<rect x="282" y="82" width="250" height="231" fill="#fff2d9"/>
+<path d="M28 82V313M82 82V313M132 82V313M182 82V313M232 82V313M282 82V313M332 82V313M382 82V313M432 82V313M482 82V313M532 82V313M582 82V313M632 82V313M682 82V313M732 82V313M28 82H732M28 103H732M28 124H732M28 145H732M28 166H732M28 187H732M28 208H732M28 229H732M28 250H732M28 271H732M28 292H732M28 313H732" fill="none" stroke="#d1dce5"/>
+<rect x="282" y="82" width="250" height="231" fill="none" stroke="#ad7226" stroke-width="2"/>
+<text x="55" y="97.5" text-anchor="middle" class="th">Row</text>
+<text x="107" y="97.5" text-anchor="middle" class="th">1</text>
+<text x="157" y="97.5" text-anchor="middle" class="th">2</text>
+<text x="207" y="97.5" text-anchor="middle" class="th">3</text>
+<text x="257" y="97.5" text-anchor="middle" class="th">4</text>
+<text x="307" y="97.5" text-anchor="middle" class="th">5</text>
+<text x="357" y="97.5" text-anchor="middle" class="th">6</text>
+<text x="407" y="97.5" text-anchor="middle" class="th">7</text>
+<text x="457" y="97.5" text-anchor="middle" class="th">8</text>
+<text x="507" y="97.5" text-anchor="middle" class="th">9</text>
+<text x="557" y="97.5" text-anchor="middle" class="th">10</text>
+<text x="607" y="97.5" text-anchor="middle" class="th">11</text>
+<text x="657" y="97.5" text-anchor="middle" class="th">12</text>
+<text x="707" y="97.5" text-anchor="middle" class="th">13</text>
+<text x="55" y="118.5" text-anchor="middle" class="row-label">1</text>
+<text x="107" y="118.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="118.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="118.5" text-anchor="middle" class="res">T</text>
+<text x="257" y="118.5" text-anchor="middle" class="gap">–</text>
+<text x="307" y="118.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="118.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="118.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="118.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="118.5" text-anchor="middle" class="selected">F</text>
+<text x="557" y="118.5" text-anchor="middle" class="res">H</text>
+<text x="607" y="118.5" text-anchor="middle" class="res">P</text>
+<text x="657" y="118.5" text-anchor="middle" class="gap">–</text>
+<text x="707" y="118.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="139.5" text-anchor="middle" class="row-label">2</text>
+<text x="107" y="139.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="139.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="139.5" text-anchor="middle" class="res">S</text>
+<text x="257" y="139.5" text-anchor="middle" class="res">Q</text>
+<text x="307" y="139.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="139.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="139.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="139.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="139.5" text-anchor="middle" class="selected">F</text>
+<text x="557" y="139.5" text-anchor="middle" class="res">H</text>
+<text x="607" y="139.5" text-anchor="middle" class="gap">–</text>
+<text x="657" y="139.5" text-anchor="middle" class="gap">–</text>
+<text x="707" y="139.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="160.5" text-anchor="middle" class="row-label">3</text>
+<text x="107" y="160.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="160.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="160.5" text-anchor="middle" class="gap">–</text>
+<text x="257" y="160.5" text-anchor="middle" class="res">R</text>
+<text x="307" y="160.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="160.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="160.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="160.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="160.5" text-anchor="middle" class="selected">Y</text>
+<text x="557" y="160.5" text-anchor="middle" class="res">H</text>
+<text x="607" y="160.5" text-anchor="middle" class="res">P</text>
+<text x="657" y="160.5" text-anchor="middle" class="res">A</text>
+<text x="707" y="160.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="181.5" text-anchor="middle" class="row-label">4</text>
+<text x="107" y="181.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="181.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="181.5" text-anchor="middle" class="res">T</text>
+<text x="257" y="181.5" text-anchor="middle" class="res">Q</text>
+<text x="307" y="181.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="181.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="181.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="181.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="181.5" text-anchor="middle" class="selected">Y</text>
+<text x="557" y="181.5" text-anchor="middle" class="res">H</text>
+<text x="607" y="181.5" text-anchor="middle" class="gap">–</text>
+<text x="657" y="181.5" text-anchor="middle" class="res">A</text>
+<text x="707" y="181.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="202.5" text-anchor="middle" class="row-label">5</text>
+<text x="107" y="202.5" text-anchor="middle" class="gap">–</text>
+<text x="157" y="202.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="202.5" text-anchor="middle" class="res">Q</text>
+<text x="257" y="202.5" text-anchor="middle" class="res">E</text>
+<text x="307" y="202.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="202.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="202.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="202.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="202.5" text-anchor="middle" class="selected">L</text>
+<text x="557" y="202.5" text-anchor="middle" class="res">N</text>
+<text x="607" y="202.5" text-anchor="middle" class="res">P</text>
+<text x="657" y="202.5" text-anchor="middle" class="res">K</text>
+<text x="707" y="202.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="223.5" text-anchor="middle" class="row-label">6</text>
+<text x="107" y="223.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="223.5" text-anchor="middle" class="res">R</text>
+<text x="207" y="223.5" text-anchor="middle" class="res">T</text>
+<text x="257" y="223.5" text-anchor="middle" class="res">E</text>
+<text x="307" y="223.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="223.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="223.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="223.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="223.5" text-anchor="middle" class="selected">L</text>
+<text x="557" y="223.5" text-anchor="middle" class="res">H</text>
+<text x="607" y="223.5" text-anchor="middle" class="res">P</text>
+<text x="657" y="223.5" text-anchor="middle" class="gap">–</text>
+<text x="707" y="223.5" text-anchor="middle" class="gap">–</text>
+<text x="55" y="244.5" text-anchor="middle" class="row-label">7</text>
+<text x="107" y="244.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="244.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="244.5" text-anchor="middle" class="gap">–</text>
+<text x="257" y="244.5" text-anchor="middle" class="res">Q</text>
+<text x="307" y="244.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="244.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="244.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="244.5" text-anchor="middle" class="selected">H</text>
+<text x="507" y="244.5" text-anchor="middle" class="selected">F</text>
+<text x="557" y="244.5" text-anchor="middle" class="res">N</text>
+<text x="607" y="244.5" text-anchor="middle" class="res">P</text>
+<text x="657" y="244.5" text-anchor="middle" class="res">R</text>
+<text x="707" y="244.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="265.5" text-anchor="middle" class="row-label">8</text>
+<text x="107" y="265.5" text-anchor="middle" class="res">M</text>
+<text x="157" y="265.5" text-anchor="middle" class="res">K</text>
+<text x="207" y="265.5" text-anchor="middle" class="res">T</text>
+<text x="257" y="265.5" text-anchor="middle" class="res">E</text>
+<text x="307" y="265.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="265.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="265.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="265.5" text-anchor="middle" class="selected">Q</text>
+<text x="507" y="265.5" text-anchor="middle" class="selected">F</text>
+<text x="557" y="265.5" text-anchor="middle" class="gap">–</text>
+<text x="607" y="265.5" text-anchor="middle" class="res">P</text>
+<text x="657" y="265.5" text-anchor="middle" class="gap">–</text>
+<text x="707" y="265.5" text-anchor="middle" class="res">L</text>
+<text x="55" y="286.5" text-anchor="middle" class="row-label">9</text>
+<text x="107" y="286.5" text-anchor="middle" class="res">V</text>
+<text x="157" y="286.5" text-anchor="middle" class="res">L</text>
+<text x="207" y="286.5" text-anchor="middle" class="res">R</text>
+<text x="257" y="286.5" text-anchor="middle" class="res">Y</text>
+<text x="307" y="286.5" text-anchor="middle" class="selected">A</text>
+<text x="357" y="286.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="286.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="286.5" text-anchor="middle" class="selected">T</text>
+<text x="507" y="286.5" text-anchor="middle" class="selected">K</text>
+<text x="557" y="286.5" text-anchor="middle" class="res">N</text>
+<text x="607" y="286.5" text-anchor="middle" class="res">Q</text>
+<text x="657" y="286.5" text-anchor="middle" class="gap">–</text>
+<text x="707" y="286.5" text-anchor="middle" class="res">R</text>
+<text x="55" y="307.5" text-anchor="middle" class="row-label">10</text>
+<text x="107" y="307.5" text-anchor="middle" class="res">L</text>
+<text x="157" y="307.5" text-anchor="middle" class="res">L</text>
+<text x="207" y="307.5" text-anchor="middle" class="gap">–</text>
+<text x="257" y="307.5" text-anchor="middle" class="res">K</text>
+<text x="307" y="307.5" text-anchor="middle" class="selected">S</text>
+<text x="357" y="307.5" text-anchor="middle" class="selected">C</text>
+<text x="407" y="307.5" text-anchor="middle" class="selected">D</text>
+<text x="457" y="307.5" text-anchor="middle" class="selected">E</text>
+<text x="507" y="307.5" text-anchor="middle" class="selected">P</text>
+<text x="557" y="307.5" text-anchor="middle" class="gap">–</text>
+<text x="607" y="307.5" text-anchor="middle" class="res">F</text>
+<text x="657" y="307.5" text-anchor="middle" class="res">A</text>
+<text x="707" y="307.5" text-anchor="middle" class="res">R</text>
+  <path d="M407 317V345H152V366" fill="none" stroke="#526579" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="279" y="339" text-anchor="middle" class="connector">Columns 5–9</text>
+  <text x="28" y="390" text-anchor="start" class="panel-heading">Ungapped block</text>
+  <text x="389" y="390" text-anchor="start" class="panel-heading">Consolidated block</text>
+  <rect x="28" y="401" width="248" height="242" fill="#fff"/>
+<rect x="28" y="401" width="248" height="22" fill="#f1f5f9"/>
+<rect x="28" y="423" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="445" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="467" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="489" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="511" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="533" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="555" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="577" width="38" height="22" fill="#e9f2fb"/>
+<rect x="28" y="599" width="38" height="22" fill="#eaf4ee"/>
+<rect x="28" y="621" width="38" height="22" fill="#edf0f5"/>
+<path d="M28 401V643M66 401V643M108 401V643M150 401V643M192 401V643M234 401V643M276 401V643M28 401H276M28 423H276M28 445H276M28 467H276M28 489H276M28 511H276M28 533H276M28 555H276M28 577H276M28 599H276M28 621H276M28 643H276" fill="none" stroke="#d1dce5"/>
+<text x="47" y="417" text-anchor="middle" class="th">Row</text>
+<text x="87" y="417" text-anchor="middle" class="th">1</text>
+<text x="129" y="417" text-anchor="middle" class="th">2</text>
+<text x="171" y="417" text-anchor="middle" class="th">3</text>
+<text x="213" y="417" text-anchor="middle" class="th">4</text>
+<text x="255" y="417" text-anchor="middle" class="th">5</text>
+<text x="47" y="439" text-anchor="middle" class="row-label">1</text>
+<text x="87" y="439" text-anchor="middle" class="res">A</text>
+<text x="129" y="439" text-anchor="middle" class="res">C</text>
+<text x="171" y="439" text-anchor="middle" class="res">D</text>
+<text x="213" y="439" text-anchor="middle" class="res">E</text>
+<text x="255" y="439" text-anchor="middle" class="res">F</text>
+<text x="47" y="461" text-anchor="middle" class="row-label">2</text>
+<text x="87" y="461" text-anchor="middle" class="res">A</text>
+<text x="129" y="461" text-anchor="middle" class="res">C</text>
+<text x="171" y="461" text-anchor="middle" class="res">D</text>
+<text x="213" y="461" text-anchor="middle" class="res">E</text>
+<text x="255" y="461" text-anchor="middle" class="res">F</text>
+<text x="47" y="483" text-anchor="middle" class="row-label">3</text>
+<text x="87" y="483" text-anchor="middle" class="res">A</text>
+<text x="129" y="483" text-anchor="middle" class="res">C</text>
+<text x="171" y="483" text-anchor="middle" class="res">D</text>
+<text x="213" y="483" text-anchor="middle" class="res">E</text>
+<text x="255" y="483" text-anchor="middle" class="res">Y</text>
+<text x="47" y="505" text-anchor="middle" class="row-label">4</text>
+<text x="87" y="505" text-anchor="middle" class="res">A</text>
+<text x="129" y="505" text-anchor="middle" class="res">C</text>
+<text x="171" y="505" text-anchor="middle" class="res">D</text>
+<text x="213" y="505" text-anchor="middle" class="res">E</text>
+<text x="255" y="505" text-anchor="middle" class="res">Y</text>
+<text x="47" y="527" text-anchor="middle" class="row-label">5</text>
+<text x="87" y="527" text-anchor="middle" class="res">A</text>
+<text x="129" y="527" text-anchor="middle" class="res">C</text>
+<text x="171" y="527" text-anchor="middle" class="res">D</text>
+<text x="213" y="527" text-anchor="middle" class="res">E</text>
+<text x="255" y="527" text-anchor="middle" class="res">L</text>
+<text x="47" y="549" text-anchor="middle" class="row-label">6</text>
+<text x="87" y="549" text-anchor="middle" class="res">A</text>
+<text x="129" y="549" text-anchor="middle" class="res">C</text>
+<text x="171" y="549" text-anchor="middle" class="res">D</text>
+<text x="213" y="549" text-anchor="middle" class="res">E</text>
+<text x="255" y="549" text-anchor="middle" class="res">L</text>
+<text x="47" y="571" text-anchor="middle" class="row-label">7</text>
+<text x="87" y="571" text-anchor="middle" class="res">A</text>
+<text x="129" y="571" text-anchor="middle" class="res">C</text>
+<text x="171" y="571" text-anchor="middle" class="res">D</text>
+<text x="213" y="571" text-anchor="middle" class="res">H</text>
+<text x="255" y="571" text-anchor="middle" class="res">F</text>
+<text x="47" y="593" text-anchor="middle" class="row-label">8</text>
+<text x="87" y="593" text-anchor="middle" class="res">A</text>
+<text x="129" y="593" text-anchor="middle" class="res">C</text>
+<text x="171" y="593" text-anchor="middle" class="res">D</text>
+<text x="213" y="593" text-anchor="middle" class="res">Q</text>
+<text x="255" y="593" text-anchor="middle" class="res">F</text>
+<text x="47" y="615" text-anchor="middle" class="row-label">9</text>
+<text x="87" y="615" text-anchor="middle" class="res">A</text>
+<text x="129" y="615" text-anchor="middle" class="res">C</text>
+<text x="171" y="615" text-anchor="middle" class="res">D</text>
+<text x="213" y="615" text-anchor="middle" class="res">T</text>
+<text x="255" y="615" text-anchor="middle" class="res">K</text>
+<text x="47" y="637" text-anchor="middle" class="row-label">10</text>
+<text x="87" y="637" text-anchor="middle" class="res">S</text>
+<text x="129" y="637" text-anchor="middle" class="res">C</text>
+<text x="171" y="637" text-anchor="middle" class="res">D</text>
+<text x="213" y="637" text-anchor="middle" class="res">E</text>
+<text x="255" y="637" text-anchor="middle" class="res">P</text>
+  <rect x="389" y="401" width="343" height="167" fill="#fff"/>
+<rect x="389" y="401" width="343" height="23" fill="#f1f5f9"/>
+<rect x="389" y="424" width="343" height="72" fill="#e9f2fb"/>
+<rect x="389" y="496" width="343" height="36" fill="#eaf4ee"/>
+<rect x="389" y="532" width="343" height="36" fill="#edf0f5"/>
+<path d="M389 401V568M463 401V568M499 401V568M535 401V568M571 401V568M651 401V568M732 401V568M389 401H732M389 424H732M389 496H732M389 532H732M389 568H732" fill="none" stroke="#d1dce5"/>
+<text x="426" y="417.5" text-anchor="middle" class="th">Group</text>
+<text x="481" y="417.5" text-anchor="middle" class="th">1</text>
+<text x="517" y="417.5" text-anchor="middle" class="th">2</text>
+<text x="553" y="417.5" text-anchor="middle" class="th">3</text>
+<text x="611" y="417.5" text-anchor="middle" class="th">4</text>
+<text x="691.5" y="417.5" text-anchor="middle" class="th">5</text>
+<text x="426" y="457" text-anchor="middle" class="row-label">Cluster 1</text>
+<text x="426" y="474" text-anchor="middle" class="cluster-source">Rows 1–8</text>
+<text x="481" y="456" text-anchor="middle" class="res">A</text>
+<text x="481" y="475" text-anchor="middle" class="weight">8/8</text>
+<text x="517" y="456" text-anchor="middle" class="res">C</text>
+<text x="517" y="475" text-anchor="middle" class="weight">8/8</text>
+<text x="553" y="456" text-anchor="middle" class="res">D</text>
+<text x="553" y="475" text-anchor="middle" class="weight">8/8</text>
+<text x="595" y="447" text-anchor="middle" class="res">E</text>
+<text x="614" y="447" text-anchor="start" class="weight">6/8</text>
+<text x="595" y="465" text-anchor="middle" class="res">H</text>
+<text x="614" y="465" text-anchor="start" class="weight">1/8</text>
+<text x="595" y="483" text-anchor="middle" class="res">Q</text>
+<text x="614" y="483" text-anchor="start" class="weight">1/8</text>
+<text x="675.5" y="447" text-anchor="middle" class="res">F</text>
+<text x="694.5" y="447" text-anchor="start" class="weight">4/8</text>
+<text x="675.5" y="465" text-anchor="middle" class="res">Y</text>
+<text x="694.5" y="465" text-anchor="start" class="weight">2/8</text>
+<text x="675.5" y="483" text-anchor="middle" class="res">L</text>
+<text x="694.5" y="483" text-anchor="start" class="weight">2/8</text>
+<text x="426" y="510" text-anchor="middle" class="row-label">Cluster 2</text>
+<text x="426" y="525" text-anchor="middle" class="cluster-source">Row 9</text>
+<text x="481" y="519" text-anchor="middle" class="res">A<tspan dx="4" class="weight">1</tspan></text>
+<text x="517" y="519" text-anchor="middle" class="res">C<tspan dx="4" class="weight">1</tspan></text>
+<text x="553" y="519" text-anchor="middle" class="res">D<tspan dx="4" class="weight">1</tspan></text>
+<text x="611" y="519" text-anchor="middle" class="res">T<tspan dx="4" class="weight">1</tspan></text>
+<text x="691.5" y="519" text-anchor="middle" class="res">K<tspan dx="4" class="weight">1</tspan></text>
+<text x="426" y="546" text-anchor="middle" class="row-label">Cluster 3</text>
+<text x="426" y="561" text-anchor="middle" class="cluster-source">Row 10</text>
+<text x="481" y="555" text-anchor="middle" class="res">S<tspan dx="4" class="weight">1</tspan></text>
+<text x="517" y="555" text-anchor="middle" class="res">C<tspan dx="4" class="weight">1</tspan></text>
+<text x="553" y="555" text-anchor="middle" class="res">D<tspan dx="4" class="weight">1</tspan></text>
+<text x="611" y="555" text-anchor="middle" class="res">E<tspan dx="4" class="weight">1</tspan></text>
+<text x="691.5" y="555" text-anchor="middle" class="res">P<tspan dx="4" class="weight">1</tspan></text>
+  <text x="332" y="456" text-anchor="middle" class="connector">Clusters at</text>
+  <text x="332" y="476" text-anchor="middle" class="connector">80% identity</text>
+  <path d="M285 488H380" fill="none" stroke="#526579" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="389" y="595" text-anchor="start" class="note">Residue weights sum to 1 at each position.</text>
+</svg>

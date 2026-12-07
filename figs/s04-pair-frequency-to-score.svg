@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="184" viewBox="0 0 780 184" role="img" aria-labelledby="title desc">
+  <title id="title">From pair frequencies to a score</title>
+  <desc id="desc">C–C is observed in 20 percent of pairs and expected in 4 percent by chance. That is five times as common, giving a half-bit score of plus five.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#48627b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="182" rx="14" fill="#f8fafc" stroke="#c8d4e1"/>
+  <g font-family="system-ui, Arial, sans-serif" fill="#142c43" text-anchor="middle">
+    <text x="390" y="38" font-size="25" font-weight="700">From pair frequencies to a score</text>
+    <rect x="18" y="56" width="224" height="108" rx="10" fill="#e6f2fa" stroke="#b3cde0"/>
+    <rect x="278" y="56" width="224" height="108" rx="10" fill="#e9eff9" stroke="#b3c4e0"/>
+    <rect x="538" y="56" width="224" height="108" rx="10" fill="#e5f4ed" stroke="#a9cabd"/>
+    <text x="130" y="85" font-size="19" font-weight="600">C–C frequencies</text>
+    <text x="130" y="116" font-size="21" font-weight="700">20% observed</text>
+    <text x="130" y="144" font-size="19">4% expected by chance</text>
+    <text x="390" y="85" font-size="19" font-weight="600">Compare</text>
+    <text x="390" y="116" font-size="23" font-weight="700">20% ÷ 4% = 5</text>
+    <text x="390" y="144" font-size="19">five times as common</text>
+    <text x="650" y="85" font-size="19" font-weight="600">Score</text>
+    <text x="650" y="125" font-size="32" font-weight="700" fill="#164e3d">+5</text>
+    <text x="650" y="148" font-size="19">half-bit units</text>
+  </g>
+  <path d="M248 110H269" fill="none" stroke="#48627b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M508 110H529" fill="none" stroke="#48627b" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

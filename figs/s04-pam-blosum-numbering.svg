@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="219" viewBox="0 0 780 219" role="img" aria-labelledby="title desc">
+  <title id="title">PAM and BLOSUM numbers run in opposite directions</title>
+  <desc id="desc">From closer comparisons to more divergent comparisons, the PAM number increases from 30 to 250, while the BLOSUM number decreases from 80 to 45.</desc>
+  <defs>
+    <marker id="arrow-head" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#48627b"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="217" rx="14" fill="#f8fafc" stroke="#c8d4e1"/>
+  <g font-family="system-ui, Arial, sans-serif" fill="#142c43" text-anchor="middle">
+    <text x="390" y="35" font-size="25" font-weight="700">PAM and BLOSUM numbers run in opposite directions</text>
+    <text x="196" y="72" font-size="20" font-weight="600">Closer sequences</text>
+    <text x="584" y="72" font-size="20" font-weight="600">More divergent sequences</text>
+    <rect x="93" y="89" width="206" height="43" rx="8" fill="#e6f2fa" stroke="#b3cde0"/>
+    <rect x="481" y="89" width="206" height="43" rx="8" fill="#e6f2fa" stroke="#b3cde0"/>
+    <rect x="93" y="149" width="206" height="43" rx="8" fill="#e5f4ed" stroke="#a9cabd"/>
+    <rect x="481" y="149" width="206" height="43" rx="8" fill="#e5f4ed" stroke="#a9cabd"/>
+    <text x="196" y="117" font-size="23" font-weight="700">PAM30</text>
+    <text x="584" y="117" font-size="23" font-weight="700">PAM250</text>
+    <text x="196" y="177" font-size="23" font-weight="700">BLOSUM80</text>
+    <text x="584" y="177" font-size="23" font-weight="700">BLOSUM45</text>
+    <text x="390" y="102" font-size="16" font-weight="600">Higher PAM number</text>
+    <text x="390" y="162" font-size="16" font-weight="600">Lower BLOSUM number</text>
+  </g>
+  <path d="M310 115H468" fill="none" stroke="#48627b" stroke-width="2.4" marker-end="url(#arrow-head)"/>
+  <path d="M310 175H468" fill="none" stroke="#48627b" stroke-width="2.4" marker-end="url(#arrow-head)"/>
+</svg>

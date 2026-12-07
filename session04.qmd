@@ -13,17 +13,13 @@
 ## Sources and figure provenance {.unnumbered .unlisted}
 
 The worked examples in this chapter use illustrative protein
-sequences and scoring rules. The accompanying lecture explores
-them in more detail. Dayhoff, Schwartz & Orcutt
-(1978), *Atlas of Protein Sequence and Structure*, pp. 345–352,
-introduced the PAM matrices. Henikoff & Henikoff (1992), *PNAS*
-89:10915–10919, introduced the BLOSUM matrices. Other background
+sequences and scoring rules. The original publications on substitution
+matrices are listed under [Further reading](#substitution-matrices-further-reading).
+Other background
 sources include Wikipedia’s [Gap penalty](https://en.wikipedia.org/wiki/Gap_penalty),
 [Standard score](https://en.wikipedia.org/wiki/Standard_score),
 [Kullback–Leibler divergence](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence),
 [Sequence homology](https://en.wikipedia.org/wiki/Sequence_homology),
-[Point accepted mutation](https://en.wikipedia.org/wiki/Point_accepted_mutation),
-[BLOSUM](https://en.wikipedia.org/wiki/BLOSUM),
 [Multiple sequence alignment](https://en.wikipedia.org/wiki/Multiple_sequence_alignment)
 — CC BY-SA 4.0; the notebook's core algorithm code is adapted from Lukas
 Käll's [*bibook*](https://github.com/statisticalbiotechnology/bibook)
@@ -42,7 +38,10 @@ AI-generated. The gap-cost comparison in @fig-session04-gap-penalty
 was drawn for this book using illustrative costs. The dot plot in
 @fig-s04-dot-plot was drawn from the two example strings using exact
 letter matches. The cooking illustration in
-@fig-s04-alignment-ingredients was generated with ImageGen.
+@fig-s04-alignment-ingredients and the detectives in
+@fig-s04-pam-blosum-detectives were generated with ImageGen.
+The sequences and changes in @fig-s04-pam-branch-counts are illustrative.
+The colour transitions in @fig-s04-pam2-balls use a three-state model.
 
 :::
 
@@ -59,7 +58,7 @@ letter matches. The cooking illustration in
 Session 3 showed how to find DNA, RNA and protein sequences, identify what each record represents, and check its organism, version and supporting evidence. We now ask how to compare the sequences we retrieve. How similar are two proteins, and what can that similarity tell us about their evolutionary relationship? Answering requires deciding which residues to compare. Session 4 develops sequence alignment as a way to establish this correspondence, first between two sequences and then among several. By the end of this session you should be able to:
 
 1.  explain homology, orthologs and paralogs, distinguish ancestry from sequence identity and similarity, and explain why comparing sequences requires alignment; construct simple global and local alignments using the Needleman–Wunsch and Smith–Waterman algorithms;
-2.  explain how substitution scores and linear or affine gap penalties affect an alignment, describe the main steps in deriving PAM and BLOSUM matrices, and compare their assumptions, numbering and use;
+2.  explain how substitution scores and linear or affine gap penalties affect an alignment, describe how to derive Point Accepted Mutation (PAM) and Blocks Substitution Matrix (BLOSUM) scores, and explain what their numbers mean;
 3.  describe progressive multiple sequence alignment and the role of its guide tree, compare iterative and consistency-based approaches, and interpret conserved and variable positions using column entropy and sequence logos.
 
 ![Three skills for this session: align two sequences, explain scoring choices, and construct and interpret multiple sequence alignments (MSAs).](figs/s04-goals.svg){#fig-s04-goals fig-alt="Three panels: align two sequences using global and local algorithms; explain PAM, BLOSUM and gap scoring; build and read multiple alignments using methods, entropy and sequence logos." width="100%"}
@@ -146,7 +145,7 @@ We therefore need **specialised alignment algorithms** that find a
 best-scoring alignment efficiently. The next section shows how
 these algorithms reuse work across many candidates.
 
-[**Further reading**]{#alignment-further-reading}
+### Further reading {#alignment-further-reading}
 
 - Jeffrey R. Chasnov, [Sequence alignment by brute force](https://www.math.hkust.edu.hk/~machas/mathematical-biology.pdf#page=108){target="_blank" rel="noopener noreferrer"},
   *Mathematical Biology*, Section 7.2, pp. 102–103, explains how the number
@@ -268,7 +267,7 @@ To reconstruct a global alignment, start at the bottom right
 and follow those arrows **backward** to the origin. Each step adds a
 column to the left of the columns already recovered.
 
-[**Further reading**]{#global-alignment-further-reading}
+### Further reading {#global-alignment-further-reading}
 
 - Saul B. Needleman and Christian D. Wunsch, [A general method applicable to the search for similarities in the amino acid sequence of two proteins](https://bytes.usc.edu/cs270/docs/needleman-wunsch-1970.pdf){target="_blank" rel="noopener noreferrer"},
   *Journal of Molecular Biology* (1970), introduces the matrix method for comparing protein sequences.
@@ -310,7 +309,7 @@ matrix**. Follow the stored arrows backward to the **first zero**.
 A step that gives zero can leave an incoming arrow in that cell.
 The traceback ends at the zero even when such arrows are visible.
 
-[**Further reading**]{#local-alignment-further-reading}
+### Further reading {#local-alignment-further-reading}
 
 - Temple F. Smith and Michael S. Waterman, [Identification of common molecular subsequences](https://dornsife.usc.edu/msw/wp-content/uploads/sites/236/2023/09/msw-042.pdf){target="_blank" rel="noopener noreferrer"},
   *Journal of Molecular Biology* (1981), sets out the local alignment recurrence and its traceback rule.
@@ -419,21 +418,19 @@ us what to add when two residues share an alignment column. A **gap
 cost** tells us what to subtract when a column pairs a residue with
 a gap.
 
-![Cooking up a sequence alignment](figs/s04-alignment-ingredients.png){#fig-s04-alignment-ingredients fig-alt="A cartoon chef stirs a bowl labelled Dynamic programming. A tin labelled Residue-pair scores pours in pairs of amino-acid tiles. A second tin labelled Gap costs pours in dash tiles, and one dash runs away." width="100%"}
+![Cooking up a sequence alignment](figs/s04-alignment-ingredients.png){#fig-s04-alignment-ingredients fig-alt="A cartoon chef stirs a bowl labelled Sequence alignment algorithm. A tin labelled Residue-pair scores pours in pairs of amino-acid tiles. A second tin labelled Gap costs pours in dash tiles, and one dash runs away." width="100%"}
 
-#### Score a pair of residues
+#### A score for a pair of residues {#score-a-pair-of-residues}
 
-A **substitution matrix** is a lookup table for the scores of all
-residue pairs in a given scoring scheme. A simple matrix for the
-20 standard amino acids has 20 rows and 20 columns. Each score
-depends only on the two amino acids being paired. More sophisticated
-scoring schemes can also take into account where the residues occur
-in their respective sequences.
+A **substitution matrix** is a lookup table for matching two amino
+acids in an alignment column. A basic matrix for the 20 standard
+amino acids has 20 rows and 20 columns. The entry where the two letters
+meet gives their score. A matrix that assigns $+3$ to isoleucine and
+valine gives that pair $+3$ in every alignment column.
 
-In the next subchapter, we’ll look at two widely used families of
-substitution matrices, **PAM** and **BLOSUM**, and see how they use
-statistics from different sets of related proteins to derive their
-scores.
+Keeping the same score for a pair at every position makes the table
+simple and useful. [PAM and BLOSUM](#sec-s04-matrices) are two
+widely used ways to fill that kind of table using related proteins.
 
 #### Decide what a gap costs {#sec-s04-gaps}
 
@@ -454,172 +451,519 @@ alignment. Its cost can depend on its length and where it falls.
 
 ![One run of three gap positions and three separate gaps cost 6 points each under the illustrated linear rule. Under the affine rule they cost 6 and 12. A position-dependent surcharge raises the same three-position run from 6 outside the protected region to 18 inside it. Orange marks positions in the reference row opposite the displayed sequence.](figs/s04-gap-costs.png){#fig-session04-gap-penalty fig-alt="Three panels compare the cost of placing three gaps in the same short sequence. Linear cost is 6 for one run or three. Affine cost is 6 for one run and 12 for three. A surcharge of 4 per gap position in the orange region increases the cost of one run from 6 to 18." width="100%"}
 
-## Substitution matrices: PAM and BLOSUM {#sec-s04-matrices}
+## PAM and BLOSUM turn substitutions into scores {#sec-s04-matrices}
 
-The other ingredient of the alignment score is the substitution score
-$s(x_i, y_j)$. These scores are **log-odds scores**, the logarithms of
-probability ratios from Session 1. Roughly, the score of residues $a$
-and $b$ is the log of how often they are aligned in related proteins,
-divided by how often they would pair by chance given how common each
-residue is. A **positive** score therefore means that the pair is seen
-more often among related sequences than expected by chance, and a
-**negative** score that it is seen less often. Conservative
-substitutions (K and R, I and V) consequently score positively.
-Session 5's profiles use the same idea, one column at a time. Two
-families of substitution matrices dominate, and they differ in the data
-and the model they are built from:
+PAM and BLOSUM are among the simplest widely used substitution matrices.
+Both use the [residue-pair lookup table](#score-a-pair-of-residues)
+introduced earlier. In a given matrix, a pair such as isoleucine and
+valine gets the same score wherever it appears. The two letters
+determine the score.
 
-- **PAM** (Point Accepted Mutations; Dayhoff, Schwartz & Orcutt, 1978)
-  is based on **global** alignments of **closely related** proteins and
-  uses an *explicit* evolutionary model. The sequences are arranged into
-  phylogenetic trees, ancestral sequences are inferred, and
-  substitutions are counted along the branches of the tree. Matrices for
-  larger distances (PAM250) are then extrapolated from the one for very
-  short distances. Three quantities do the work. The **frequency** of
-  each amino acid says how often it occurs at all. Its **mutability**
-  says how often it was seen to change, divided by how often it could
-  have --- and the two do not track each other, which is the first
-  surprise in Dayhoff's paper. Dividing an observed substitution rate by
-  what chance alone would give is an **odds ratio**; taking its logarithm
-  turns "rarer than chance" into a negative number and "commoner" into a
-  positive one, which is why every substitution matrix holds log-odds
-  rather than probabilities. Extrapolation is then matrix multiplication:
-  PAM2 is PAM1 applied twice, PAM250 is PAM1 applied two hundred and
-  fifty times.
-- **BLOSUM** (BLOcks SUbstitution Matrix; Henikoff & Henikoff, 1992) is
-  instead based on **local**, ungapped alignments of **distantly
-  related** proteins. Substitution frequencies are counted directly from
-  conserved blocks of real multiple alignments, with no phylogenetic tree
-  and no extrapolation. Each BLOSUM matrix (BLOSUM45, BLOSUM62, BLOSUM80,
-  ...) is therefore derived independently of the others.
+That simple scoring rule often suffices. A fixed matrix and a gap cost
+can line up a domain shared by two proteins or help find likely
+relatives in a database. If the question is how much a *particular*
+position can change, a family-specific profile can give different scores at different
+positions. We return to profiles in Session 5.
 
-The two families are easy to confuse, because their numbering runs in
-*opposite* directions. A **higher** PAM number means a **more distant**
-comparison, so PAM250 suits more divergent sequences than PAM100. A
-**higher** BLOSUM number, in contrast, means a **closer** comparison, so
-BLOSUM80 suits more similar sequences than BLOSUM45.
+The **Point Accepted Mutation (PAM)** model estimates which replacements
+are likely over evolutionary time. The **Blocks Substitution Matrix
+(BLOSUM)** family counts amino-acid pairs in conserved regions of
+related proteins. Each turns its results into the simple lookup table
+used by the alignment algorithm.
 
-### The same two sequences, three times {#sec-s04-three}
+![Two detectives, two ways to build a score table. PAM traces amino-acid changes on a tree. BLOSUM counts pairs in conserved blocks and groups closely similar segments.](figs/s04-pam-blosum-detectives.png){#fig-s04-pam-blosum-detectives fig-alt="Two cartoon detectives examine different clues. One traces the path A to G and back to A, and the other groups similar alignment rows. Both point to a small table of illustrative amino-acid pair scores." width="65%"}
 
-Use the shorter exercise pair $x = \texttt{AWGHE}$ and
-$y = \texttt{AWHEA}$ to compare scoring schemes. With match $+1$,
-mismatch $-1$, and a gap score of $-1$, the best global alignment
-is `AWGHE-` against `AW-HEA`, with score $2$. Now keep the same global
-algorithm and use BLOSUM62 with a gap score of $-8$.
+### PAM follows amino-acid changes on a tree {#sec-s04-pam}
 
-::: {#tbl-s04-awghe-blosum}
-|       |   | A | W | H | E | A |
-|---|---|---|---|---|---|---|
-|       | **0** | -8 | -16 | -24 | -32 | -40 |
-| **A** | -8 | **4** | -4 | -12 | -20 | -28 |
-| **W** | -16 | -4 | **15** | 7 | -1 | -9 |
-| **G** | -24 | -12 | 7 | **13** | 5 | -1 |
-| **H** | -32 | -20 | -1 | 15 | **13** | 5 |
-| **E** | -40 | -28 | -9 | 7 | 20 | **12** |
+#### The observed sequences and their ancestors
 
-The same pair under BLOSUM62 with a gap penalty of $-8$. The traceback runs straight down the diagonal, so the alignment has no gaps in it at all.
+The four short sequences at the top of @fig-s04-pam-branch-counts stand
+in for observed sequences from human, chimpanzee, mouse, and rat.
+The letters at the tips of the tree are the starting point. The tree
+helps us infer which letters their ancestors probably had. Differences along a single branch then show where
+replacements most likely occurred. An **accepted replacement** is a
+change that was retained in the lineage.
+
+Human and chimpanzee both have D in the second position. Their inferred
+shared ancestor also has D, while the earlier ancestor has E. That
+pattern points to one E→D replacement on the shared branch. Across the
+whole tree, six branches show a replacement. Dayhoff and colleagues
+counted 1,572 replacements in closely related proteins.
+
+![Observed sequences and inferred replacements. The four present-day sequences appear first, above the inferred ancestors. Human and chimpanzee inherited D after a single replacement on their shared branch.](figs/s04-pam-branch-counts.svg){#fig-s04-pam-branch-counts fig-alt="Four observed sequences appear at the top: human VDRL, chimpanzee ADRI, mouse AQKL, and rat GEKL. The inferred ancestors ADRL and AEKL lead back to AERL. Branch labels indicate six changes from ancestors to descendants, including a single shared E-to-D change." width="82%"}
+
+#### Background frequency and relative mutability
+
+The **background frequency** $f(x)$ is the fraction of residues that
+are amino acid $x$. Here $n(x)$ counts occurrences of $x$, and
+the sum of $n(y)$ over all amino acids $y$ is the total number of
+residues.
+
+$$
+f(x)=\frac{n(x)}{\sum_y n(y)}.
+$$
+
+Each A in the alignment adds one to $n(\mathrm{A})$. A column
+containing A, A, and S adds two to that count. If 800 of 10,000
+residues are alanine, its background frequency is 8%.
+
+A frequent amino acid has many opportunities to change. The number of
+replacements by itself therefore tells only part of the story. Ten
+replacements in 100 opportunities give a rate of 10%, while five in 25
+give a rate of 20%. The second amino acid changes twice as often per
+opportunity.
+
+The exchange count $a(x\to y)$ is the number of accepted replacements
+of $x$ by $y$. Adding those counts over all destinations gives $a(x)$,
+the total number of replacements of $x$. Dividing by the number of
+occurrences gives the unscaled mutability $\mu(x)$.
+
+$$
+\mu(x)=\frac{\sum_{y\ne x}a(x\to y)}{n(x)}=\frac{a(x)}{n(x)}.
+$$
+
+In Dayhoff’s estimates, branches with more changes counted more
+toward the opportunities for a residue to change.
+
+#### PAM1 gives the chance of each replacement
+
+PAM1 describes a short stretch of evolution in which there is, on
+average, **one accepted replacement per 100 residues**. The
+[common scaling factor $\lambda$](#optional-pam1-lambda) turns the
+mutability $\mu(x)$ into the probability that residue $x$ changes
+during a PAM1 step. A replacement from $x$ to $y$ combines that
+probability with the chance that the new residue is $y$ given a change.
+
+$$
+P(\text{change}\mid x)=\lambda\mu(x),
+\qquad
+P(y\mid x,\text{change})
+=\frac{a(x\to y)}{\sum_{z\ne x}a(x\to z)}.
+$$
+
+Their product gives the off-diagonal entry. With the unscaled
+mutability $\mu(x)=a(x)/n(x)$, it simplifies to
+
+$$
+m(x\to y)=\lambda\frac{a(x\to y)}{n(x)},\qquad y\ne x.
+$$
+
+The diagonal entry is the probability that $x$ stays the same.
+The other entries in its column add up to the overall chance of changing.
+
+$$
+m(x\to x)=1-\sum_{y\ne x}m(x\to y)=1-\lambda\mu(x).
+$$
+
+::: {#optional-pam1-lambda .callout-note collapse="true"}
+#### Optional reading · How $\lambda$ is set for PAM1 {.unnumbered .unlisted}
+
+Relative mutability $\mu(x)$ tells us how readily residue $x$ changes
+compared with other residues. The common multiplier $\lambda$ sets
+how much change occurs in the interval. Each residue has its own
+probability of changing, $\lambda\mu(x)$.
+
+At a randomly chosen position, the probability of starting with
+residue $x$ is its background frequency $f(x)$. The chance of starting
+with $x$ **and** seeing a replacement is therefore $f(x)\lambda\mu(x)$.
+Adding those products over all 20 amino acids gives the overall chance
+of a replacement.
+
+$$
+p=\sum_x f(x)\lambda\mu(x)=\lambda\sum_x f(x)\mu(x).
+$$
+
+PAM1 sets this average to $p=0.01$. Dividing by the weighted average
+mutability gives
+
+$$
+\lambda=\frac{0.01}{\sum_x f(x)\mu(x)}.
+$$
+
+Each amino acid contributes its background frequency times its
+relative mutability on the scale where alanine is 100. For example,
+alanine contributes $0.087\times100=8.700$, and leucine contributes
+$0.085\times40=3.400$. The original values give the following
+products. [Dayhoff, Schwartz and Orcutt, Tables 21 and 22](https://brown-cs181.github.io/resources/ch1_readings/dayhoffetal1978.pdf#page=3){target="_blank" rel="noopener noreferrer"}
+
+| Amino acid | Background frequency $f(x)$ | Relative mutability $\mu(x)$ | Product $f(x)\mu(x)$ |
+|:---|---:|---:|---:|
+| Ala (A) | 0.087 | 100 | 8.700 |
+| Arg (R) | 0.041 | 65 | 2.665 |
+| Asn (N) | 0.040 | 134 | 5.360 |
+| Asp (D) | 0.047 | 106 | 4.982 |
+| Cys (C) | 0.033 | 20 | 0.660 |
+| Gln (Q) | 0.038 | 93 | 3.534 |
+| Glu (E) | 0.050 | 102 | 5.100 |
+| Gly (G) | 0.089 | 49 | 4.361 |
+| His (H) | 0.034 | 66 | 2.244 |
+| Ile (I) | 0.037 | 96 | 3.552 |
+| Leu (L) | 0.085 | 40 | 3.400 |
+| Lys (K) | 0.081 | 56 | 4.536 |
+| Met (M) | 0.015 | 94 | 1.410 |
+| Phe (F) | 0.040 | 41 | 1.640 |
+| Pro (P) | 0.051 | 56 | 2.856 |
+| Ser (S) | 0.070 | 120 | 8.400 |
+| Thr (T) | 0.058 | 97 | 5.626 |
+| Trp (W) | 0.010 | 18 | 0.180 |
+| Tyr (Y) | 0.030 | 41 | 1.230 |
+| Val (V) | 0.065 | 74 | 4.810 |
+| **Sum** | **1.001** | | **75.246** |
+
+The products sum to **75.246**, or **75.2** to one decimal place.
+The printed frequencies sum to 1.001 because of rounding. Dividing
+the weighted sum by 1.001 gives 75.171, which also rounds to 75.2.
+
+The resulting scaling factor is $\lambda\approx0.01/75.2\approx0.000133$.
+For a position that starts with alanine, the chance of a replacement
+is then $0.000133\times100\approx0.0133$, or **1.33%**. The **1%**
+calibration averages over all starting residues.
+
+If every mutability were doubled, $\lambda$ would halve. The product
+$\lambda\mu(x)$ would still give the same probability for each residue.
 :::
 
-The alignment is therefore the unadorned one:
+#### Alanine sets the relative mutability scale
 
-```
-A W G H E
-A W H E A
-```
+The common multiplier is $100/\mu(\mathrm{Ala})$, with alanine’s
+unscaled mutability in the denominator. Applying it to all mutabilities
+sets alanine to 100. On this scale, leucine’s value of 40 means it
+changes about 40% as often as alanine per opportunity.
 
-BLOSUM62 scores $s(\texttt{A},\texttt{A}) = 4$,
-$s(\texttt{W},\texttt{W}) = 11$, $s(\texttt{G},\texttt{H}) = -2$,
-$s(\texttt{H},\texttt{E}) = 0$ and $s(\texttt{E},\texttt{A}) = -1$, for a
-total of $12$. The matrix knows that G against H and E against A are
-substitutions a protein tolerates, and that neither is anywhere near bad
-enough to be worth $-8$ to avoid. Same letters, same algorithm,
-different answer: this is the argument for substitution matrices, made
-on a matrix small enough to check by hand.
+The resulting **transition matrix** gives a probability for each
+starting and ending amino acid. In @tbl-s04-pam1-example, columns show
+the starting residues and rows show the ending residues. The original
+matrix printed probabilities multiplied by 10,000. The D column and E
+row meet at 56. Dividing by 10,000 gives 0.0056, or **0.56%**, the
+chance that aspartate ends as glutamate at PAM1 distance. A complete
+column contains all 20 possible ending residues.
 
-One more change, and again only one. Smith-Waterman's floor of zero,
-applied to the same BLOSUM62 scores, gives a local alignment instead:
+::: {#tbl-s04-pam1-example}
+![](figs/s04-pam1-original-fragment.png){fig-alt="Fragment of the printed PAM1 transition matrix. Starting amino acids run across the columns and ending amino acids run down the rows. In column D and row E the printed entry is 56, representing a probability of 0.56 percent." width="68%"}
 
-::: {#tbl-s04-awghe-local}
-|       |   | A | W | H | E | A |
-|---|---|---|---|---|---|---|
-|       | 0 | 0 | 0 | 0 | 0 | 0 |
-| **A** | 0 | **4** | 0 | 0 | 0 | 4 |
-| **W** | 0 | 0 | **15** | 7 | 0 | 0 |
-| **G** | 0 | 0 | **7** | 13 | 5 | 0 |
-| **H** | 0 | 0 | 0 | **15** | 13 | 5 |
-| **E** | 0 | 0 | 0 | 7 | **20** | 12 |
-
-The same pair and the same BLOSUM62 scores under Smith-Waterman: negative values are floored at zero, and the traceback starts at the best cell anywhere in the matrix rather than in the bottom-right corner.
+Fragment of the original PAM1 transition matrix. The printed entries are probabilities multiplied by 10,000. [Dayhoff, Schwartz and Orcutt, Figure 82](https://brown-cs181.github.io/resources/ch1_readings/dayhoffetal1978.pdf#page=4){target="_blank" rel="noopener noreferrer"}
 :::
 
-The best cell is not the corner but the $20$ at $V(5,4)$, and tracing
-back from it stops at the first zero:
+#### How two PAM1 steps make PAM2 {#sec-s04-pam2}
 
-```
-A W G H E
-A W - H E
-```
+PAM2 describes two successive PAM1 steps. In $m_n^{xy}$, the first
+letter $x$ is the starting residue and the second letter $y$ is the
+ending residue. In the matrix $M_n$, the starting residue labels the
+column and the ending residue labels the row.
 
-The score is $4 + 11 - 8 + 8 + 5 = 20$. The ragged ends have been
-dropped and the conserved core is what remains, which is the answer the
-textbooks give for the full `HEAGAWGHEE` and `PAWHEAE` pair that these
-two fragments were cut from.
+$$
+M_2=M_1\times M_1,
+\qquad
+m_2^{xy}=\sum_z m_1^{xz}\times m_1^{zy}.
+$$
 
-Three runs of one algorithm over one pair of sequences, with a single
-thing changed each time, and a different alignment every time.
+An entry in $M_2$ adds up every route from $x$ to $y$. For example, a
+route from A back to A through G contributes the product of the
+probabilities of A→G and G→A. The sum runs over all 20 possible
+intermediate residues.
 
-::: {.callout-note .tryit icon="false"}
-## Try it · the same pair, all three ways
+The same calculation is easier to see on examples of balls that can
+adopt three colours. In this toy model, a ball keeps its colour with
+probability 80% at each step and switches to either other colour with
+probability 10%. The probability of green at both endpoints is
 
-This widget compares three settings on the shorter exercise pair. It
-opens on `AWGHE` against `AWHEA` with identity scoring.
+$$
+m_2^{GG}=\sum_{z=R,G,B}m_1^{Gz}\times m_1^{zG}.
+$$
 
-::: {.content-visible when-format="html"}
-```{=html}
-<div id="s04-try-three"></div>
-<script>
-renderDP("s04-try-three", {mode: "step", a: "AWGHE", b: "AWHEA",
-                           match: 1, mismatch: -1, gap: -1,
-                           controls: true, modes: ["step", "guess", "fill"]});
-</script>
-```
+The routes through green, red, and blue contribute 64%, 1%, and 1%,
+respectively. Together they give 66%.
+
+![Two steps can end where they started. The total comes from multiplying probabilities along each route and adding the three results.](figs/s04-pam2-balls.svg){#fig-s04-pam2-balls fig-alt="Three paths from green to green pass through green, red, or blue, with probabilities 64%, 1%, and 1%. Their sum is 66%." width="80%"}
+
+#### From PAM1 to any PAM distance {#sec-s04-pam-n}
+
+Another PAM1 step gives $M_3=M_2\times M_1$. The same rule applies
+to any number of steps.
+
+$$
+M_n=\underbrace{M_1\times M_1\times\cdots\times M_1}_{n\text{ times}}=M_1^n.
+$$
+
+PAM250 is a commonly used PAM scoring matrix for comparing divergent
+proteins. At very large PAM distances, the probabilities of the ending
+amino acids approach their background frequencies. The scores then
+approach zero and give little help distinguishing related proteins
+from chance matches.
+
+::: {#optional-pam-extremes .callout-note collapse="true"}
+#### Optional reading · PAM at the extremes {.unnumbered .unlisted}
+
+The examples below show three rows and columns from each 20-residue
+matrix. Columns are starting residues and rows are ending residues.
+
+At **PAM0**, every residue stays the same. There is a 1 on the diagonal
+and a 0 for every change.
+
+$$
+M_0\quad
+\begin{array}{c|ccc}
+ & \mathrm{A} & \mathrm{R} & \mathrm{N}\\ \hline
+\mathrm{A} & 1 & 0 & 0\\
+\mathrm{R} & 0 & 1 & 0\\
+\mathrm{N} & 0 & 0 & 1
+\end{array}
+$$
+
+At **PAM∞**, the chance of ending at $y$ is its background frequency
+$f(y)$, regardless of the starting residue $x$. Every column
+therefore contains the same frequencies.
+
+$$
+M_\infty\quad
+\begin{array}{c|ccc}
+ & \mathrm{A} & \mathrm{R} & \mathrm{N}\\ \hline
+\mathrm{A} & f(\mathrm{A}) & f(\mathrm{A}) & f(\mathrm{A})\\
+\mathrm{R} & f(\mathrm{R}) & f(\mathrm{R}) & f(\mathrm{R})\\
+\mathrm{N} & f(\mathrm{N}) & f(\mathrm{N}) & f(\mathrm{N})
+\end{array}
+$$
+
+The first and last letters can still match by chance. For example,
+a position that starts with alanine ends with alanine with
+probability $f(\mathrm{A})$.
 :::
 
-::: {.content-visible when-format="pdf"}
-*This box is interactive, and a printed page cannot press anything. Open
-[course.bioinfo.se/dp.html](https://course.bioinfo.se/dp.html) which opens on this matrix.*
+### BLOSUM counts pairs in conserved blocks {#sec-s04-blosum}
+
+#### A stretch without gaps
+
+Positions 5–9 of the ten-sequence alignment in
+@fig-s04-blosum-block-workflow contain an amino acid in every row.
+Those five columns form an **ungapped block**. Inside the block they
+are numbered 1–5, so block position 2 corresponds to alignment column 6.
+
+![From an alignment to a consolidated block. Columns 5–9 contain the ungapped block. The three clusters retain the original rows in weighted form.](figs/s04-blosum-block-workflow.svg){#fig-s04-blosum-block-workflow fig-alt="A ten-row alignment highlights columns 5 to 9 without gaps. The extracted block leads to three consolidated rows. Cluster 1 contains rows 1 to 8, cluster 2 contains row 9, and cluster 3 contains row 10." width="100%"}
+
+#### Weights within a cluster
+
+BLOSUM groups highly similar rows into **clusters**. With an 80%
+identity cutoff in a block of five positions, a pair of rows is linked
+when at least four of their five letters match. Links can connect rows
+indirectly. As a result, rows 1–8 in the example form **cluster 1**.
+Row 9 is **cluster 2**, and row 10 is **cluster 3**.
+
+Each cluster has a total weight of 1 at each position. If every row in
+a cluster has the same amino acid in a column, that amino acid gets
+the full weight of 1. If the rows contain different letters, each
+letter gets the fraction of rows that contain it. At position 4,
+six of the eight rows in cluster 1 have E. The other two have H
+and Q, so E gets 6/8 and H and Q get 1/8 each.
+
+#### Weighted counts for all residue pairs
+
+At each position, every pair of different clusters contributes to the
+count table. A pair of amino acids gets a weight equal to the product
+of the two letters’ weights in the corresponding clusters.
+Contributions to the same pair are added
+across cluster pairs and positions. C–C and E–T show how this works.
+
+| Residue pair and block position | Contributions | Total weight |
+|:---|:---|---:|
+| C–C at position 2 | Clusters 1 and 2, 1 and 3, and 2 and 3 each contribute $1\times1$. | $3$ |
+| E–T at position 4 | Clusters 1 and 2 contribute $(6/8)\times1$. Clusters 2 and 3 contribute $1\times1$. | $7/4$ |
+
+For any position, the three possible cluster pairs each contribute a
+total weight of 1. Some of that weight can go to different kinds of
+residue pair. For example, the weight from clusters 1 and 2 at position
+4 is split among E–T, H–T, and Q–T. Across five positions, all pair
+weights together sum to $5\times3=15$, the product of the number of
+positions in the ungapped block and the number of distinct cluster
+pairs. This block has three clusters, which gives three cluster pairs.
+With four clusters, there would be six cluster pairs per position.
+
+The completed count table has 17 occupied cells, one for each observed
+pair type. Their weights add up to 15.
+
+#### Background frequencies from the weighted pairs
+
+The observed frequency $f(x,y)$ of the **unordered** pair $x,y$
+is its weight divided by the sum of all pair weights. The pair E–T,
+for instance, shares a single entry with T–E. For the background
+frequency $f(x)$, a pair $x,x$ contributes twice its weight.
+A pair containing $x$ just once contributes its weight once.
+
+Each pair contains two residues. The total weight of the residues is
+therefore twice the total weight of the pairs. In this block the
+denominator for background frequencies is **$2\times15=30$**.
+
+| Residue | Contributions to its residue count | Background frequency |
+|:---|:---|:---|
+| C | $2\times3$ from C–C | $f(C)=6/30=20\%$ |
+| E | $2\times3/4$ from E–E, $1\times7/4$ from E–T, and $1\times1/8$ each from E–H and E–Q | $f(E)=(7/2)/30=7/60\approx11.7\%$ |
+
+#### One block collection, many BLOSUM matrices {#sec-s04-blosum-matrix-family}
+
+All BLOSUM matrices in the original series were derived from the same
+**2,106 ungapped blocks** in BLOCKS v5.0. These blocks covered 559 protein
+groups from PROSITE 9.00 and were linked to Swiss-Prot release 22.
+Each matrix uses a different identity cutoff to group segments within
+the blocks. BLOSUM62 and BLOSUM80, for example, use cutoffs of 62% and 80%.
+The resulting clusters determine how much weight each residue pair
+contributes when the counts are pooled across the collection.
+
+### From probabilities to alignment scores {#sec-s04-matrix-scores}
+
+![From pair frequencies to a score. C–C occurs five times as often as random pairing predicts. That ratio corresponds to an integer score of +5 on the half-bit scale.](figs/s04-pair-frequency-to-score.svg){#fig-s04-pair-frequency-to-score fig-alt="In the worked block, C–C is observed in 20 percent of the pairs and expected by chance in 4 percent. The observed pair is five times as common as expected, giving a half-bit score of plus five." width="100%"}
+
+#### What positive and negative scores mean {#sec-s04-log-odds}
+
+A **log-odds score** compares a residue pair's frequency in related
+sequences with its expected frequency under random pairing. The ratio
+of those frequencies tells us which situation makes the pair more
+likely. Taking its logarithm gives a score that can be added
+to the scores from other alignment columns.
+
+- A **positive score** means the pair is more common in related
+  sequences than expected by chance. Aligning that pair adds points.
+- A **negative score** means the pair is less common in related
+  sequences than expected by chance. Aligning that pair subtracts
+  points.
+- A **zero log-odds score** means the pair is equally likely under
+  both models. After rounding to an integer, pairs with frequencies
+  close to equal can also score zero.
+
+In **PAM**, $m_n(x,y)$ is the chance that $x$ ends as $y$ after a
+distance of $n$ PAM units. At very great distance the ending residue
+follows its background frequency, so $m_\infty(x,y)=f(y)$.
+
+$$
+R_n(x,y)=\frac{m_n(x,y)}{m_\infty(x,y)}
+=\frac{m_n(x,y)}{f(y)}.
+$$
+
+The original PAM250 scoring scale takes the base-10 logarithm,
+multiplies by 10, and rounds.
+
+$$
+\operatorname{round}\!\left(10\times\log_{10}\left[
+\frac{m_{250}(x,y)}{f(y)}\right]\right).
+$$
+
+For example, at that distance the chance that arginine ends as alanine
+is about 6%, compared with an alanine background frequency of 8.7%.
+
+$$
+10\times\log_{10}\!\left[\frac{m_{250}(\mathrm{Arg},\mathrm{Ala})}{f(\mathrm{Ala})}\right]
+=10\times\log_{10}(6\%/8.7\%)\approx -1.6,
+$$
+
+which rounds to a score of $-2$.
+
+In **BLOSUM**, $f(x,y)$ is the observed frequency of the unordered
+pair. Its expected frequency is $k f(x)f(y)$, where $k=1$ for
+identical residues and $k=2$ for different residues. The factor of 2
+accounts for the two orders of an unlike pair, such as E–T and T–E.
+
+$$
+\operatorname{round}\!\left[
+2\times\log_2\left(\frac{f(x,y)}{k\,f(x)f(y)}\right)
+\right].
+$$
+
+For C–C and E–E, $k=1$. In the worked block, C–C is five times
+as frequent as expected and earns **+5**. E–E earns **+4**.
+The [optional reading below](#optional-half-bit-scores) explains the
+score units and shows both calculations.
+
+In the NCBI C++ Toolkit’s half-bit matrices, C–C scores $+9$ in both
+BLOSUM80 and BLOSUM62. E–E scores $+6$ in BLOSUM80 and $+5$ in BLOSUM62.
+These pooled values differ from the scores calculated above from a
+single block. Score units can vary across published tables.
+
+::: {#optional-half-bit-scores .callout-note collapse="true"}
+#### Optional reading · Logarithm bases and score units {.unnumbered .unlisted}
+
+The original PAM250 table uses a decimal scale. With
+$10\times\log_{10}(R)$, a tenfold odds ratio gives $+10$ and a ratio
+of one-tenth gives $-10$. BLOSUM starts with $\log_2(R)$, which measures
+log odds in **bits**.
+[Dayhoff et al., Figure 84](https://brown-cs181.github.io/resources/ch1_readings/dayhoffetal1978.pdf#page=8){target="_blank" rel="noopener noreferrer"}
+[Henikoff and Henikoff, pp. 10915–10916](https://web.stanford.edu/class/gene211/pdfs/Henikoff-BLOSUM.pdf#page=1){target="_blank" rel="noopener noreferrer"}
+
+In a computer, a **bit** is a binary digit with two possible values,
+0 or 1. Two bits can form four patterns, namely `00`, `01`, `10`,
+and `11`. Each additional bit doubles the number of patterns. With
+$N$ bits there are $2^N$ patterns, and taking the base-2 logarithm
+recovers the number of bits, $\log_2(2^N)=N$.
+
+A log-odds score uses the same link between powers of two and bits.
+For an odds ratio $R$, the score $b=\log_2(R)$ tells us the power of
+two that gives that ratio, $R=2^b$. A score of $+3$ bits means the
+pair occurs $2^3=8$ times as often as expected by chance. A score of
+$-1$ bit means it occurs $2^{-1}=1/2$ as often as expected.
+
+A computer stores a whole number of binary digits, each 0 or 1.
+A log-odds score uses the bit as a unit on a scale. One bit
+corresponds to a doubling of the odds ratio, and the ratio can fall
+between two whole powers of two.
+
+A twofold ratio gives $+1$ bit, or two half-bits. BLOSUM multiplies
+the score in bits by 2 before rounding to an integer, so each
+point is worth half a bit.
+
+The base determines the units of the score. For the same odds ratio $R$,
+
+$$
+\log_2(R)=\frac{\log_{10}(R)}{\log_{10}(2)}.
+$$
+
+The divisor $\log_{10}(2)$ is positive. Both logarithms are therefore
+positive for $R>1$, zero for $R=1$, and negative for $R<1$. For example,
+at $R=4$ the unrounded values on the two scoring scales are about
+$+6.02$ and $+4$. Both favour the pair. Integer rounding can turn a
+small positive or negative score into zero.
+
+For **C–C**, the observed frequency is $f(C,C)=3/15=1/5$.
+The expected frequency is $f(C)\times f(C)=(6/30)^2=1/25$.
+The ratio is 5. That lies between $2^2=4$ and $2^3=8$, so its score
+lies between 2 and 3 bits. Since $5=4\times1.25$,
+
+$$
+\log_2(5)=2+\log_2(1.25)\approx2.322\text{ bits}.
+$$
+
+The fractional 0.322 bits account for the extra factor of 1.25 beyond
+two doublings. In half-bit units, the final score is
+$\operatorname{round}[2\times\log_2(5)]=+5$.
+
+For **E–E**, the observed frequency is $f(E,E)=(3/4)/15=1/20$.
+The expected frequency is $f(E)\times f(E)=(7/60)^2=49/3600$.
+The ratio is $180/49$, giving $\log_2(180/49)\approx1.877$ bits and
+$\operatorname{round}[2\times\log_2(180/49)]=+4$.
+
+A pair with zero observed frequency and positive expected
+frequency has no finite log-odds score. We will return to that problem
+in [Section 5](session05.qmd#pseudocounts-zero-frequencies).
 :::
 
-Press *Fill all*. Then switch *Scoring* to BLOSUM62 and set *Gap* to $-8$, and
-you have @tbl-s04-awghe-blosum. Then switch *Alignment* to local as well, and
-you have @tbl-s04-awghe-local. **Three settings, three different alignments of
-two sequences that never changed.**
+### PAM and BLOSUM numbers run in opposite directions {#sec-s04-pam-blosum-comparison}
 
-When you can predict what each switch will do before you throw it, try *Fill it
-in*, which hides the interior and marks what you type. That is the version of
-this worth doing before the exam, where you will fill a matrix of about this
-size by hand.
+![PAM and BLOSUM numbers run in opposite directions. More divergent comparisons use higher PAM numbers and lower BLOSUM numbers.](figs/s04-pam-blosum-numbering.svg){#fig-s04-pam-blosum-numbering fig-alt="From closer to more divergent sequences, the PAM distance rises from PAM30 to PAM250, while the BLOSUM clustering cutoff falls from BLOSUM80 to BLOSUM45." width="100%"}
 
-::: {.callout-note collapse="true" appearance="simple"}
-## What you should see
+For more divergent sequences, the PAM number goes **up** and the BLOSUM
+number goes **down**. A larger PAM number represents more evolutionary
+change. A smaller BLOSUM number sets a lower identity cutoff, so rows
+can cluster even when fewer positions match.
 
-Identity scoring gives `AWGHE-` against `AW-HEA`, score 2, with two gaps bought
-to chase two exact matches. BLOSUM62 at $-8$ gives the ungapped `AWGHE` against
-`AWHEA`, score 12, because G against H and E against A are substitutions a
-protein tolerates and neither is worth $-8$ to avoid. Smith-Waterman on those
-same scores gives `AWGHE` against `AW-HE`, score 20, read from the best cell
-anywhere in the matrix rather than from the corner, with the ragged ends
-dropped.
+### Further reading {#substitution-matrices-further-reading}
 
-The first two runs use global alignment with different scores and
-gap costs. The third uses the same BLOSUM62 and gap scores as the
-second, with local boundaries, a zero candidate, and local traceback.
-:::
-:::
-
-### Further reading
-
-- Wikipedia, [Point accepted mutation](https://en.wikipedia.org/wiki/Point_accepted_mutation) and [BLOSUM](https://en.wikipedia.org/wiki/BLOSUM) — the full derivation of each matrix family, beyond the conceptual level above
+- Margaret O. Dayhoff, Robert M. Schwartz and Bruce C. Orcutt,
+  [A model of evolutionary change in proteins](https://doc.aporc.org/attach/Course001Papers/dayhoffetal1978.pdf){target="_blank" rel="noopener noreferrer"},
+  *Atlas of Protein Sequence and Structure* (1978), pp. 345–352,
+  derives relative mutability and the PAM transition model.
+- Steven Henikoff and Jorja G. Henikoff,
+  [Amino acid substitution matrices from protein blocks](https://web.stanford.edu/class/gene211/pdfs/Henikoff-BLOSUM.pdf){target="_blank" rel="noopener noreferrer"},
+  *PNAS* (1992), pp. 10915–10919, explains block clustering, weighted
+  pair counts and the conversion to scores.
+- NCBI C++ Toolkit,
+  [Built-in substitution matrices](https://www.ncbi.nlm.nih.gov/ieb/ToolBox/CPP_DOC/doxyhtml/make__score__method_8cpp_source.html#l00104){target="_blank" rel="noopener noreferrer"},
+  lists the clustering thresholds and score units for BLOSUM62 and BLOSUM80.
 
 ## Is the score significant?
 
@@ -643,9 +987,9 @@ explains BLAST and E-values properly.
 There is also a useful rule for how *long* an alignment has to be before
 it can mean anything. Each aligned pair of residues carries a certain
 amount of information, measured in bits, which depends on the
-substitution matrix used; this is its **relative entropy**. Multiply it
-by the number of aligned residues and you have the information in the
-whole alignment. Roughly thirty bits are needed before an alignment is
+substitution matrix used. This average is its **relative entropy**.
+The average times the number of aligned residues estimates the
+information in the whole alignment. Roughly thirty bits are needed before an alignment is
 convincing on its own. The consequence is practical: a matrix built for
 distant relatives carries less information per residue, so detecting a
 distant homologue needs a *longer* alignment, not merely a better score.
@@ -656,9 +1000,11 @@ of the shuffled ones. It is easy to compute and easy to over-trust: it
 assumes the shuffled scores are normally distributed, and for local
 alignments they are not, which is exactly what the next section is about.
 
-### Further reading
+### Further reading {#alignment-significance-further-reading}
 
-- Wikipedia, [Extreme value theory](https://en.wikipedia.org/wiki/Extreme_value_theory), in its general statistical form, beyond its use here
+- Stephen F. Altschul, [The statistics of sequence similarity scores](https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html){target="_blank" rel="noopener noreferrer"},
+  NCBI, explains random alignment scores, the extreme-value distribution
+  for local scores, and E-values.
 
 ## Multiple sequence alignment
 
@@ -819,11 +1165,16 @@ A multiple alignment is therefore more than a picture, because each
 column gives a distribution of amino acids. Session 5 turns these
 distributions into position-specific scores.
 
-### Further reading
+### Further reading {#multiple-alignment-further-reading}
 
-- Wikipedia, [Multiple sequence alignment](https://en.wikipedia.org/wiki/Multiple_sequence_alignment) — additional methods and applications, e.g. profile HMMs, which Session 5 picks up in full
-- von Heijne and Abrahmsén (1989), [Species-specific variation in signal peptide design](https://www.sbc.su.se/gunnar/gvhpapers/FEBS244-439.pdf), *FEBS Letters* 244:439–446, compares signal-peptide regions across species.
-- Wikipedia, [Sequence logo](https://en.wikipedia.org/wiki/Sequence_logo); Schneider & Stephens (1990), "Sequence logos: a new way to display consensus sequences," *Nucleic Acids Research* 18:6097-6100
+- Robert C. Edgar, [MUSCLE: multiple sequence alignment with high accuracy and high throughput](https://pmc.ncbi.nlm.nih.gov/articles/PMC390337/){target="_blank" rel="noopener noreferrer"},
+  *Nucleic Acids Research* (2004), presents a practical multiple-alignment
+  algorithm that builds guide trees and aligns profiles.
+- Gunnar von Heijne and Lars Abrahmsén, [Species-specific variation in signal peptide design](https://www.sbc.su.se/gunnar/gvhpapers/FEBS244-439.pdf){target="_blank" rel="noopener noreferrer"},
+  *FEBS Letters* (1989), compares signal-peptide regions across species.
+- Thomas D. Schneider and R. Michael Stephens, [Sequence logos: a new way to display consensus sequences](https://pmc.ncbi.nlm.nih.gov/articles/PMC332411/){target="_blank" rel="noopener noreferrer"},
+  *Nucleic Acids Research* (1990), explains how letter heights reflect
+  residue frequencies and the information at each alignment position.
 
 ## The course notebook
 
@@ -844,8 +1195,7 @@ the same step-by-step way. Both halves of the algorithm thus appear as a
 sequence of small decisions rather than as a finished picture.
 
 The notebook then replaces the flat identity scheme with a real
-substitution matrix, the PAM250 matrix from the "Substitution matrices"
-section above, loaded from Biopython rather than typed in by hand. With
+substitution matrix, [PAM250](#sec-s04-pam), loaded from Biopython. With
 it, the notebook compares global and local alignment of two real globin
 fragments (from HBB and myoglobin) that share one conserved motif but
 differ elsewhere. This makes two things directly visible: the practical
@@ -854,6 +1204,124 @@ substitution matrix compared with a flat identity scheme. Open it in
 [Google Colab](https://colab.research.google.com/github/ElofssonLab/kb8029-book/blob/main/notebooks/session04-alignment-in-code.ipynb)
 via the badge at the top of the notebook page to edit and run it
 yourself.
+
+### The same two sequences, three times {#sec-s04-three}
+
+Use the shorter exercise pair $x = \texttt{AWGHE}$ and
+$y = \texttt{AWHEA}$ to compare scoring schemes. With match $+1$,
+mismatch $-1$, and a gap score of $-1$, the best global alignment
+is `AWGHE-` against `AW-HEA`, with score $2$. Now keep the same global
+algorithm and use BLOSUM62 with a gap score of $-8$.
+
+::: {#tbl-s04-awghe-blosum}
+|       |   | A | W | H | E | A |
+|---|---|---|---|---|---|---|
+|       | **0** | -8 | -16 | -24 | -32 | -40 |
+| **A** | -8 | **4** | -4 | -12 | -20 | -28 |
+| **W** | -16 | -4 | **15** | 7 | -1 | -9 |
+| **G** | -24 | -12 | 7 | **13** | 5 | -1 |
+| **H** | -32 | -20 | -1 | 15 | **13** | 5 |
+| **E** | -40 | -28 | -9 | 7 | 20 | **12** |
+
+The same pair under BLOSUM62 with a gap penalty of $-8$. The traceback runs straight down the diagonal, so the alignment has no gaps in it at all.
+:::
+
+The alignment is therefore the unadorned one:
+
+```
+A W G H E
+A W H E A
+```
+
+BLOSUM62 scores $s(\texttt{A},\texttt{A}) = 4$,
+$s(\texttt{W},\texttt{W}) = 11$, $s(\texttt{G},\texttt{H}) = -2$,
+$s(\texttt{H},\texttt{E}) = 0$ and $s(\texttt{E},\texttt{A}) = -1$, for a
+total of $12$. The matrix knows that G against H and E against A are
+substitutions a protein tolerates, and that neither is anywhere near bad
+enough to be worth $-8$ to avoid. Same letters, same algorithm,
+different answer: this is the argument for substitution matrices, made
+on a matrix small enough to check by hand.
+
+One more change, and again only one. Smith-Waterman's floor of zero,
+applied to the same BLOSUM62 scores, gives a local alignment instead:
+
+::: {#tbl-s04-awghe-local}
+|       |   | A | W | H | E | A |
+|---|---|---|---|---|---|---|
+|       | 0 | 0 | 0 | 0 | 0 | 0 |
+| **A** | 0 | **4** | 0 | 0 | 0 | 4 |
+| **W** | 0 | 0 | **15** | 7 | 0 | 0 |
+| **G** | 0 | 0 | **7** | 13 | 5 | 0 |
+| **H** | 0 | 0 | 0 | **15** | 13 | 5 |
+| **E** | 0 | 0 | 0 | 7 | **20** | 12 |
+
+The same pair and the same BLOSUM62 scores under Smith-Waterman: negative values are floored at zero, and the traceback starts at the best cell anywhere in the matrix rather than in the bottom-right corner.
+:::
+
+The best cell is not the corner but the $20$ at $V(5,4)$, and tracing
+back from it stops at the first zero:
+
+```
+A W G H E
+A W - H E
+```
+
+The score is $4 + 11 - 8 + 8 + 5 = 20$. The ragged ends have been
+dropped and the conserved core is what remains, which is the answer the
+textbooks give for the full `HEAGAWGHEE` and `PAWHEAE` pair that these
+two fragments were cut from.
+
+The same sequence pair gives three different alignments as we change
+the scoring scheme and then switch from global to local alignment.
+
+::: {.callout-note .tryit icon="false"}
+## Try it · the same pair, all three ways
+
+This widget compares three settings on the shorter exercise pair. It
+opens on `AWGHE` against `AWHEA` with identity scoring.
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div id="s04-try-three"></div>
+<script>
+renderDP("s04-try-three", {mode: "step", a: "AWGHE", b: "AWHEA",
+                           match: 1, mismatch: -1, gap: -1,
+                           controls: true, modes: ["step", "guess", "fill"]});
+</script>
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*This box is interactive, and a printed page cannot press anything. Open
+[course.bioinfo.se/dp.html](https://course.bioinfo.se/dp.html) which opens on this matrix.*
+:::
+
+Press *Fill all*. Then switch *Scoring* to BLOSUM62 and set *Gap* to $-8$, and
+you have @tbl-s04-awghe-blosum. Then switch *Alignment* to local as well, and
+you have @tbl-s04-awghe-local. **Three settings, three different alignments of
+two sequences that never changed.**
+
+When you can predict what each switch will do before you throw it, try *Fill it
+in*, which hides the interior and marks what you type. That is the version of
+this worth doing before the exam, where you will fill a matrix of about this
+size by hand.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## What you should see
+
+Identity scoring gives `AWGHE-` against `AW-HEA`, score 2, with two gaps bought
+to chase two exact matches. BLOSUM62 at $-8$ gives the ungapped `AWGHE` against
+`AWHEA`, score 12, because G against H and E against A are substitutions a
+protein tolerates and neither is worth $-8$ to avoid. Smith-Waterman on those
+same scores gives `AWGHE` against `AW-HE`, score 20, read from the best cell
+anywhere in the matrix rather than from the corner, with the ragged ends
+dropped.
+
+The first two runs use global alignment with different scores and
+gap costs. The third uses the same BLOSUM62 and gap scores as the
+second, with local boundaries, a zero candidate, and local traceback.
+:::
+:::
 
 ## Check your understanding
 

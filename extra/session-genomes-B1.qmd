@@ -6,9 +6,10 @@ title: "Genomes B1: How a genome is read"
 ## Extra material, not part of the course
 
 This chapter is **not** taught in KB8029 and nothing in it is examined. It is an
-alternative treatment of Session 3, written out in full but never finished: some
-notebooks it refers to do not exist, and the open checks at the foot of the page
-are still open. It is published so that another teacher can take it further.
+alternative treatment of Session 3, written out in full but never taught: the open
+checks at the foot of the page are still open, and the notebooks are minimal ones,
+written to run rather than to teach. It is published so that another teacher can take
+it further.
 :::
 
 <!--
@@ -526,7 +527,8 @@ renderQuiz("genomes-b1-quiz", [
 
 ## The lab
 
-Three hours, through `notebooks/genomes-b1-lab.ipynb`, with every answer fetched or
+Three hours, through [`notebooks/genomes-b1-lab.ipynb`](notebooks/genomes-b1-lab.ipynb)
+— minimal, four tasks — with every answer fetched or
 computed rather than clicked:
 
 1. **Assemble.** Build the de Bruijn graph of a short sequence and recover it; then plant
