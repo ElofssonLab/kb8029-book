@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 273" width="730" height="273" role="img" aria-labelledby="msa-tree-title msa-tree-desc">
+  <title id="msa-tree-title">Average-linkage guide tree for ten sequences</title>
+  <desc id="msa-tree-desc">Sequences 3 and 10 merge first at distance 9. The tree forms two groups of five, containing sequences 4, 8, 7, 2 and 5 on one side, and 6, 1, 9, 3 and 10 on the other. They merge at 38.56.</desc>
+  <rect x="1" y="1" width="728" height="271" rx="12" fill="#f6f9fb" stroke="#d0dce4"/>
+  <g fill="none" stroke="#d0dce4" stroke-width="1" shape-rendering="crispEdges">
+    <path d="M98 215 H703"/>
+    <path d="M98 172 H703"/>
+    <path d="M98 129 H703"/>
+    <path d="M98 86 H703"/>
+    <path d="M98 43 H703"/>
+  </g>
+  <path d="M98 43 V215 H703" fill="none" stroke="#738698" stroke-width="1.3"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#365065" text-anchor="end">
+    <text x="84" y="220">0</text>
+    <text x="84" y="177">10</text>
+    <text x="84" y="134">20</text>
+    <text x="84" y="91">30</text>
+    <text x="84" y="48">40</text>
+  </g>
+  <text x="42" y="129" transform="rotate(-90 42 129)" font-family="system-ui, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17354c" text-anchor="middle">Merge distance</text>
+  <g fill="none" stroke="#216377" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M619 215 V176.3 H681 V215"/>
+    <path d="M495 215 V172 H557 V215"/>
+    <path d="M309 215 V172 H371 V215"/>
+    <path d="M526 172 V150.5 H433 V215"/>
+    <path d="M123 215 V120.4 H185 V215"/>
+    <path d="M479.5 150.5 V118.25 H650 V176.3"/>
+    <path d="M340 172 V101.05 H247 V215"/>
+    <path d="M293.5 101.05 V56.617 H154 V120.4"/>
+    <path d="M223.75 56.617 V49.192 H564.75 V118.25"/>
+  </g>
+  <text x="400" y="36" font-family="system-ui, 'Segoe UI', sans-serif" font-size="15" font-weight="650" fill="#17354c" text-anchor="middle">38.56</text>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#17354c" text-anchor="middle">
+    <text x="123" y="235">4</text>
+    <text x="185" y="235">8</text>
+    <text x="247" y="235">7</text>
+    <text x="309" y="235">2</text>
+    <text x="371" y="235">5</text>
+    <text x="433" y="235">6</text>
+    <text x="495" y="235">1</text>
+    <text x="557" y="235">9</text>
+    <text x="619" y="235">3</text>
+    <text x="681" y="235">10</text>
+  </g>
+  <text x="402" y="258" font-family="system-ui, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17354c" text-anchor="middle">Sequence ID</text>
+</svg>

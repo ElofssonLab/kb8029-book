@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 515" role="img" aria-labelledby="title description" font-family="system-ui, sans-serif">
+<title id="title">Simplified Viterbi zooms from the lecture</title>
+<desc id="description">For M3 emitting L, all three candidate states are one column earlier, in the prefix ending G. For silent D4, the candidates are in the same prefix column, ending R. For I5 emitting R, the candidates are in the previous prefix ending A, including I5 itself.</desc>
+<defs><marker id="previous" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#443d61"/></marker><marker id="silent" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#963b2b"/></marker></defs>
+<rect x="1" y="1" width="828" height="162" rx="11" fill="#fff" stroke="#d9d2e2"/>
+<rect x="21" y="22" width="9" height="117" rx="3" fill="#d5edcc" stroke="#48734a"/>
+<rect x="303" y="49" width="500" height="97" rx="5" fill="#faf8fd" stroke="#c9c4d1"/>
+<rect x="303" y="49" width="241" height="97" rx="5" fill="#f7f5fc" stroke="none"/>
+<rect x="553" y="49" width="250" height="97" rx="5" fill="#fffbec" stroke="none"/>
+<path d="M549 51 V143" fill="none" stroke="#c9c4d1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="52" fill="#29233b" font-size="30" font-weight="700" text-anchor="start">Match at M₃</text>
+<text x="48" y="91" fill="#29233b" font-size="22" font-weight="560" text-anchor="start">Use the shorter prefix</text>
+<text x="48" y="125" fill="#48734a" font-size="21" font-weight="640" text-anchor="start">Emit L</text>
+<text x="424" y="37" fill="#29233b" font-size="23" font-weight="610" text-anchor="middle">Previous …G</text>
+<text x="678" y="37" fill="#29233b" font-size="23" font-weight="610" text-anchor="middle">Current …L</text>
+<rect x="327" y="60" width="57" height="21" rx="3" fill="#d5edcc" stroke="#48734a"/>
+<text x="355" y="76" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">M₂</text>
+<path d="M387 70 L628 126" fill="none" stroke="#443d61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#previous)"/>
+<rect x="327" y="80" width="57" height="21" rx="3" fill="#fff0ac" stroke="#84631f"/>
+<text x="355" y="96" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">D₂</text>
+<path d="M387 90 L628 135" fill="none" stroke="#443d61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#previous)"/>
+<rect x="327" y="100" width="57" height="21" rx="3" fill="#edd8ee" stroke="#865288"/>
+<text x="355" y="116" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">I₂</text>
+<path d="M387 110 L628 144" fill="none" stroke="#443d61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#previous)"/>
+<rect x="633" y="123" width="111" height="24" rx="4" fill="#d5edcc" stroke="#48734a"/>
+<text x="689" y="141" fill="#29233b" font-size="17.5" font-weight="720" text-anchor="middle">M₃</text>
+<rect x="1" y="177" width="828" height="162" rx="11" fill="#fff" stroke="#d9d2e2"/>
+<rect x="21" y="198" width="9" height="117" rx="3" fill="#fff0ac" stroke="#84631f"/>
+<rect x="303" y="225" width="500" height="97" rx="5" fill="#faf8fd" stroke="#c9c4d1"/>
+<rect x="303" y="225" width="241" height="97" rx="5" fill="#f7f5fc" stroke="none"/>
+<rect x="553" y="225" width="250" height="97" rx="5" fill="#fffbec" stroke="none"/>
+<path d="M549 227 V319" fill="none" stroke="#c9c4d1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="228" fill="#29233b" font-size="30" font-weight="700" text-anchor="start">Delete at D₄</text>
+<text x="48" y="267" fill="#29233b" font-size="22" font-weight="560" text-anchor="start">Keep the same prefix</text>
+<text x="48" y="301" fill="#84631f" font-size="21" font-weight="640" text-anchor="start">Emit nothing</text>
+<text x="424" y="213" fill="#29233b" font-size="23" font-weight="610" text-anchor="middle">Previous …A</text>
+<text x="678" y="213" fill="#29233b" font-size="23" font-weight="610" text-anchor="middle">Current …R</text>
+<rect x="558" y="236" width="57" height="21" rx="3" fill="#d5edcc" stroke="#48734a"/>
+<text x="586" y="252" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">M₃</text>
+<path d="M618 246 Q638 246 655 301" fill="none" stroke="#963b2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#silent)"/>
+<rect x="558" y="256" width="57" height="21" rx="3" fill="#fff0ac" stroke="#84631f"/>
+<text x="586" y="272" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">D₃</text>
+<path d="M618 266 Q655 266 655 307" fill="none" stroke="#963b2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#silent)"/>
+<rect x="558" y="276" width="57" height="21" rx="3" fill="#edd8ee" stroke="#865288"/>
+<text x="586" y="292" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">I₃</text>
+<path d="M618 286 Q672 286 655 313" fill="none" stroke="#963b2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#silent)"/>
+<rect x="660" y="299" width="111" height="24" rx="4" fill="#fff0ac" stroke="#84631f"/>
+<text x="716" y="317" fill="#29233b" font-size="17.5" font-weight="720" text-anchor="middle">D₄</text>
+<rect x="1" y="353" width="828" height="162" rx="11" fill="#fff" stroke="#d9d2e2"/>
+<rect x="21" y="374" width="9" height="117" rx="3" fill="#edd8ee" stroke="#865288"/>
+<rect x="303" y="401" width="500" height="97" rx="5" fill="#faf8fd" stroke="#c9c4d1"/>
+<rect x="303" y="401" width="241" height="97" rx="5" fill="#f7f5fc" stroke="none"/>
+<rect x="553" y="401" width="250" height="97" rx="5" fill="#fffbec" stroke="none"/>
+<path d="M549 403 V495" fill="none" stroke="#c9c4d1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="404" fill="#29233b" font-size="30" font-weight="700" text-anchor="start">Insert at I₅</text>
+<text x="48" y="443" fill="#29233b" font-size="22" font-weight="560" text-anchor="start">Use the shorter prefix</text>
+<text x="48" y="477" fill="#865288" font-size="21" font-weight="640" text-anchor="start">Emit R</text>
+<text x="424" y="389" fill="#29233b" font-size="23" font-weight="610" text-anchor="middle">Previous …A</text>
+<text x="678" y="389" fill="#29233b" font-size="23" font-weight="610" text-anchor="middle">Current …R</text>
+<rect x="327" y="412" width="57" height="21" rx="3" fill="#d5edcc" stroke="#48734a"/>
+<text x="355" y="428" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">M₅</text>
+<path d="M387 422 L628 454" fill="none" stroke="#443d61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#previous)"/>
+<rect x="327" y="432" width="57" height="21" rx="3" fill="#fff0ac" stroke="#84631f"/>
+<text x="355" y="448" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">D₅</text>
+<path d="M387 442 L628 463" fill="none" stroke="#443d61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#previous)"/>
+<rect x="327" y="452" width="57" height="21" rx="3" fill="#edd8ee" stroke="#865288"/>
+<text x="355" y="468" fill="#29233b" font-size="15.5" font-weight="690" text-anchor="middle">I₅</text>
+<path d="M387 462 L628 472" fill="none" stroke="#443d61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#previous)"/>
+<rect x="633" y="451" width="111" height="24" rx="4" fill="#edd8ee" stroke="#865288"/>
+<text x="689" y="469" fill="#29233b" font-size="17.5" font-weight="720" text-anchor="middle">I₅</text>
+</svg>

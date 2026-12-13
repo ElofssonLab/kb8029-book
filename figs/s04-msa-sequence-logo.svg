@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350" role="img" aria-labelledby="title desc">
+<title id="title">From a ten-sequence alignment to a sequence logo</title>
+<desc id="desc">The alignment at left has eleven columns. Column two has ten lysines and column four has seven alanines and three glycines. At right eleven letter stacks share an information scale in bits. Column two is 4.32 bits, while column four is 3.44 bits. The stack of arginines in column eleven stands on five non-gap observations.</desc>
+<rect width="840" height="350" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182f44">
+<text x="20" y="32" font-size="23" font-weight="700" text-anchor="start" fill="#182f44">Multiple alignment</text>
+<text x="20" y="58" font-size="16" font-weight="400" text-anchor="start" fill="#435b70">Aligned position</text>
+<rect x="69.95" y="67" width="18.4" height="212" rx="3" fill="#d9eef7" />
+<rect x="108.25" y="67" width="18.4" height="212" rx="3" fill="#fff1d8" />
+<text x="60" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">1</text>
+<text x="79.15" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#176e9c">2</text>
+<text x="98.3" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">3</text>
+<text x="117.45" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#a76609">4</text>
+<text x="136.6" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">5</text>
+<text x="155.75" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">6</text>
+<text x="174.9" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">7</text>
+<text x="194.05" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">8</text>
+<text x="213.2" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">9</text>
+<text x="232.35" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">10</text>
+<text x="251.5" y="82" font-size="15.5" font-weight="700" text-anchor="middle" fill="#435b70">11</text>
+<text x="39" y="106" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">4</text>
+<text x="60" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="117.45" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="155.75" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="251.5" y="106" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="39" y="124.5" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">8</text>
+<text x="60" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="117.45" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="155.75" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="213.2" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="124.5" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="39" y="143" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">7</text>
+<text x="60" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="117.45" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#9f3c79" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="136.6" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="251.5" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="39" y="161.5" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">2</text>
+<text x="60" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="117.45" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#9f3c79" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="136.6" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="161.5" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="39" y="180" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">5</text>
+<text x="60" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="117.45" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#9f3c79" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="136.6" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="213.2" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="180" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="39" y="198.5" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">6</text>
+<text x="60" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="117.45" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="174.9" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="198.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">R</text>
+<text x="39" y="217" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">1</text>
+<text x="60" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="117.45" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="155.75" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="217" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">R</text>
+<text x="39" y="235.5" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">9</text>
+<text x="60" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="117.45" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#8192a0" font-family="Consolas, ui-monospace, monospace">-</text>
+<text x="174.9" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="235.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">R</text>
+<text x="39" y="254" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">3</text>
+<text x="60" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="117.45" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">T</text>
+<text x="232.35" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="254" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">R</text>
+<text x="39" y="272.5" font-size="16" font-weight="400" text-anchor="end" fill="#435b70" font-family="Consolas, ui-monospace, monospace">10</text>
+<text x="60" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">M</text>
+<text x="79.15" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#176e9c" font-family="Consolas, ui-monospace, monospace">K</text>
+<text x="98.3" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="117.45" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#a76609" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="136.6" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="155.75" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">V</text>
+<text x="174.9" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">G</text>
+<text x="194.05" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">L</text>
+<text x="213.2" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">A</text>
+<text x="232.35" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">D</text>
+<text x="251.5" y="272.5" font-size="18" font-weight="700" text-anchor="middle" fill="#182f44" font-family="Consolas, ui-monospace, monospace">R</text>
+<text x="20" y="301" font-size="16" font-weight="400" text-anchor="start" fill="#435b70">Sequence IDs at left</text>
+<path d="M278 167H312 M304 159L313 167L304 175" fill="none" stroke="#50728a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="337" y="32" font-size="23" font-weight="700" text-anchor="start" fill="#182f44">Sequence logo</text>
+<text x="337" y="58" font-size="17" font-weight="400" text-anchor="start" fill="#435b70">Information (bits)</text>
+<rect x="392.7" y="68" width="38" height="249" rx="4" fill="#e9f5fa" />
+<rect x="474.1" y="68" width="38" height="249" rx="4" fill="#fff7e9" />
+<path d="M350 258H814" stroke="#6a8699" stroke-width="1" />
+<text x="341" y="264" font-size="17" font-weight="400" text-anchor="end" fill="#435b70">0</text>
+<path d="M350 216H814" stroke="#d1dee6" stroke-width="1" />
+<text x="341" y="222" font-size="17" font-weight="400" text-anchor="end" fill="#435b70">1</text>
+<path d="M350 174H814" stroke="#d1dee6" stroke-width="1" />
+<text x="341" y="180" font-size="17" font-weight="400" text-anchor="end" fill="#435b70">2</text>
+<path d="M350 132H814" stroke="#d1dee6" stroke-width="1" />
+<text x="341" y="138" font-size="17" font-weight="400" text-anchor="end" fill="#435b70">3</text>
+<path d="M350 90H814" stroke="#d1dee6" stroke-width="1" />
+<text x="341" y="96" font-size="17" font-weight="400" text-anchor="end" fill="#435b70">4</text>
+<path d="M350 69L350 258" stroke="#6a8699" stroke-width="1" />
+<path d="M356.00,258.00 L356.00,76.48 L365.39,76.48 L371.02,200.30 L376.59,76.48 L386.00,76.48 L386.00,258.00 L380.17,258.00 L380.17,115.11 L374.01,258.00 L367.97,258.00 L361.83,115.11 L361.83,258.00 L356.00,258.00 Z" fill="#227d75" fill-rule="evenodd"/>
+<text x="371" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">1</text>
+<text x="371" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">10</text>
+<path d="M396.70,258.00 L396.70,76.48 L403.42,76.48 L403.42,157.09 L416.99,76.48 L426.02,76.48 L413.49,147.18 L426.70,258.00 L418.01,258.00 L408.86,172.81 L403.42,203.15 L403.42,258.00 L396.70,258.00 Z" fill="#176e9c" fill-rule="evenodd"/>
+<text x="411.7" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#176e9c">2</text>
+<text x="411.7" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">10</text>
+<path d="M467.40,258.00 L460.83,258.00 L458.22,255.11 L446.27,255.11 L443.80,258.00 L437.40,258.00 L449.05,245.29 L455.43,245.29 L467.40,258.00 Z M456.29,252.97 L452.17,248.25 L448.13,252.97 L456.29,252.97 Z" fill="#a76609" fill-rule="evenodd"/>
+<path d="M448.92,245.29 L437.40,207.16 L444.45,207.16 L452.61,235.38 L460.50,207.16 L467.40,207.16 L455.86,245.29 L448.92,245.29 Z" fill="#916617" fill-rule="evenodd"/>
+<path d="M448.60,207.16 L448.60,143.79 L437.40,143.79 L437.40,130.89 L467.40,130.89 L467.40,143.79 L456.22,143.79 L456.22,207.16 L448.60,207.16 Z" fill="#477921" fill-rule="evenodd"/>
+<text x="452.4" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">3</text>
+<text x="452.4" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">10</text>
+<path d="M494.14,241.87 L494.14,234.81 L508.10,234.81 L508.10,251.51 L506.97,252.76 L505.61,253.93 L504.02,255.02 L502.20,256.04 L500.27,256.90 L498.32,257.51 L496.35,257.88 L494.38,258.00 L491.94,257.83 L489.67,257.31 L487.56,256.45 L485.61,255.24 L483.85,253.71 L482.33,251.89 L481.04,249.77 L479.98,247.35 L479.16,244.73 L478.57,241.99 L478.22,239.14 L478.10,236.18 L478.23,233.00 L478.63,230.00 L479.28,227.18 L480.20,224.54 L481.37,222.15 L482.79,220.05 L484.45,218.24 L486.35,216.74 L487.99,215.82 L489.81,215.17 L491.83,214.78 L494.03,214.65 L496.85,214.85 L499.35,215.47 L501.52,216.49 L503.36,217.92 L504.89,219.72 L506.12,221.82 L507.05,224.24 L507.68,226.97 L501.25,228.55 L500.84,227.08 L500.27,225.78 L499.56,224.65 L498.70,223.67 L497.71,222.89 L496.60,222.33 L495.37,221.99 L494.03,221.88 L492.02,222.10 L490.22,222.76 L488.64,223.86 L487.28,225.40 L486.18,227.37 L485.40,229.77 L484.93,232.59 L484.77,235.84 L484.81,237.65 L484.93,239.34 L485.13,240.91 L485.41,242.37 L485.77,243.71 L486.20,244.93 L486.72,246.04 L487.31,247.03 L487.97,247.91 L488.68,248.67 L489.44,249.31 L490.24,249.83 L491.10,250.24 L492.01,250.53 L492.96,250.71 L493.96,250.77 L494.98,250.70 L496.00,250.50 L497.02,250.18 L498.05,249.72 L499.95,248.57 L501.56,247.19 L501.56,241.87 L494.14,241.87 Z" fill="#9f3c79" fill-rule="evenodd"/>
+<path d="M508.10,214.65 L501.53,214.65 L498.92,191.67 L486.97,191.67 L484.50,214.65 L478.10,214.65 L489.75,113.49 L496.13,113.49 L508.10,214.65 Z M496.99,174.63 L492.87,137.09 L488.83,174.63 L496.99,174.63 Z" fill="#a76609" fill-rule="evenodd"/>
+<text x="493.1" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#a76609">4</text>
+<text x="493.1" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">10</text>
+<path d="M534.84,245.65 L534.84,240.24 L548.80,240.24 L548.80,253.03 L547.67,253.98 L546.31,254.88 L544.72,255.72 L542.90,256.50 L540.97,257.16 L539.02,257.62 L537.05,257.91 L535.08,258.00 L532.64,257.87 L530.37,257.47 L528.26,256.81 L526.31,255.89 L524.55,254.72 L523.03,253.32 L521.74,251.69 L520.68,249.84 L519.86,247.83 L519.27,245.74 L518.92,243.56 L518.80,241.29 L518.93,238.85 L519.33,236.55 L519.98,234.39 L520.90,232.37 L522.07,230.54 L523.49,228.93 L525.15,227.55 L527.05,226.39 L528.69,225.69 L530.51,225.19 L532.53,224.89 L534.73,224.79 L537.55,224.95 L540.05,225.42 L542.22,226.21 L544.06,227.30 L545.59,228.68 L546.82,230.29 L547.75,232.14 L548.38,234.23 L541.95,235.44 L541.54,234.32 L540.97,233.32 L540.26,232.45 L539.40,231.71 L538.41,231.11 L537.30,230.68 L536.07,230.42 L534.73,230.34 L532.72,230.50 L530.92,231.01 L529.34,231.85 L527.98,233.03 L526.88,234.54 L526.10,236.38 L525.63,238.54 L525.47,241.02 L525.51,242.41 L525.63,243.70 L525.83,244.91 L526.11,246.03 L526.47,247.05 L526.90,247.99 L527.42,248.84 L528.01,249.60 L528.67,250.27 L529.38,250.85 L530.14,251.34 L530.94,251.74 L531.80,252.06 L532.71,252.28 L533.66,252.41 L534.66,252.46 L535.68,252.41 L536.70,252.26 L537.72,252.01 L538.75,251.66 L540.65,250.77 L542.26,249.72 L542.26,245.65 L534.84,245.65 Z" fill="#9f3c79" fill-rule="evenodd"/>
+<path d="M548.80,224.79 L542.23,224.79 L539.62,198.40 L527.67,198.40 L525.20,224.79 L518.80,224.79 L530.45,108.58 L536.83,108.58 L548.80,224.79 Z M537.69,178.81 L533.57,135.69 L529.53,178.81 L537.69,178.81 Z" fill="#a76609" fill-rule="evenodd"/>
+<text x="533.8" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">5</text>
+<text x="533.8" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">9</text>
+<path d="M571.02,258.00 L559.50,76.48 L566.55,76.48 L574.71,210.82 L582.60,76.48 L589.50,76.48 L577.96,258.00 L571.02,258.00 Z" fill="#916617" fill-rule="evenodd"/>
+<text x="574.5" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">6</text>
+<text x="574.5" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">8</text>
+<path d="M616.24,190.47 L616.24,160.89 L630.20,160.89 L630.20,230.82 L629.07,236.05 L627.71,240.95 L626.12,245.54 L624.30,249.80 L622.37,253.39 L620.42,255.95 L618.45,257.49 L616.48,258.00 L614.04,257.28 L611.77,255.11 L609.66,251.50 L607.71,246.45 L605.95,240.05 L604.43,232.41 L603.14,223.52 L602.08,213.40 L601.26,202.42 L600.67,190.96 L600.32,179.04 L600.20,166.64 L600.33,153.31 L600.73,140.75 L601.38,128.95 L602.30,117.91 L603.47,107.87 L604.89,99.08 L606.55,91.53 L608.45,85.22 L610.09,81.40 L611.91,78.66 L613.93,77.03 L616.13,76.48 L618.95,77.34 L621.45,79.91 L623.62,84.19 L625.46,90.19 L626.99,97.70 L628.22,106.52 L629.15,116.65 L629.78,128.09 L623.35,134.67 L622.94,128.55 L622.37,123.10 L621.66,118.34 L620.80,114.26 L619.81,110.98 L618.70,108.64 L617.47,107.24 L616.13,106.77 L614.12,107.69 L612.32,110.45 L610.74,115.06 L609.38,121.50 L608.28,129.75 L607.50,139.79 L607.03,151.61 L606.87,165.20 L606.91,172.77 L607.03,179.85 L607.23,186.45 L607.51,192.55 L607.87,198.16 L608.30,203.29 L608.82,207.93 L609.41,212.08 L610.07,215.74 L610.78,218.92 L611.54,221.60 L612.34,223.80 L613.20,225.51 L614.11,226.73 L615.06,227.46 L616.06,227.71 L617.08,227.43 L618.10,226.61 L619.12,225.25 L620.15,223.34 L622.05,218.50 L623.66,212.74 L623.66,190.47 L616.24,190.47 Z" fill="#9f3c79" fill-rule="evenodd"/>
+<text x="615.2" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">7</text>
+<text x="615.2" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">10</text>
+<path d="M640.90,258.00 L640.90,76.48 L649.50,76.48 L649.50,227.16 L670.90,227.16 L670.90,258.00 L640.90,258.00 Z" fill="#9c5622" fill-rule="evenodd"/>
+<text x="655.9" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">8</text>
+<text x="655.9" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">8</text>
+<path d="M711.60,258.00 L705.03,258.00 L702.42,254.32 L690.47,254.32 L688.00,258.00 L681.60,258.00 L693.25,241.82 L699.63,241.82 L711.60,258.00 Z M700.49,251.60 L696.37,245.59 L692.33,251.60 L700.49,251.60 Z" fill="#a76609" fill-rule="evenodd"/>
+<path d="M692.80,241.82 L692.80,120.81 L681.60,120.81 L681.60,96.18 L711.60,96.18 L711.60,120.81 L700.42,120.81 L700.42,241.82 L692.80,241.82 Z" fill="#477921" fill-rule="evenodd"/>
+<text x="696.6" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">9</text>
+<text x="696.6" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">10</text>
+<path d="M722.30,76.48 L735.51,76.48 L737.61,76.70 L739.44,77.35 L741.01,78.43 L742.32,79.95 L743.83,82.76 L745.24,86.48 L746.53,91.11 L747.71,96.66 L748.77,103.00 L749.69,110.02 L750.48,117.71 L751.13,126.07 L751.64,135.27 L752.01,145.49 L752.23,156.73 L752.30,168.97 L752.23,179.79 L752.03,189.84 L751.68,199.11 L751.20,207.61 L750.46,217.04 L749.57,225.53 L748.54,233.07 L747.37,239.67 L746.35,244.06 L745.16,247.94 L743.81,251.31 L742.29,254.16 L741.00,255.84 L739.50,257.04 L737.80,257.76 L735.90,258.00 L722.30,258.00 L722.30,76.48 Z M729.53,107.19 L729.53,227.42 L734.92,227.42 L736.33,227.31 L737.53,226.98 L738.51,226.44 L739.29,225.68 L740.90,222.68 L742.21,218.13 L742.76,215.04 L743.26,211.09 L743.71,206.28 L744.10,200.61 L744.42,193.96 L744.65,186.20 L744.78,177.33 L744.83,167.36 L744.78,157.45 L744.65,148.76 L744.42,141.29 L744.10,135.05 L743.70,129.72 L743.22,125.02 L742.67,120.93 L742.05,117.46 L741.34,114.56 L740.55,112.17 L739.67,110.29 L738.70,108.92 L737.77,108.16 L736.46,107.62 L734.80,107.29 L732.77,107.19 L729.53,107.19 Z" fill="#ab4551" fill-rule="evenodd"/>
+<text x="737.3" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">10</text>
+<text x="737.3" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">8</text>
+<path d="M763.00,258.00 L763.00,76.48 L777.18,76.48 L778.47,76.56 L779.67,76.78 L780.78,77.17 L781.80,77.70 L782.72,78.39 L783.56,79.23 L784.30,80.22 L784.95,81.37 L786.11,84.29 L787.14,88.16 L788.05,92.99 L788.83,98.77 L789.47,105.24 L789.93,112.17 L790.20,119.55 L790.29,127.37 L790.15,137.14 L789.74,146.02 L789.05,154.01 L788.08,161.11 L786.84,167.15 L785.33,171.96 L783.54,175.54 L781.48,177.89 L782.53,181.44 L783.48,185.16 L784.33,189.06 L785.09,193.12 L785.86,198.07 L786.76,204.63 L787.78,212.81 L788.93,222.59 L793.00,258.00 L784.94,258.00 L780.07,218.50 L778.88,208.89 L777.89,201.24 L777.10,195.55 L776.52,191.82 L775.54,187.17 L774.49,184.26 L773.88,183.37 L773.11,182.73 L772.19,182.35 L771.10,182.22 L769.74,182.22 L769.74,258.00 L763.00,258.00 Z M769.74,153.25 L774.72,153.25 L775.88,153.21 L776.92,153.11 L777.85,152.93 L778.66,152.69 L779.36,152.38 L779.95,151.99 L780.42,151.54 L780.78,151.02 L781.85,147.99 L782.67,143.34 L783.18,137.21 L783.35,129.72 L783.29,125.36 L783.12,121.44 L782.84,117.96 L782.45,114.93 L781.95,112.37 L781.37,110.33 L780.69,108.81 L779.91,107.81 L779.66,107.66 L779.30,107.53 L778.84,107.43 L778.27,107.34 L777.61,107.27 L776.84,107.23 L775.97,107.20 L775.00,107.19 L769.74,107.19 L769.74,153.25 Z" fill="#6558a7" fill-rule="evenodd"/>
+<text x="778" y="282" font-size="17" font-weight="700" text-anchor="middle" fill="#344c60">11</text>
+<text x="778" y="310" font-size="17" font-weight="400" text-anchor="middle" fill="#435b70">5</text>
+<text x="582" y="336" font-size="16" font-weight="400" text-anchor="middle" fill="#435b70">Non-gap counts below the positions</text>
+</g></svg>

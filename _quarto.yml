@@ -4,8 +4,19 @@ project:
   resources:
     - js/quiz-widget.js
     - js/dp-matrix.js
+    - js/msa-activity.js
+    - notebooks/session04-alignment-in-code.ipynb
+    - notebooks/session04-lab.ipynb
+    - notebooks/session05-blast-and-profiles-in-code.ipynb
+    - notebooks/session05-lab.ipynb
     - js/blast-search.js
+    - js/blast-words.js
+    - js/blast-extension.js
+    - js/blast-significance.js
+    - js/pssm-matrix.js
     - js/hmm-viterbi.js
+    - js/profile-hmm-graph.js
+    - js/profile-hmm.js
     - js/playground-embed.js
     - exams/*
     - kb8029.ics

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 397" role="img" aria-labelledby="hmm-title hmm-description">
+<title id="hmm-title">General architecture of a profile hidden Markov model</title>
+<desc id="hmm-description">The diagram shows a three-position example. Blue Begin and End circles enclose the profile. Green Match squares occupy the top row, gold Delete circles occupy the middle row, and pink Insert diamonds sit between numbered positions. Solid arrows are state transitions. Each Insert has a loop and a dashed emission arrow below it. Match states have dashed emission arrows above them. Delete, Begin and End are silent.</desc>
+<defs><marker id="step" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#6e637e"/></marker><marker id="insert-loop" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#824585"/></marker><marker id="match-emission" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#426e49"/></marker><marker id="insert-emission" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#824585"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#29233b}.stateLabel{font-size:22px;font-weight:700}.position{font-size:19px;font-weight:650}.residue{font-size:17px;font-weight:650}.legend{font-size:17px;font-weight:550}.transition,.loop,.match-emission,.insert-emission{fill:none;stroke-linecap:round;stroke-linejoin:round}.transition{stroke:#6e637e;stroke-width:1.55px}.loop{stroke:#824585;stroke-width:1.65px}.match-emission,.insert-emission{stroke-width:1.8px;stroke-dasharray:4 3}.match-emission{stroke:#426e49}.insert-emission{stroke:#824585}</style>
+<rect x="1" y="1" width="760" height="395" rx="12" fill="#fcfaff" stroke="#ded6e7"/>
+<g>
+<path d="M58.2 186.2 145.4 137.1" class="transition" marker-end="url(#step)"/>
+<path d="M61 197 147 197" class="transition" marker-end="url(#step)"/>
+<path d="M49.6 216.3 71.9 256.8" class="transition" marker-end="url(#step)"/>
+<path d="M93.6 258.9 158.5 147.6" class="transition" marker-end="url(#step)"/>
+<path d="M98.6 263.2 153.7 214.8" class="transition" marker-end="url(#step)"/>
+<path d="M190.4 145.8 264.4 258" class="transition" marker-end="url(#step)"/>
+<path d="M193.7 212.3 258.8 262.9" class="transition" marker-end="url(#step)"/>
+<path d="M201 121 351 121" class="transition" marker-end="url(#step)"/>
+<path d="M200.9 130.9 354.7 187.7" class="transition" marker-end="url(#step)"/>
+<path d="M197.5 188.3 351.2 131.6" class="transition" marker-end="url(#step)"/>
+<path d="M199 197 353 197" class="transition" marker-end="url(#step)"/>
+<path d="M288.5 259.6 362.5 147.5" class="transition" marker-end="url(#step)"/>
+<path d="M293.6 264.1 358.7 213.6" class="transition" marker-end="url(#step)"/>
+<path d="M396.4 145.8 470.4 258" class="transition" marker-end="url(#step)"/>
+<path d="M399.7 212.3 464.8 262.9" class="transition" marker-end="url(#step)"/>
+<path d="M407 121 557 121" class="transition" marker-end="url(#step)"/>
+<path d="M406.9 130.9 560.7 187.7" class="transition" marker-end="url(#step)"/>
+<path d="M403.5 188.3 557.2 131.6" class="transition" marker-end="url(#step)"/>
+<path d="M405 197 559 197" class="transition" marker-end="url(#step)"/>
+<path d="M494.5 259.6 568.5 147.5" class="transition" marker-end="url(#step)"/>
+<path d="M499.6 264.1 564.7 213.6" class="transition" marker-end="url(#step)"/>
+<path d="M600.3 145.9 664.5 257.1" class="transition" marker-end="url(#step)"/>
+<path d="M612.9 135.9 702 185.4" class="transition" marker-end="url(#step)"/>
+<path d="M604.7 213.6 658.9 261.8" class="transition" marker-end="url(#step)"/>
+<path d="M611 197 699 197" class="transition" marker-end="url(#step)"/>
+<path d="M686.6 258.9 710.8 217.7" class="transition" marker-end="url(#step)"/>
+<path d="M66 261 C34 235 30 304 67 291" class="loop" marker-end="url(#insert-loop)"/>
+<path d="M260 261 C228 235 224 304 261 291" class="loop" marker-end="url(#insert-loop)"/>
+<path d="M466 261 C434 235 430 304 467 291" class="loop" marker-end="url(#insert-loop)"/>
+<path d="M659 261 C627 235 623 304 660 291" class="loop" marker-end="url(#insert-loop)"/>
+<path d="M174 96 174 76" class="match-emission" marker-end="url(#match-emission)"/>
+<path d="M380 96 380 76" class="match-emission" marker-end="url(#match-emission)"/>
+<path d="M586 96 586 76" class="match-emission" marker-end="url(#match-emission)"/>
+<path d="M83 304 83 328" class="insert-emission" marker-end="url(#insert-emission)"/>
+<path d="M277 304 277 328" class="insert-emission" marker-end="url(#insert-emission)"/>
+<path d="M483 304 483 328" class="insert-emission" marker-end="url(#insert-emission)"/>
+<path d="M676 304 676 328" class="insert-emission" marker-end="url(#insert-emission)"/>
+</g>
+<text class="position" x="174" y="29" text-anchor="middle">Position 1</text>
+<text class="position" x="380" y="29" text-anchor="middle">Position 2</text>
+<text class="position" x="586" y="29" text-anchor="middle">Position 3</text>
+<circle cx="39" cy="197" r="21" fill="#e3eafa" stroke="#52678d"/><text class="stateLabel" x="39" y="204" text-anchor="middle">B</text>
+<circle cx="723" cy="197" r="21" fill="#e3eafa" stroke="#52678d"/><text class="stateLabel" x="723" y="204" text-anchor="middle">E</text>
+<rect x="148" y="97" width="52" height="48" rx="3" fill="#d5edcc" stroke="#426e49"/><text class="stateLabel" x="174" y="128" text-anchor="middle">M₁</text>
+<circle cx="174" cy="197" r="24" fill="#fff0ad" stroke="#856521"/><text class="stateLabel" x="174" y="204" text-anchor="middle">D₁</text>
+<rect x="354" y="97" width="52" height="48" rx="3" fill="#d5edcc" stroke="#426e49"/><text class="stateLabel" x="380" y="128" text-anchor="middle">M₂</text>
+<circle cx="380" cy="197" r="24" fill="#fff0ad" stroke="#856521"/><text class="stateLabel" x="380" y="204" text-anchor="middle">D₂</text>
+<rect x="560" y="97" width="52" height="48" rx="3" fill="#d5edcc" stroke="#426e49"/><text class="stateLabel" x="586" y="128" text-anchor="middle">M₃</text>
+<circle cx="586" cy="197" r="24" fill="#fff0ad" stroke="#856521"/><text class="stateLabel" x="586" y="204" text-anchor="middle">D₃</text>
+<path d="M83 251 113 277 83 303 53 277Z" fill="#f1dbee" stroke="#824585"/><text class="stateLabel" x="83" y="284" text-anchor="middle">I₀</text>
+<path d="M277 251 307 277 277 303 247 277Z" fill="#f1dbee" stroke="#824585"/><text class="stateLabel" x="277" y="284" text-anchor="middle">I₁</text>
+<path d="M483 251 513 277 483 303 453 277Z" fill="#f1dbee" stroke="#824585"/><text class="stateLabel" x="483" y="284" text-anchor="middle">I₂</text>
+<path d="M676 251 706 277 676 303 646 277Z" fill="#f1dbee" stroke="#824585"/><text class="stateLabel" x="676" y="284" text-anchor="middle">I₃</text>
+<rect x="163" y="49" width="22" height="23" rx="4" fill="#fff" stroke="#426e49"/><text class="residue" x="174" y="67" text-anchor="middle">x</text>
+<rect x="369" y="49" width="22" height="23" rx="4" fill="#fff" stroke="#426e49"/><text class="residue" x="380" y="67" text-anchor="middle">x</text>
+<rect x="575" y="49" width="22" height="23" rx="4" fill="#fff" stroke="#426e49"/><text class="residue" x="586" y="67" text-anchor="middle">x</text>
+<rect x="72" y="331" width="22" height="23" rx="4" fill="#fff" stroke="#824585"/><text class="residue" x="83" y="349" text-anchor="middle">x</text>
+<rect x="266" y="331" width="22" height="23" rx="4" fill="#fff" stroke="#824585"/><text class="residue" x="277" y="349" text-anchor="middle">x</text>
+<rect x="472" y="331" width="22" height="23" rx="4" fill="#fff" stroke="#824585"/><text class="residue" x="483" y="349" text-anchor="middle">x</text>
+<rect x="665" y="331" width="22" height="23" rx="4" fill="#fff" stroke="#824585"/><text class="residue" x="676" y="349" text-anchor="middle">x</text>
+<path d="M92 376 125 376" class="transition" marker-end="url(#step)"/><text class="legend" x="136" y="382" text-anchor="start">Transition</text>
+<path d="M273 376 306 376" class="match-emission" marker-end="url(#match-emission)"/><text class="legend" x="317" y="382" text-anchor="start">Emission of one residue x</text>
+<text class="legend" x="733" y="382" text-anchor="end">B, D and E are silent</text>
+</svg>

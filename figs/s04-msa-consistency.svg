@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 253" role="img" aria-labelledby="title desc">
+  <title id="title">A residue in a third sequence supports a proposed match</title>
+  <desc id="desc">Residue A5 aligns with C4, and B7 aligns with the same C4. The two matches through C support the direct match of A5 and B7.</desc>
+  <rect x="1" y="1" width="898" height="251" rx="17" fill="#f7fafc" stroke="#d2dce6" stroke-width="2"/>
+  <g stroke="#397486" fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M310 160 450 68 590 160"/>
+    <path d="M310 160h280" stroke="#b66a08" stroke-width="5" stroke-dasharray="11 8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="19" fill="#294554" text-anchor="middle">
+    <text x="324" y="101">Pairwise match</text>
+    <text x="577" y="101">Pairwise match</text>
+    <text x="450" y="219" font-size="23" font-weight="650" fill="#844d04">More support for A₅–B₇</text>
+  </g>
+  <g stroke-width="2" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#193447">
+    <circle r="32" cx="450" cy="68" fill="#c9ebef" stroke="#69abb5"/>
+    <text x="450" y="79">C₄</text>
+    <circle r="32" cx="310" cy="160" fill="#ffeabb" stroke="#d7a657"/>
+    <text x="310" y="171">A₅</text>
+    <circle r="32" cx="590" cy="160" fill="#f9dfeb" stroke="#c28ca9"/>
+    <text x="590" y="171">B₇</text>
+  </g>
+</svg>

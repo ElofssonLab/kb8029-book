@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="239" viewBox="0 0 900 239" role="img" aria-labelledby="title desc">
+  <title id="title">A guide tree sets the order of progressive alignment</title>
+  <desc id="desc">The four input sequences are A MKTAV, B MKSAV, C MKAI and D MKAL. The guide tree joins A with B and C with D first, then joins the two groups. The final rows are MKTAV, MKSAV, MK-AI and MK-AL. The shared gap column in C and D is highlighted.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#345876"/>
+    </marker>
+  </defs>
+  <rect width="900" height="239" fill="#fff"/>
+  <g fill="#f2f7fb" stroke="#d2dfeb" stroke-width="1.5">
+    <rect x="12" y="12" width="224" height="214" rx="16"/>
+    <rect x="295" y="12" width="212" height="214" rx="16"/>
+    <rect x="566" y="12" width="322" height="214" rx="16"/>
+  </g>
+  <g fill="#173a57" font-family="Arial, sans-serif" font-size="23" font-weight="700">
+    <text x="32" y="46">Input sequences</text>
+    <text x="315" y="46">Guide tree</text>
+    <text x="586" y="46">Multiple alignment</text>
+  </g>
+  <g fill="none" stroke="#345876" stroke-width="2.7" marker-end="url(#arrow)">
+    <path d="M249 119h32"/>
+    <path d="M520 119h32"/>
+  </g>
+  <g fill="#173a57" font-family="Arial, sans-serif" font-size="22" font-weight="700">
+    <text x="34" y="89">A</text><text x="34" y="119">B</text><text x="34" y="163">C</text><text x="34" y="193">D</text>
+    <text x="586" y="89">A</text><text x="586" y="119">B</text><text x="586" y="163">C</text><text x="586" y="193">D</text>
+  </g>
+  <g fill="#173a57" font-family="Consolas, 'Courier New', monospace" font-size="23" font-weight="700">
+    <text x="67" y="89" letter-spacing="2">MKTAV</text>
+    <text x="67" y="119" letter-spacing="2">MKSAV</text>
+    <text x="67" y="163" letter-spacing="2">MKAI</text>
+    <text x="67" y="193" letter-spacing="2">MKAL</text>
+  </g>
+  <g fill="none" stroke="#345876" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M319 132h33 M352 99v66 M352 99h48 M352 165h48 M400 84v30 M400 150v30 M400 84h50 M400 114h50 M400 150h50 M400 180h50"/>
+  </g>
+  <g fill="#173a57" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="461" y="90">A</text><text x="461" y="120">B</text><text x="461" y="156">C</text><text x="461" y="186">D</text>
+  </g>
+  <rect x="707" y="137" width="29" height="66" rx="4" fill="#ffdf98"/>
+  <g fill="#173a57" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="700" text-anchor="middle">
+    <text y="89"><tspan x="647">M</tspan><tspan x="684">K</tspan><tspan x="721">T</tspan><tspan x="758">A</tspan><tspan x="795">V</tspan></text>
+    <text y="119"><tspan x="647">M</tspan><tspan x="684">K</tspan><tspan x="721">S</tspan><tspan x="758">A</tspan><tspan x="795">V</tspan></text>
+    <text y="163"><tspan x="647">M</tspan><tspan x="684">K</tspan><tspan x="721">–</tspan><tspan x="758">A</tspan><tspan x="795">I</tspan></text>
+    <text y="193"><tspan x="647">M</tspan><tspan x="684">K</tspan><tspan x="721">–</tspan><tspan x="758">A</tspan><tspan x="795">L</tspan></text>
+  </g>
+</svg>

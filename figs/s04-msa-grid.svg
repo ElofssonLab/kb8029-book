@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 282" role="img" aria-labelledby="title desc">
+  <title id="title">Two sequences give a grid; three give a cube</title>
+  <desc id="desc">The pairwise grid has 10,201 cells and the cube has 1,030,301 cells for sequences of 100 residues. A highlighted point is one prefix-score cell.</desc>
+  <rect x="1" y="1" width="898" height="280" rx="15" fill="#f7fafc" stroke="#d2dce6" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#193447">
+    <text x="229" y="43" text-anchor="middle" font-size="31" font-weight="700">Two sequences</text>
+    <text x="673" y="43" text-anchor="middle" font-size="31" font-weight="700">Three sequences</text>
+  </g>
+  <g stroke="#397486" stroke-width="3" fill="none">
+    <rect x="150" y="70" width="152" height="139" fill="#e7f3f4"/>
+    <path d="M188 70v139 M226 70v139 M264 70v139 M150 105h152 M150 140h152 M150 175h152" stroke="#a4c5c9" stroke-width="2"/>
+    <path d="M150 215v-145h152" opacity=".7"/>
+    <path d="M404 142h82m-13-12 13 12-13 12" stroke="#ac6405" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M583 106 638 73 789 73 734 106Z" fill="#deeff1"/>
+    <path d="M734 106 789 73v112l-55 33Z" fill="#cfebeb"/>
+    <path d="M583 106h151v112H583Z" fill="#e7f3f4"/>
+    <path d="M620 106v112 M658 106v112m38-112v112 M583 143h151m-151 38h151 M620 106l55-33m-17 33 55-33m-17 33 55-33 M611 89h151 M734 143l55-33m-55 71 55-33 M761 90v112" stroke="#9fc3c7" stroke-width="1.8"/>
+  </g>
+  <circle cx="236" cy="149" r="8" fill="#bc6d0b"/>
+  <circle cx="675" cy="157" r="8" fill="#bc6d0b"/>
+  <g fill="#254a5c" font-family="system-ui, sans-serif" font-size="18">
+    <text x="224" y="231" text-anchor="middle">Sequence 1</text>
+    <text x="123" y="142" text-anchor="middle" transform="rotate(-90 123 142)">Sequence 2</text>
+    <text x="656" y="240" text-anchor="middle">Sequence 1</text>
+    <text x="558" y="162" text-anchor="middle" transform="rotate(-90 558 162)">Sequence 3</text>
+    <text x="790" y="219" text-anchor="middle">Sequence 2</text>
+  </g>
+  <g fill="#193447" font-family="system-ui, sans-serif" font-size="22" font-weight="650" text-anchor="middle">
+    <text x="226" y="264">101² = 10,201 cells</text>
+    <text x="673" y="264">101³ = 1,030,301 cells</text>
+  </g>
+</svg>
