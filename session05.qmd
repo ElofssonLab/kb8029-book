@@ -17,6 +17,18 @@
 The word-list and extension examples use reviewed UniProt sequences. The BLAST schematics, filtering illustration and MMseqs2 detectives were created for this book. The PSI-BLAST and profile-drift cartoons come from the lecture illustrations. The raccoon illustration is adapted from the lecture. The profile HMM diagrams are simplified from the lecture’s architecture and Viterbi examples. The cartoon of residues 12 and 71 illustrates a hypothetical contact in a folded protein. The course notebook uses UniProt beta-globin fragments and three selected Pfam matches to human BRCA1 from InterPro.
 :::
 
+::: {.callout-tip icon="false"}
+## Love in a large database
+
+> "I've finally found my perfect match! A one-in-a-million chance!"
+>
+> "How large was the database?"
+>
+> "One billion."
+>
+> "Congratulations! You have a thousand dates."
+:::
+
 ## Learning goals
 
 Session 3 introduced biological databases and illustrated the scale of the information they contain. For example, UniProtKB release 2026_03 contained approximately **150 million protein entries**. Collections of this size provide opportunities to investigate an unfamiliar sequence by finding relatives whose properties have already been studied. But how can we find those relatives without knowing their names or identifiers?
@@ -694,7 +706,7 @@ What if we also know the target’s relatives? **Profile–profile alignment** u
 
 Now suppose we know both protein structures. We can **compare the structures directly** and ask which alignment brings corresponding parts of the two folds together in space. Does the valine occupy the same place in the fold as alanine 12 or alanine 13? Looking at the fold also changes what we mean by a *neighbour*.
 
-![Positions 12 and 71 are far apart along the chain. Folding can bring their side chains close enough to interact. The grey beads represent the intervening chain schematically.](figs/session05-residue-neighbours.png){#fig-s05-residue-neighbours width="94%" fig-alt="On a straight chain, orange residue 12 and blue residue 71 call to each other from a distance. A bend in the chain brings the two smiling residues face to face."}
+![Positions 12 and 71 are far apart along the chain. Folding can bring their side chains close enough to interact. The grey beads show how the chain continues on both sides of each highlighted residue.](figs/session05-residue-neighbours-internal.png){#fig-s05-residue-neighbours width="94%" fig-alt="Orange residue 12 and blue residue 71 call to each other from far apart along the straight chain. In the folded chain they sit side by side, with grey beads extending beyond both residues."}
 
 In @fig-s05-residue-neighbours, position 12 has acquired a new neighbour, position 71. Valine takes up more room than alanine. A bulky residue at 71 might leave too little space for V at 12, while a smaller residue at 71 could make room for it. **How well V fits at position 12 now depends on what occupies position 71.** When a change at one site alters the effect of a change at another, we call this *epistasis*.
 
