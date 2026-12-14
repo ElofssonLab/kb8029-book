@@ -14,7 +14,9 @@
 ::: {.callout-note collapse="true"}
 ## Sources and figure provenance {.unnumbered .unlisted}
 
-The word-list and extension examples use reviewed UniProt sequences. The BLAST schematics, filtering illustration and MMseqs2 detectives were created for this book. The PSI-BLAST and profile-drift cartoons come from the lecture illustrations. The raccoon illustration is adapted from the lecture. The profile HMM diagrams are simplified from the lecture’s architecture and Viterbi examples. The cartoon of residues 12 and 71 illustrates a hypothetical contact in a folded protein. The course notebook uses UniProt beta-globin fragments and three selected Pfam matches to human BRCA1 from InterPro.
+The word-list and extension examples use reviewed UniProt sequences. The BLAST schematics were created for this book. The PSI-BLAST and profile-drift cartoons come from the lecture illustrations. The raccoon illustration is adapted from the lecture. The profile HMM diagrams are simplified from the lecture’s architecture and Viterbi examples. The cartoon of residues 12 and 71 illustrates a hypothetical contact in a folded protein. The course notebook uses UniProt beta-globin fragments and three selected Pfam matches to human BRCA1 from InterPro.
+
+**AI-generated illustrations.** The filtering illustration (@fig-s05-heuristic-sorter), the BLASTP and MMseqs2 detectives (@fig-s05-mmseqs2-library) and the folded-chain cartoon of residues 12 and 71 (@fig-s05-residue-neighbours) were generated for teaching.
 :::
 
 ::: {.callout-tip icon="false"}
@@ -471,7 +473,7 @@ renderPssmMatrix("s05-try-pssm");
 ~~~
 :::
 
-### Further reading {#further-reading}
+### Further reading {#sec-s05-psiblast-further-reading}
 
 - Altschul and colleagues (1997), [Gapped BLAST and PSI-BLAST](https://doi.org/10.1093/nar/25.17.3389), introduces the iterative search and its profile construction.
 - NCBI, [Iterated profile searches with PSI-BLAST](https://blast.ncbi.nlm.nih.gov/tutorial/Altschul-2.html), explains the search rounds and how to interpret newly recruited hits.
@@ -678,7 +680,7 @@ Choose **Score path** and select or enter an alignment. The probability factors 
 
 A long protein can match several family profiles in different regions. [Map three Pfam matches along human BRCA1](notebooks/session05-blast-and-profiles-in-code.html#sec-s05-notebook-domains){target="_blank" rel="noopener noreferrer"} in the course notebook and work out how much of the protein they cover.
 
-### Further reading {#further-reading-1}
+### Further reading {#sec-s05-hmm-further-reading}
 
 - Anders Krogh and colleagues (1994), [Hidden Markov models in computational biology](https://web.stanford.edu/class/sbio228/public/readings/Bioinformatics_II_Lecture7/Krogh_JMB_94_Hidden_Markov_Models.pdf), introduces profile HMMs with protein families including globins.
 - Sean R. Eddy (1998), [Profile hidden Markov models](https://pubmed.ncbi.nlm.nih.gov/9918945/), reviews profile HMMs for sequence analysis.
