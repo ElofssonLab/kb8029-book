@@ -42,6 +42,8 @@ By the end of this session you should be able to:
 - read biological records from a local file or from NCBI;
 - write a small class of your own, with `__init__`, attributes and methods, and recognise the same shape in a PyTorch model;
 - get unstuck: read an error message, inspect objects, use the documentation and an AI assistant, and verify the answer;
+- set up a conda environment from an environment file, so that the labs run the same way on
+  your computer as on anyone else's;
 - keep versions of your work with `git`.
 
 ## Notebooks: what they are and why we use them
@@ -436,6 +438,47 @@ assert len(record.seq) == 628, "HBB mRNA should be 628 nt"
 ```
 
 **The notebook trap: stale state.** A notebook's variables live in memory, independently of where the cells sit on the page. If you run cell 3, then cell 7, and then edit cell 3 without re-running it, cell 7 still uses the *old* value. The page then says one thing while the memory holds another. When a result surprises you, use **Restart Kernel → Run All**. It clears the memory and runs every cell from top to bottom, and it is the only way to be sure that the output matches the code (see the box at the start of the page).
+
+## Reproducible environments: conda {#sec-s02-conda}
+
+Code depends on more than itself. A notebook that ran in January can fail in March because one of the libraries it imports was updated and renamed something, which is exactly the `Bio.SeqUtils.GC` trap of @sec-s02-unknown. It can also fail because you moved to a different computer that never had that library at all, or because a new project needed a newer version of a package and installing it quietly broke the old project. All three have the same cause: the packages were installed into whatever Python happened to be on the machine, so every project shares one pile of libraries and the last install wins.
+
+The cure is one named, self-contained set of packages per project, called an **environment**. Switching projects then means switching environments, and nothing a project installs can reach any other. **conda** is the tool this course uses to manage them. The lightest way to get it is [Miniforge](https://github.com/conda-forge/miniforge), which installs conda configured to use the community-run `conda-forge` repository rather than Anaconda's commercial one.
+
+Four commands cover nearly everything:
+
+``` bash
+conda env list                       # which environments exist, and which is active
+conda activate kb8029                # switch to one; the shell prompt then shows (kb8029)
+conda install -c conda-forge pandas  # add a package to the active environment
+conda deactivate                     # go back to where you were
+```
+
+**The environment file is the part that matters for reproducibility.** An environment built by typing `conda install` twenty times over a term exists only on your laptop, and is gone with it. An environment described by a file can be rebuilt by anyone, on any machine, including by you a year later. The file is YAML, the same format as the metadata at the top of this book's pages, and it lists the channels to fetch from and the packages to install:
+
+``` yaml
+name: kb8029
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - biopython
+```
+
+This course ships one, covering every lab: [`kb8029-environment.yml`](notebooks/kb8029-environment.yml){download=''}. Download it, then:
+
+``` bash
+conda env create -f kb8029-environment.yml   # build the environment (once, and it takes a while)
+conda activate kb8029                        # ... then every time you sit down to work
+```
+
+In VS Code, open a lab notebook and choose **Select Kernel → Python Environments → kb8029**. The notebook then runs against that environment and nothing else. When a later session needs a package the file did not have, the file is updated rather than replaced, and you catch up with `conda env update -f kb8029-environment.yml --prune`.
+
+**You do not need any of this on Colab.** A Colab machine arrives with most of the stack already installed, and a lab that needs something unusual installs it in its first cell. The environment is for running the labs on your own computer, which is the better place for everything that does not need a GPU: it starts faster, it keeps your files, and it does not disconnect. An environment file is also the honest answer to "it worked on my machine": it turns that sentence into something another person can check.
+
+For your own projects later, `conda env export --from-history > environment.yml` writes out what you asked for, rather than the hundreds of packages conda pulled in to satisfy it, which is what makes the file readable and portable between Linux, macOS and Windows.
 
 ## A tool outside Python: git
 

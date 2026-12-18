@@ -125,8 +125,10 @@ $$
 Whether two matrices can be multiplied depends only on their shapes. **The inner dimensions must match, and the outer ones give the shape of the result:**
 
 $$
-(n \times m)\,(m \times k) \;\rightarrow\; (n \times k)
+(n \times \underline{m})\,(\underline{m} \times k) \;\rightarrow\; (n \times k)
 $$
+
+The underlined dimensions are the ones that have to agree. They then disappear from the result, which keeps only the outer two.
 
 - With three classes instead of one (say secreted, nuclear or cytoplasmic, as in Session 8), the weights become a matrix $W$ of shape $(20, 3)$, and $XW$ has shape $(1000, 3)$, three scores per protein.
 - A weight vector of the wrong length, say 21, cannot be multiplied, because $(1000 \times 20)(21)$ has mismatched inner dimensions. PyTorch then stops with the error message `size mismatch, got input (1000), mat (1000x20), vec (21)`, and NumPy gives a similar complaint about mismatched dimensions. This is the most common error in this course's code, and reading the shapes is how you fix it.
@@ -186,6 +188,26 @@ A \mathbf{v} = \lambda \mathbf{v}
 $$
 
 **Example.** For $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, the vector $(1, 1)$ is an eigenvector with eigenvalue 3. One matrix–vector product confirms this: $A(1, 1) = (2 + 1,\ 1 + 2) = (3, 3) = 3 \times (1, 1)$. The other eigenvector is $(1, -1)$, with eigenvalue 1. Geometrically, $A$ stretches anything along $(1, 1)$ by a factor of 3 and leaves $(1, -1)$ unchanged. Every other vector is a mixture of the two, so it is turned towards the $(1, 1)$ axis.
+
+::: {.callout-note collapse="true"}
+## Optional: where those two eigenvectors came from
+
+Nothing here is examined, and in practice you will always call a library. It is written out so that the same question with a different matrix is not guesswork. Take $A = \begin{pmatrix} 2 & 2 \\ 2 & 5 \end{pmatrix}$.
+
+1.  **The eigenvalues** are the $\lambda$ that make $A - \lambda I$ collapse a direction to nothing, which is to say $\det(A - \lambda I) = 0$. Here $(2-\lambda)(5-\lambda) - 2 \times 2 = \lambda^2 - 7\lambda + 6 = 0$, so $\lambda = 6$ or $\lambda = 1$.
+2.  **Each eigenvector** then solves $(A - \lambda I)\mathbf{v} = \mathbf{0}$. For $\lambda = 6$, the first row reads $-4v_1 + 2v_2 = 0$, so $v_2 = 2v_1$ and $\mathbf{v} = (1, 2)$. For $\lambda = 1$ it reads $v_1 + 2v_2 = 0$, so $\mathbf{v} = (2, -1)$.
+
+An eigenvector is a direction, not a particular arrow: $(1, 2)$, $(2, 4)$ and $(0.45, 0.89)$ are all the same eigenvector, and a library hands back the unit-length one. In code both steps are one call:
+
+``` python
+import numpy as np
+w, V = np.linalg.eigh([[2, 2], [2, 5]])   # eigh: for symmetric matrices
+w                                          # array([1., 6.])        eigenvalues, ascending
+V[:, 1]                                    # array([0.447, 0.894])  (1, 2), normalised
+```
+
+Use `np.linalg.eigh` when the matrix is symmetric, as a covariance matrix always is, and `np.linalg.eig` otherwise.
+:::
 
 You will not need to compute eigenvalues by hand in this course, because a computer does it (`np.linalg.eigh`, as in the notebook). What matters is the idea and where it is used. **Principal component analysis (PCA)** finds the directions of greatest variance in a dataset, and these directions are the eigenvectors of the covariance matrix $X^\top X/(n-1)$ from the section above. The eigenvalues say how much of the variance each direction explains. PCA is the standard first look at a gene-expression matrix. If every sample is plotted along the first two eigenvectors, samples with similar expression cluster together.
 
@@ -250,10 +272,10 @@ renderQuiz("session01-quiz-1", [
     explanation: "cos(&theta;) is negative for any angle past 90°, so the whole dot product is negative."
   },
   {
-    question: "What is the unit vector in the same direction as (3, 4)?",
-    choices: ["(0.6, 0.8)", "(3, 4)", "(1, 1)", "(0.8, 0.6)"],
+    question: "What is the unit vector in the same direction as (5, 12)?",
+    choices: ["(5/13, 12/13)", "(5, 12)", "(1, 1)", "(12/13, 5/13)"],
     correctIndex: 0,
-    explanation: "‖(3,4)‖ = 5, so the unit vector is (3/5, 4/5) = (0.6, 0.8)."
+    explanation: "‖(5,12)‖ = &radic;(25 + 144) = 13, so the unit vector is (5/13, 12/13) &asymp; (0.38, 0.92)."
   },
   {
     question: "X holds 1,000 proteins × 20 features, and a classifier has one weight per feature (w has 20 entries). What is the shape of X w?",
@@ -268,10 +290,10 @@ renderQuiz("session01-quiz-1", [
     explanation: "Xᵀ is (20, 1000), and (20 × 1000)(1000 × 20) → (20 × 20): every feature compared with every other feature."
   },
   {
-    question: "For A = [[2,1],[1,2]], which of the following is an eigenvector of A?",
-    choices: ["(1, 1)", "(1, 0)", "(0, 1)", "(2, 1)"],
+    question: "For A = [[2,2],[2,5]], which of the following is an eigenvector of A?",
+    choices: ["(1, 2)", "(1, 1)", "(2, 1)", "(1, -1)"],
     correctIndex: 0,
-    explanation: "A(1,1) = (2+1, 1+2) = (3,3) = 3×(1,1) — same direction, scaled by 3."
+    explanation: "A(1,2) = (2+4, 2+10) = (6,12) = 6×(1,2) — same direction, scaled by 6. Multiply each option by A and see which one comes back pointing the same way, or let np.linalg.eigh do it."
   },
   {
     question: "What does PCA use eigenvectors for?",

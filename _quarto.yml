@@ -5,10 +5,14 @@ project:
     - js/quiz-widget.js
     - js/dp-matrix.js
     - js/msa-activity.js
+    # the conda environment file for running the labs off Colab (Session 2)
+    - notebooks/kb8029-environment.yml
     - notebooks/session04-alignment-in-code.ipynb
     - notebooks/session04-lab.ipynb
     - notebooks/session05-blast-and-profiles-in-code.ipynb
     - notebooks/session05-lab.ipynb
+    - notebooks/session06-protein-structure-in-code.ipynb
+    - notebooks/session06-lab.ipynb
     - js/blast-search.js
     - js/blast-words.js
     - js/blast-extension.js

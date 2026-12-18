@@ -92,24 +92,42 @@ In this session's lab, the code works directly with raw tensors and automatic di
 **Worked example.** Take a perceptron with one input and no bias yet ($z = wx$), an initial weight $w_0 = 0$, a training example $(x, y) = (2, 6)$, a squared-error loss $L(w) = (wx - y)^2$, and a learning rate $\eta = 0.05$. Session 1's chain rule gives
 
 $$
-\frac{dL}{dw} = 2(wx - y) \cdot x
+\nabla_{\mathbf{w}} L = 2(wx - y) \cdot x
 $$
 
-The table shows the first iterations of gradient descent, $w_{n+1} = w_n - \eta \, dL/dw$:
+$\nabla_{\mathbf{w}} L$, read "nabla L" or "grad L", is the vector holding one partial derivative of the loss per weight. This model has a single weight, so the vector has a single entry and the quantity is exactly Session 1's $dL/dw$. It is written this way from the start because nothing about the update rule changes when there are thousands of weights instead of one:
+
+$$
+\mathbf{w}_{n+1} = \mathbf{w}_n - \eta \, \nabla_{\mathbf{w}} L
+$$
+
+The first iterations of gradient descent, with $x = 2$, $y = 6$ and $\eta = 0.05$:
 
 ::: {#tbl-s07-gradient-descent}
-| $n$ | $w_n$ | prediction $w_n x$ | $dL/dw$ | $w_{n+1} = w_n - 0.05 \, dL/dw$ |
-|---------------|---------------|---------------|---------------|---------------|
-| 0 | 0.00 | 0.00 | $2(0-6)(2) = -24.0$ | 0.00 − 0.05 × (−24.0) = 1.20 |
-| 1 | 1.20 | 2.40 | $2(2.4-6)(2) = -14.4$ | 1.20 − 0.05 × (−14.4) = 1.92 |
-| 2 | 1.92 | 3.84 | $2(3.84-6)(2) = -8.64$ | 1.92 − 0.05 × (−8.64) = 2.35 |
+| $n$ | $w_n$ | prediction $w_n x$ | $\nabla_{\mathbf{w}} L$ | $w_{n+1}$ |
+|----:|------:|-------------------:|------------------------:|----------:|
+|   0 |  0.00 |               0.00 |                 −24.00  |      1.20 |
+|   1 |  1.20 |               2.40 |                 −14.40  |      1.92 |
+|   2 |  1.92 |               3.84 |                  −8.64  |      2.35 |
 
 The first iterations of gradient descent with learning rate $\eta = 0.05$.
 :::
 
-![The same iterations drawn on the loss curve $L(w) = (2w-6)^2$. Each arrow is one update $w_{n+1} = w_n - 0.05\,dL/dw$: every step goes downhill, and the steps shrink as $w$ approaches 3 (star), where the prediction matches the target and the loss is 0.](figs/session07-gradient-descent.png){#fig-session07-gradient-descent width="75%"}
+::: {.callout-note collapse="true"}
+## Where each row's numbers come from
 
-The weight converges towards $w = 3$ (@fig-session07-gradient-descent), where the prediction $wx = 3 \times 2 = 6$ would exactly match the target. Just as in Session 1's one-variable example, the size of each correction ($dL/dw$) shrinks by itself as the prediction gets closer, so $\eta$ needs no manual adjustment. This holds only as long as the learning rate is not too large. With an excessive learning rate, gradient descent overshoots the minimum and can oscillate or diverge (Session 1's second discussion problem).
+Every row is the same two formulas applied once, with $x = 2$ and $y = 6$: the gradient $\nabla_{\mathbf{w}} L = 2(w_n x - y)\,x$, and then the update $w_{n+1} = w_n - 0.05 \, \nabla_{\mathbf{w}} L$.
+
+-   $n = 0$: $\;2(0.00 \times 2 - 6)(2) = -24.00$, so $w_1 = 0.00 - 0.05 \times (-24.00) = 1.20$.
+-   $n = 1$: $\;2(1.20 \times 2 - 6)(2) = -14.40$, so $w_2 = 1.20 - 0.05 \times (-14.40) = 1.92$.
+-   $n = 2$: $\;2(1.92 \times 2 - 6)(2) = -8.64$, so $w_3 = 1.92 - 0.05 \times (-8.64) = 2.35$.
+
+The gradient is negative in every row because the prediction is still below the target, and subtracting a negative number is what raises $w$.
+:::
+
+![The same iterations drawn on the loss curve $L(w) = (2w-6)^2$. Each arrow is one update $w_{n+1} = w_n - 0.05\,\nabla_{\mathbf{w}} L$: every step goes downhill, and the steps shrink as $w$ approaches 3 (star), where the prediction matches the target and the loss is 0.](figs/session07-gradient-descent.png){#fig-session07-gradient-descent width="75%"}
+
+The weight converges towards $w = 3$ (@fig-session07-gradient-descent), where the prediction $wx = 3 \times 2 = 6$ would exactly match the target. Just as in Session 1's one-variable example, the size of each correction ($\nabla_{\mathbf{w}} L$) shrinks by itself as the prediction gets closer, so $\eta$ needs no manual adjustment. This holds only as long as the learning rate is not too large. With an excessive learning rate, gradient descent overshoots the minimum and can oscillate or diverge (Session 1's second discussion problem).
 
 **Deriving vs. learning, on the simplest possible model.** Ordinary linear regression, which fits a line $\hat y = b_0 + b_1 x$ to data, has a direct numerical solution. It therefore makes a useful check, because gradient descent should reach the same optimum iteratively. Take five noisy points roughly following $y \approx 2x$, with $x = (1,2,3,4,5)$ and $y = (2.1, 3.9, 6.2, 7.8, 10.1)$. A least-squares solver gives $b_0 = 0.05$ and $b_1 = 1.99$ in one step, and gradient descent (learning rate $\eta = 0.01$, thousands of small steps) converges to the same $b_0 = 0.050$ and $b_1 = 1.990$.
 

@@ -1,0 +1,56 @@
+# KB8029 Bioinformatics -- a conda environment for running the labs on your own
+# computer. See the "Reproducible environments: conda" section of Session 2.
+#
+# Create it once:
+#
+#     conda env create -f kb8029-environment.yml
+#     conda activate kb8029
+#
+# When a later session needs something new, this file is updated rather than
+# replaced. Bring your environment up to date with it:
+#
+#     conda env update -f kb8029-environment.yml --prune
+#
+# You do not need this file on Colab. There the packages are already installed,
+# or the lab's first cell installs what it is missing.
+
+name: kb8029
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+
+  # Notebooks, and the kernel VS Code connects to
+  - ipykernel
+  - ipywidgets
+  - jupyter
+
+  # The scientific stack (Sessions 1-2, and everything after)
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - seaborn
+
+  # Bioinformatics (Sessions 2-6)
+  - biopython
+  - requests
+
+  # Machine learning (Sessions 7-12). CPU only, which is all a laptop needs:
+  # the labs that want a GPU are run on Colab. See the Setup page.
+  - scikit-learn
+  - pytorch-cpu
+  - torchvision
+
+  # Session-specific. Leave them out until the session needs them if you would
+  # rather keep the environment small; pymol-open-source is the large one.
+  - pymol-open-source   # Session 6, protein structure
+  - logomaker           # Sessions 4 and 11, sequence logos
+  - pillow              # Session 10, images
+  - plotly              # optional interactive plots
+
+  - pip
+  - pip:
+      - tmtools         # Session 6, structure superposition
