@@ -30,6 +30,13 @@
   nav a { display: inline-block; padding: 7px 13px; border: 1px solid var(--border); border-radius: 6px;
           text-decoration: none; color: var(--fg); background: var(--card); font-size: 0.95rem; }
   nav a.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .speed { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; }
+  .speed span { color: var(--muted); font-size: 0.9rem; margin-right: 2px; }
+  .speed button { padding: 5px 11px; border: 1px solid var(--border); border-radius: 6px;
+                  background: var(--card); color: var(--fg); font: inherit; font-size: 0.9rem;
+                  cursor: pointer; }
+  .speed button:hover { border-color: var(--accent); }
+  .speed button.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
   .files { color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
   .files a { color: var(--accent); }
   .err { color: #c53030; }
@@ -42,6 +49,7 @@
   <p class="sub" id="sub"></p>
   <video id="player" controls preload="metadata" playsinline crossorigin="anonymous"></video>
   <nav id="parts"></nav>
+  <div class="speed" id="speed"></div>
   <p class="files" id="files"></p>
   <p class="files">Captions are on by default; turn them off with the player's subtitle button.
     Not shown to students yet &mdash; see <a href="https://course.bioinfo.se/">course.bioinfo.se</a>.</p>
@@ -126,6 +134,51 @@
       }
       if (total > 1) subEl.textContent = word + " " + part + " of " + total + spoken;
     })();
+    // Playback speed. A browser will do this on its own, but only if the student finds
+    // it: Chrome hides it in the overflow menu, Safari in a right-click submenu, and
+    // Firefox offers nothing at all for a plain <video>. These are narrated slides rather
+    // than a person speaking, so 1.25x and 1.5x are genuinely comfortable and several
+    // students will want them for revision. The choice is remembered, because a lecture is
+    // two or three blocks and nobody wants to set it again for each one.
+    const RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
+    const SPEED_KEY = "kb8029-video-speed";
+    const speedEl = document.getElementById("speed");
+
+    function readRate() {
+      try {
+        const v = Number(localStorage.getItem(SPEED_KEY));
+        return RATES.includes(v) ? v : 1;
+      } catch (e) { return 1; }   // private mode, or storage blocked
+    }
+
+    function applyRate(r) {
+      player.playbackRate = r;
+      // Keep voices at their normal pitch rather than chipmunking them. True by default in
+      // current browsers; older WebKit needs the prefix, and both are harmless if ignored.
+      player.preservesPitch = true;
+      player.webkitPreservesPitch = true;
+      try { localStorage.setItem(SPEED_KEY, String(r)); } catch (e) { /* not fatal */ }
+      for (const b of speedEl.querySelectorAll("button")) {
+        b.classList.toggle("on", Number(b.dataset.rate) === r);
+      }
+    }
+
+    const label = document.createElement("span");
+    label.textContent = "Speed:";
+    speedEl.appendChild(label);
+    for (const r of RATES) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.rate = String(r);
+      b.textContent = (r === 1 ? "1" : String(r)) + "\u00d7";
+      b.setAttribute("aria-label", "Play at " + r + " times normal speed");
+      b.addEventListener("click", function () { applyRate(r); });
+      speedEl.appendChild(b);
+    }
+    applyRate(readRate());
+    // Chrome resets playbackRate when a new source finishes loading, so set it again.
+    player.addEventListener("loadedmetadata", function () { applyRate(readRate()); });
+
     filesEl.innerHTML = 'Files: <a href="media/' + want + '.mp4" download>' + want + '.mp4</a> &middot; ' +
                         '<a href="media/' + want + '.vtt" download>captions (.vtt)</a> &middot; ' +
                         '<a href="media/' + want + '.srt" download>captions (.srt)</a>';
