@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="483" viewBox="0 0 760 483" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif"><title id="name">Three arrangements, two structural letters</title><desc id="description">In the learned map, Q61 and R79 are nearest to the cross for S. V102 is nearest to the cross for N, although its angle between directions 2 and 3 differs from that of Q61 by just 0.1 degrees.</desc><rect width="760" height="483" fill="#fff"/><polygon points="8,49 58.765,49 45.212,61.328 8,68.461" fill="#f5f7fa" stroke="#74899a" stroke-width="1.2"/>
+<polygon points="8,356.422 8,68.461 45.212,61.328 193.253,171.494 90.04,451.402" fill="#ede5fa" stroke="#74899a" stroke-width="1.2"/>
+<polygon points="58.765,49 359,49 359,134.214 193.253,171.494 45.212,61.328" fill="#f5eede" stroke="#74899a" stroke-width="1.2"/>
+<polygon points="359,134.214 359,463 95.107,463 90.04,451.402 193.253,171.494" fill="#cff3e9" stroke="#74899a" stroke-width="1.2"/>
+<polygon points="95.107,463 8,463 8,356.422 90.04,451.402" fill="#edf1f7" stroke="#74899a" stroke-width="1.2"/>
+<path d="M258.928 160.539 L240.064 255.63" fill="none" stroke="#ae213a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M251.407 245.747 L240.064 255.63" fill="none" stroke="#9a4606" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M44.907 387.514 L103.027 205.099" fill="none" stroke="#613793" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M194.231 70.118 L204.831 80.718" fill="none" stroke="#354b64" stroke-width="3.4" stroke-dasharray="none"/>
+<path d="M194.231 80.718 L204.831 70.118" fill="none" stroke="#354b64" stroke-width="3.4" stroke-dasharray="none"/>
+<text text-anchor="middle" x="174.531" y="82.418" font-size="23" fill="#354b64" font-weight="700">R</text>
+<path d="M97.727 199.799 L108.327 210.399" fill="none" stroke="#613793" stroke-width="3.4" stroke-dasharray="none"/>
+<path d="M97.727 210.399 L108.327 199.799" fill="none" stroke="#613793" stroke-width="3.4" stroke-dasharray="none"/>
+<text text-anchor="middle" x="78.027" y="212.099" font-size="23" fill="#613793" font-weight="700">N</text>
+<path d="M234.764 250.33 L245.364 260.93" fill="none" stroke="#005955" stroke-width="3.4" stroke-dasharray="none"/>
+<path d="M234.764 260.93 L245.364 250.33" fill="none" stroke="#005955" stroke-width="3.4" stroke-dasharray="none"/>
+<text text-anchor="middle" x="215.064" y="262.63" font-size="23" fill="#005955" font-weight="700">S</text>
+<circle cx="258.928" cy="160.539" r="4" fill="#ae213a" stroke="white" stroke-width="1"/>
+<text text-anchor="start" x="268.928" y="177.539" font-size="19" fill="#ae213a" font-weight="700">Q61</text>
+<path d="M251.407 238.847l6.9 6.9 -6.9 6.9 -6.9 -6.9Z" fill="#9a4606" stroke="white" stroke-width="1.5"/>
+<text text-anchor="start" x="261.407" y="250.747" font-size="19" fill="#9a4606" font-weight="700">R79</text>
+<rect x="39.907" y="382.514" width="10" height="10" fill="#613793" stroke="white" stroke-width="1.3"/>
+<text text-anchor="start" x="54.907" y="392.514" font-size="19" fill="#613793" font-weight="700">V102</text>
+<text text-anchor="middle" x="29" y="437" font-size="21" fill="#354b64" font-weight="700">V</text>
+<text text-anchor="middle" x="181" y="27" font-size="21" fill="#18334e" font-weight="700">Part of the 3Di map</text>
+<text text-anchor="middle" x="565" y="27" font-size="21" fill="#18334e" font-weight="700">Which letter is closest?</text>
+<circle cx="395" cy="67" r="4" fill="#ae213a" stroke="white" stroke-width="1"/>
+<text text-anchor="start" x="413" y="74" font-size="21" fill="#ae213a" font-weight="700">Q61</text>
+<text text-anchor="start" x="521" y="74" font-size="17" fill="#354b64" font-weight="400">Arrows 2 and 3</text>
+<text text-anchor="end" x="743" y="74" font-size="19" fill="#18334e" font-weight="700">62.0°</text>
+<text text-anchor="start" x="388" y="103" font-size="17" fill="#354b64" font-weight="400">Map point</text>
+<text text-anchor="start" x="491" y="103" font-size="17" fill="#18334e" font-weight="500">(2.379, −1.132)</text>
+<text text-anchor="start" x="388" y="138" font-size="18" fill="#354b64" font-weight="400">Nearest</text>
+<text text-anchor="start" x="491" y="138" font-size="20" fill="#005955" font-weight="700">S   0.374</text>
+<text text-anchor="start" x="388" y="168" font-size="18" fill="#354b64" font-weight="400">Next</text>
+<text text-anchor="start" x="491" y="168" font-size="18" fill="#354b64" font-weight="400">R   0.401</text>
+<rect x="662" y="117" width="80" height="65" fill="#cff3e9"/>
+<text text-anchor="middle" x="702" y="161" font-size="33" fill="#005955" font-weight="700">S</text>
+<path d="M378 190 L752 190" fill="none" stroke="#c1d3d8" stroke-width="1.25" stroke-dasharray="none"/>
+<path d="M395 206.1l6.9 6.9 -6.9 6.9 -6.9 -6.9Z" fill="#9a4606" stroke="white" stroke-width="1.5"/>
+<text text-anchor="start" x="413" y="220" font-size="21" fill="#9a4606" font-weight="700">R79</text>
+<text text-anchor="start" x="521" y="220" font-size="17" fill="#354b64" font-weight="400">Arrows 2 and 3</text>
+<text text-anchor="end" x="743" y="220" font-size="19" fill="#18334e" font-weight="700">96.5°</text>
+<text text-anchor="start" x="388" y="249" font-size="17" fill="#354b64" font-weight="400">Map point</text>
+<text text-anchor="start" x="491" y="249" font-size="17" fill="#18334e" font-weight="500">(2.350, −1.461)</text>
+<text text-anchor="start" x="388" y="284" font-size="18" fill="#354b64" font-weight="400">Nearest</text>
+<text text-anchor="start" x="491" y="284" font-size="20" fill="#005955" font-weight="700">S   0.058</text>
+<text text-anchor="start" x="388" y="314" font-size="18" fill="#354b64" font-weight="400">Next</text>
+<text text-anchor="start" x="491" y="314" font-size="18" fill="#354b64" font-weight="400">N   0.594</text>
+<rect x="662" y="263" width="80" height="65" fill="#cff3e9"/>
+<text text-anchor="middle" x="702" y="307" font-size="33" fill="#005955" font-weight="700">S</text>
+<path d="M378 336 L752 336" fill="none" stroke="#c1d3d8" stroke-width="1.25" stroke-dasharray="none"/>
+<rect x="390" y="354" width="10" height="10" fill="#613793" stroke="white" stroke-width="1.3"/>
+<text text-anchor="start" x="413" y="366" font-size="21" fill="#613793" font-weight="700">V102</text>
+<text text-anchor="start" x="521" y="366" font-size="17" fill="#354b64" font-weight="400">Arrows 2 and 3</text>
+<text text-anchor="end" x="743" y="366" font-size="19" fill="#18334e" font-weight="700">62.1°</text>
+<text text-anchor="start" x="388" y="395" font-size="17" fill="#354b64" font-weight="400">Map point</text>
+<text text-anchor="start" x="491" y="395" font-size="17" fill="#18334e" font-weight="500">(1.552, −2.008)</text>
+<text text-anchor="start" x="388" y="430" font-size="18" fill="#354b64" font-weight="400">Nearest</text>
+<text text-anchor="start" x="491" y="430" font-size="20" fill="#613793" font-weight="700">N   0.739</text>
+<text text-anchor="start" x="388" y="460" font-size="18" fill="#354b64" font-weight="400">Next</text>
+<text text-anchor="start" x="491" y="460" font-size="18" fill="#354b64" font-weight="400">V   0.790</text>
+<rect x="662" y="409" width="80" height="65" fill="#ede5fa"/>
+<text text-anchor="middle" x="702" y="453" font-size="33" fill="#613793" font-weight="700">N</text>
+</svg>

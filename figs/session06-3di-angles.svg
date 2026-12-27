@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="305" viewBox="0 0 760 305" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif"><title id="name">Five directions around Q61 in lupin leghaemoglobin</title><desc id="description">Arrows 1 and 2 trace the Cα atoms from L60 through Q61 to A62. Arrows 3 and 4 follow N21 through I22 to P23. Arrow 5 points from Q61 to I22. The dashed continuation of arrow 1 makes an angle of 28.4 degrees with arrow 5.</desc><rect width="760" height="305" fill="#fff"/><path d="M227 171 L320.216 120.534 A106 106 0 0 1 333 171 Z" fill="#ffead5"/>
+<path d="M320.216 120.534 A106 106 0 0 1 333 171" fill="none" stroke="#a4480c" stroke-width="3"/>
+<path d="M227 171 L431.899 60.071" stroke="#007583" stroke-dasharray="8 5" stroke-width="3.3"/>
+<text text-anchor="middle" x="389" y="143" font-size="26" fill="#a4480c" font-weight="700">28.4°</text>
+<path d="M79.793 250.695 L198.859 186.235" fill="none" stroke="#007583" stroke-width="5.8" />
+<path d="M212.93 178.617 L199.769 196.318 L190.914 179.961 Z" fill="#007583"/>
+<circle cx="134" cy="193" r="16.8" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="134" y="200.5" font-size="21" fill="#fff" font-weight="700">1</text>
+<path d="M221.186 156.094 L185.898 65.615" fill="none" stroke="#007583" stroke-width="5.8" />
+<path d="M180.084 50.709 L196.015 65.963 L178.687 72.721 Z" fill="#007583"/>
+<circle cx="169" cy="112" r="16.8" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="169" y="119.5" font-size="21" fill="#fff" font-weight="700">2</text>
+<path d="M688.609 181.327 L564.48 173.113" fill="none" stroke="#44751a" stroke-width="5.8" />
+<path d="M548.515 172.057 L569.085 164.097 L567.857 182.657 Z" fill="#44751a"/>
+<circle cx="621" cy="146" r="16.8" fill="#44751a" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="621" y="153.5" font-size="21" fill="#fff" font-weight="700">3</text>
+<path d="M520.999 182.071 L468.56 232.331" fill="none" stroke="#44751a" stroke-width="5.8" />
+<path d="M457.009 243.403 L465.012 222.849 L477.883 236.278 Z" fill="#44751a"/>
+<circle cx="519" cy="230" r="16.8" fill="#44751a" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="519" y="237.5" font-size="21" fill="#fff" font-weight="700">4</text>
+<path d="M243 171 L500.55 171" fill="none" stroke="#354b64" stroke-width="5.8" />
+<path d="M516.55 171 L496.55 180.3 L496.55 161.7 Z" fill="#354b64"/>
+<circle cx="377" cy="197" r="16.8" fill="#354b64" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="377" y="204.5" font-size="21" fill="#fff" font-weight="700">5</text>
+<circle cx="71.878" cy="254.98" r="9" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="71.878" y="289.98" font-size="24" fill="#007583" font-weight="700">L60</text>
+<circle cx="227" cy="171" r="16" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="229" y="215" font-size="24" fill="#007583" font-weight="700">Q61</text>
+<circle cx="176.813" cy="42.324" r="9" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="176.813" y="25.324" font-size="24" fill="#007583" font-weight="700">A62</text>
+<circle cx="697.59" cy="181.922" r="9" fill="#44751a" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="697.59" y="219.922" font-size="24" fill="#44751a" font-weight="700">N21</text>
+<circle cx="532.55" cy="171" r="16" fill="#44751a" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="533.55" y="143" font-size="24" fill="#44751a" font-weight="700">I22</text>
+<circle cx="450.511" cy="249.63" r="9" fill="#44751a" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="middle" x="450.511" y="286.63" font-size="24" fill="#44751a" font-weight="700">P23</text>
+</svg>

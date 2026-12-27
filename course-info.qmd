@@ -16,9 +16,13 @@ The course has three mandatory parts:
 
 The final grade is 70% from the exam and 30% from the project, and you need 50% in total to pass. The grade scale (not exactly the default one at SU) is:
 
+::: {.table-responsive role="region" aria-label="Grade scale" tabindex="0"}
+
 | Grade | A | B | C | D | E | Fx | F |
 |---|---|---|---|---|---|---|---|
 | Total score | ≥ 90% | ≥ 80% | ≥ 70% | ≥ 60% | ≥ 50% | ≥ 45% | < 45% |
+
+:::
 
 ### Bonus points on the exam {#bonus}
 
@@ -62,6 +66,8 @@ The course is full time for four weeks and two days: about 176 hours of work, at
 - **The "Try it" boxes** are part of that reading, not extra work on top of it. Sessions 4, 5, 7 and 9 each carry a few: a small interactive version of what the section just argued, one instruction, and one question with the answer folded away underneath. They take about five minutes each, they are already counted in the hours below, and **nothing in them is submitted or marked** --- the question is there so that you know whether you have understood the section, and a few of the answers come back in that session's quiz. The same pages stand on their own at [course.bioinfo.se/dp.html](https://course.bioinfo.se/dp.html), [blast.html](https://course.bioinfo.se/blast.html), [hmm.html](https://course.bioinfo.se/hmm.html) and [playground/](https://course.bioinfo.se/playground/) if you want to keep playing with them.
 - **Lab** is the total time for the lab, including its quiz on Canvas. Every lab is designed to fit into its scheduled lab afternoon. Optional extras in the lab notebooks are not included.
 
+::: {.table-responsive role="region" aria-label="Estimated hours by session" tabindex="0"}
+
 | Part of the course | Lecture | Reading and understanding | Lab | Total |
 |---|---|---|---|---|
 | 0 Introduction | 1 h | 0.5 h | – | 1.5 h |
@@ -71,18 +77,22 @@ The course is full time for four weeks and two days: about 176 hours of work, at
 | 3 Biological databases | 3 h | 2.5 h | 3 h | 8.5 h |
 | 4 Sequence alignment | 3 h | 3 h | 2.5 h | 8.5 h |
 | 5 Database search and profiles | 3 h | 3 h | 2.5 h | 8.5 h |
-| 6 Protein structure | 3 h | 2.5 h | 2.5 h | 8 h |
+| 6 Protein structure | 3 h | 2.5 h | 3 h | 8.5 h |
 | 7 Linear models and XOR | 3 h | 4.5 h | 1.5 h | 9 h |
 | 8 Machine-learning foundations | 3 h | 4.5 h | 2 h | 9.5 h |
 | 9 Training neural networks | 3 h | 4.5 h | 2 h | 9.5 h |
 | 10 CNNs | 3 h | 3.5 h | 2.5 h | 9 h |
 | 11 Sequences and language models | 3 h | 4.5 h | 2.5 h | 10 h |
 | 12 AlphaFold | 3 h | 5 h | 2.5 h | 10.5 h |
-| **All sessions** | **36 h** | **50 h** | **26.5 h** | **112.5 h** |
+| **All sessions** | **36 h** | **50 h** | **27 h** | **113 h** |
 | Capstone project: introduction, help session, your own work, report and oral presentation | | | | 40 h |
 | Exam preparation, including the Q&A sessions | | | | 20 h |
 | Written exam | | | | 4 h |
-| **Whole course** | | | | **176.5 h** |
+| **Whole course** | | | | **177 h** |
+
+:::
+
+For **Session 6**, the preparation estimate includes the four short notebook investigations (35–45 minutes). The remaining notebook exercises and older recordings are optional. The three-hour lab includes its quiz and feedback survey.
 
 These numbers are estimates from the amount of material, not measurements, and they depend a lot on your background. If you already know Python well, Session 2 goes quickly, and if the mathematics is new to you, Session 1 takes longer. The sessions take about 110 hours with the lectures, and the [capstone project](capstone.qmd) and the exam about 65 hours together.
 

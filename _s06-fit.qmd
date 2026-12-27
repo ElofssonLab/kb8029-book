@@ -1,0 +1,153 @@
+~~~{=html}
+<div id="s06-fit" role="group" aria-labelledby="s06-fit-title">
+<style>
+#s06-fit { --sea:#075d69; --ink:#163540; --rule:#cfdee2; --red:#b53143; --gold:#a46800; color:var(--ink); background:#fff; border:1px solid var(--rule); border-radius:.6rem; padding:clamp(.65rem,2vw,1.1rem); margin:1.15rem 0 1.45rem; line-height:1.35; font-size:.94rem; font-variant-numeric:tabular-nums; container-type:inline-size }
+#s06-fit * {box-sizing:border-box}
+#s06-fit #s06-fit-title {color:var(--ink);font:inherit;font-weight:650;font-size:1.13rem;margin:0 0 .45rem}
+#s06-fit .fit-legend {display:flex;flex-wrap:wrap;column-gap:1.15rem;row-gap:.3rem;font-size:.88rem}
+#s06-fit .fit-legend span:before {display:inline-block;content:"";width:1.45rem;height:.22rem;vertical-align:.2em;border-radius:4px;background:var(--red);margin-right:.32rem}
+#s06-fit .fit-legend span+span:before {background:#dc9304}
+#s06-fit .fit-main {display:flex;align-items:center;gap:1rem;margin:.5rem 0 .8rem}
+#s06-fit .fit-view {display:block;width:55%;height:auto;overflow:visible}
+#s06-fit .fit-data {flex:1;min-width:0}
+#s06-fit table {border-collapse:collapse;font:inherit;width:100%;margin:0;color:inherit;line-height:1.4;background:none}
+#s06-fit tr>* {border:0;border-bottom:1px solid var(--rule);padding:.43rem .1rem;text-align:left;background:none;box-shadow:none;white-space:nowrap;vertical-align:middle}
+#s06-fit thead th {font-size:.84rem;font-weight:600;color:#335565}
+#s06-fit tbody th {font-weight:500}
+#s06-fit tr>*:last-child {text-align:right}
+#s06-fit tbody tr:last-child>* {border-bottom:0}
+#s06-fit .fit-tag {display:inline-grid;place-items:center;vertical-align:.04em;margin-right:.37rem;font:bold .76rem/1 Arial,sans-serif;width:1.28rem;height:1.28rem;border-radius:50%;background:#204755;color:white}
+#s06-fit .fit-total {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.12rem .6rem;color:#134e58;background:#e8f5f4;padding:.52rem .7rem;border-radius:.32rem;margin-top:.38rem;font-size:.86rem}
+#s06-fit .fit-total b {font-size:1.24rem;white-space:nowrap}
+#s06-fit .fit-bar {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:.75rem}
+#s06-fit .fit-control {flex:1 1 13rem}
+#s06-fit .fit-label {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+#s06-fit label {display:inline;font-size:.91rem;margin:0}
+#s06-fit .fit-label b {color:var(--sea);font-size:1.05rem}
+#s06-fit input {display:block;width:100%;height:1.6rem;accent-color:var(--sea);cursor:pointer;margin:0}
+#s06-fit .fit-presets {display:flex;gap:.4rem}
+#s06-fit button {font:inherit;font-weight:600;padding:.42rem .8rem;min-height:2.5rem;min-width:3.3rem;color:var(--sea);background:#fff;border:1px solid #78a5ad;border-radius:.35rem;cursor:pointer}
+#s06-fit button:hover {background:#e8f5f4}
+#s06-fit button[aria-pressed=true] {background:var(--sea);color:white;border-color:var(--sea)}
+#s06-fit :is(input,button):focus-visible {outline:3px solid #2365ae;outline-offset:3px}
+#s06-fit .fit-foot {margin:.55rem 0 0;color:#435e69;font-size:.83rem}
+#s06-fit .fit-sr {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container(max-width:550px) {
+  #s06-fit .fit-main {display:block}
+  #s06-fit .fit-view {width:100%;max-width:22rem;margin:0 auto}
+  #s06-fit tr>* {padding:.31rem .08rem}
+  #s06-fit .fit-bar {gap:.4rem}
+  #s06-fit .fit-presets {flex:1 0 100%}
+  #s06-fit button {flex:1}
+}
+</style>
+<div id="s06-fit-title">Rotate cytoglobin about the common centre</div>
+<div class="fit-legend"><span>1LH1 A · fixed</span><span>1URV A · rotating</span></div>
+<div class="fit-main">
+<svg class="fit-view" viewBox="0 0 410 294" role="img" aria-labelledby="s06-fit-svg-title s06-fit-svg-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="s06-fit-svg-title">Matched Cα atoms of lupin leghaemoglobin and human cytoglobin</title>
+<desc id="s06-fit-svg-desc">Red and gold traces share a centroid. Lines 1, 2 and 3 link the residue pairs in the distance table. The diagram is a projection. The table uses all three coordinates.</desc>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.65">
+<path data-fit="fixed" stroke="#c7374b" stroke-opacity=".78"></path>
+<path data-fit="moving" stroke="#dc9304" stroke-opacity=".81"></path>
+</g>
+<g data-fit="pairs"></g>
+</svg>
+<div class="fit-data">
+<table aria-label="Three example pairs and distances between their Cα atoms">
+<thead><tr><th scope="col">Cα pair</th><th scope="col">3D distance</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="fit-tag">1</span>N57–S75</th><td data-fit="d0">15.07 Å</td></tr>
+<tr><th scope="row"><span class="fit-tag">2</span>F46–Q62</th><td data-fit="d1">20.20 Å</td></tr>
+<tr><th scope="row"><span class="fit-tag">3</span>V98–L115</th><td data-fit="d2">16.65 Å</td></tr>
+</tbody>
+</table>
+<div class="fit-total"><span>Sum of squared distances<br>over all 151 pairs</span><b data-fit="total">28,904.8 Å²</b></div>
+</div>
+</div>
+<div class="fit-bar">
+<div class="fit-control">
+<div class="fit-label"><label for="s06-fit-theta">Rotation angle θ</label><b data-fit="theta" aria-hidden="true">0°</b></div>
+<input id="s06-fit-theta" type="range" min="0" max="100" step="1" value="0" aria-describedby="s06-fit-note">
+</div>
+<div class="fit-presets" role="group" aria-label="Jump to an angle">
+<button type="button" data-theta="0" aria-pressed="true">0°</button>
+<button type="button" data-theta="63" aria-pressed="false">63°</button>
+<button type="button" data-theta="81" aria-pressed="false">81°</button>
+</div>
+</div>
+<p class="fit-foot" id="s06-fit-note">Drag the slider or choose an angle. Each solid black line joins two Cα atoms. The table gives their distance in 3D, even when the line looks short in this view.</p>
+<div class="fit-sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+(() => {
+  const box = document.getElementById("s06-fit");
+  const part = name => box.querySelector('[data-fit="'+name+'"]');
+  const slider = box.querySelector("input"), buttons = box.querySelectorAll("button");
+  // Coordinates from the 151 aligned Cα pairs, centred on their respective centroids.
+  // Rows follow the structural alignment. A gap breaks only the affected trace.
+  const A = [[19.3487335,-3.9079465,-5.3034942],[18.4929413,-0.6258958,-3.9140066],[21.4520351,1.5806537,-5.0608587],[21.7806469,4.871142,-3.6334389],[20.3965161,5.9804904,-6.8177055],[17.165384,3.7717945,-6.5381023],[16.2940118,4.8412816,-2.9168232],[16.6362829,8.3167144,-3.7805104],[14.0126811,7.6333956,-6.4400447],[11.3554238,6.0256792,-3.8961719],[11.7142544,8.8553372,-1.4302377],[11.2546758,11.3327266,-3.8982612],[8.0041433,9.534567,-5.2598785],[6.4885188,9.093767,-1.6626351],[6.8579147,12.626914,-0.8972994],[4.9377209,13.1807351,-3.9870152],[1.9700675,10.7965963,-2.7746137],[1.6368168,12.4273656,0.7070741],[1.3420578,15.5827771,-0.8259867],[-2.402711,14.6719688,-1.610273],[-4.0289294,12.189541,0.7197124],[-7.8588283,12.6103031,0.0940559],[-7.1696268,12.1237939,-3.6788427],[-4.5781434,9.4741897,-3.7836126],[-6.4851266,7.4718772,-1.0792511],[-9.9753869,7.5012599,-2.6491967],[-8.0691478,6.6145729,-6.0142815],[-6.3126068,3.870058,-4.4806542],[-9.9924415,2.4349629,-3.2312707],[-11.50333,2.792516,-6.6182524],[-8.4346635,0.9518164,-8.357278],[-8.9321738,-1.6291318,-5.7422088],[-12.8116368,-2.0785303,-6.4844418],[-11.8761746,-2.0753866,-10.2595214],[-9.5169202,-4.8614047,-10.079704],[-12.0004731,-6.6565506,-7.470181],[-15.6350113,-5.3487437,-6.6616846],[-16.6064427,-7.825551,-4.0513486],[-13.8444778,-6.3211518,-1.8591939],[-16.3084927,-3.6808333,-0.8535469],[-18.2823911,-5.5779194,1.8975021],[-15.0230242,-5.8561435,3.8540264],[-14.6181613,-2.3286934,4.8236942],[-17.0847344,-0.9166954,7.720483],[-16.9618449,2.354927,6.2197142],[-17.8885928,0.9936005,2.7156483],[-20.7780704,-1.4452419,3.8991004],[-24.2974197,-0.1325276,3.3124594],[-22.9481368,2.5418489,1.0833078],[-23.3818352,2.1252068,-2.7022517],[-20.2765683,4.3237651,-3.7075003],[-16.7804747,4.9090324,-2.1171236],[-17.1533844,7.867254,0.2294221],[-14.7047199,10.6629468,-0.7473211],[-14.4795088,12.496907,2.5648269],[-14.6289746,9.9354034,5.074331],[-11.9119216,10.406972,7.7394995],[-12.0619691,6.9053336,8.5603109],[-11.1385871,5.8830438,4.957963],[-8.2873622,8.5417916,4.5490316],[-6.5745387,7.7467548,7.6739823],[-6.8092598,4.2319869,6.8836686],[-5.1615809,4.4190078,3.1773757],[-2.396473,6.9262473,4.3193121],[-1.0635408,4.5675487,6.7974315],[-0.8904651,1.935281,4.0134679],[1.5961821,3.8396194,1.5875299],[3.7096446,5.1292922,4.4619471],[4.4473163,1.7711193,5.3967863],[5.6859506,0.8012569,1.7919209],[8.1102059,3.7782447,1.5289154],[9.5692016,3.2043719,4.9018274],[10.2793873,-0.1823422,3.6902901],[12.4259614,0.9424472,0.5614249],[14.7836972,3.1536587,2.59993],[15.2391338,0.6310252,5.0950426],[16.2880021,-1.721893,2.1760961],[20.5214171,1.6001052,4.0211137],[20.4080313,-1.5005215,5.7744912],[19.840355,-4.1044619,3.0319634],[16.3811831,-5.4641063,4.7239135],[12.6214048,-4.7670185,5.9317531],[12.3404974,-4.9142742,9.8174656],[9.1001361,-6.6736973,11.448309],[7.8612378,-4.7458248,14.5374751],[4.5029537,-4.6940169,16.9710106],[2.6926556,-2.7570646,14.5581286],[3.180006,-5.1494215,11.6529083],[2.0745702,-7.9289903,13.915198],[-1.2510364,-6.2593053,15.0695709],[-1.768851,-5.5809833,11.4223805],[-1.749287,-9.1183146,10.6018842],[-4.7558929,-9.6693441,13.3107639],[-7.0094523,-7.0826234,12.2125201],[-6.7535114,-8.3868503,8.6019943],[-7.7831269,-11.740512,9.5686549],[-10.9455943,-10.3808036,11.7298983],[-12.1206867,-8.6540589,8.8146852],[-12.1086961,-11.5593334,6.4734414],[-8.7954491,-10.6154312,4.1945993],[-6.7766029,-13.2795538,2.374456],[-3.2256904,-13.5551435,0.3652648],[-4.8817445,-13.4702032,-3.0126506],[-6.0784293,-10.0973421,-2.0697407],[-2.3033541,-8.7587791,-2.1155733],[-1.5601684,-8.5252481,-5.9490432],[-4.8953086,-6.6225111,-5.9475097],[-3.5590447,-4.0245997,-3.6236868],[0.1576618,-4.0990201,-5.4216689],[-1.1120641,-3.3708546,-8.8025623],[-3.4064235,-0.7708943,-7.2132191],[-0.2457662,0.8235778,-5.4870229],[2.1697393,0.6989364,-8.7557786],[-0.5536616,2.0326745,-10.7610028],[-1.290007,4.641969,-8.049521],[2.6035401,5.7016013,-7.9849495],[2.870361,5.6633457,-11.8010266],[-0.0609847,7.957798,-11.6374963],[1.5117301,10.0310339,-8.8603196],[5.2116134,10.5622523,-10.709728],[4.0279465,10.759115,-14.205239],[7.0550376,11.4315953,-16.8905378],[9.7236523,10.9336152,-14.3339008],[8.6845195,7.4508302,-14.3793669],[11.6855316,5.1468391,-15.1937894],[12.3381148,1.6360618,-15.2925396],[14.7474933,2.0932036,-12.5179213],[11.7711777,3.6415187,-10.2756714],[9.1762605,0.9400193,-11.0221775],[11.8545768,-1.4205028,-10.272064],[12.5340485,0.3450333,-6.9661269],[8.618231,0.3912422,-5.563882],[8.147831,-3.1056607,-6.8351253],[11.0165068,-4.3185813,-4.8945027],[9.8778121,-2.3626553,-1.7206416],[6.0433237,-3.6477707,-1.8551737],[7.0875355,-7.0864485,-2.6125973],[9.5074151,-6.9899672,0.3117767],[6.8334889,-5.4600189,2.8178054],[3.9367354,-7.8203352,1.6759477],[6.1353659,-10.6665752,2.2564449],[6.3372208,-9.4174205,5.920553],[2.4275,-8.8124965,6.604197],[1.3335383,-12.0155531,4.939031],[3.6542933,-13.620756,7.1586617],[1.922243,-12.045354,10.2826078],[-1.7199619,-12.8539889,9.097995],[-0.9411378,-16.3041859,8.7505015],[0.1748354,-16.0658032,12.2560131],[-3.0414332,-14.2255002,13.5645571],[-5.3571876,-16.9337954,12.1707335]];
+  const B = [[16.6279934,-5.8496887,-0.1004636],[16.6989934,-2.7326887,-2.2694636],[20.1079934,-1.6596887,-3.5084636],[21.2209934,1.8713113,-2.7284636],[20.1659934,3.1993113,-6.1514636],[16.8139934,1.3803113,-5.8804636],[16.1869934,2.7063113,-2.4044636],[16.9719934,6.1913113,-3.5994636],[14.6669934,5.6963113,-6.6124636],[11.7939934,4.5743113,-4.4104636],[12.2629934,7.3473113,-1.8124636],[12.3599934,10.0953113,-4.4604636],[9.2079934,8.7263113,-6.0864636],[7.5159934,8.3713113,-2.7054636],[8.3149934,11.9703113,-1.7184636],[6.2589934,13.1863113,-4.7284636],[3.3869934,10.9083113,-3.7154636],[3.5029934,12.0733113,-0.0974636],[3.4059934,15.8143113,-0.8864636],[-0.3370066,15.1373113,-1.2674636],[-0.4320066,11.9883113,0.8365364],[-4.0650066,12.4533113,1.7965364],[-5.4140066,12.7433113,-1.7684636],[-3.1760066,10.0263113,-3.1934636],[-4.1450066,7.5433113,-0.4744636],[-7.8280066,8.2303113,-1.0644636],[-7.5700066,7.9953113,-4.8644636],[-5.8220066,4.6613113,-4.5034636],[-8.4700066,3.2423113,-2.1544636],[-11.4320066,4.5063113,-4.2064636],[-9.9960066,2.8503113,-7.2844636],[-9.3610066,-0.3126887,-5.2354636],[-12.9680066,-0.5046887,-3.9384636],[-14.5920066,0.3773113,-7.3054636],[-12.4760066,-2.1466887,-9.1984636],[-12.6250066,-4.8096887,-6.4874636],[-16.0090066,-4.4196887,-4.7484636],[-15.3960066,-7.6136887,-2.7594636],[-12.7050066,-5.7996887,-0.7594636],[-15.3670066,-3.4656887,0.7495364],[-16.7420066,-6.3886887,2.8055364],[-14.2870066,-5.6336887,5.6305364],[-15.3580066,-2.0346887,6.0505364],[-18.5380066,-1.4636887,8.0725364],[-19.3630066,2.0833113,6.9615364],[-19.0290066,1.3623113,3.2175364],[-19.5020066,-2.4036887,2.4535364],[-22.5030066,-1.6576887,0.2255364],[-21.3770066,1.7483113,-0.9864636],[-21.0090066,2.0353113,-4.7734636],[-20.8540066,5.7763113,-5.4844636],[-17.1210066,6.7153113,-5.8494636],[-16.2710066,6.7393113,-1.1524636],[-13.9630066,9.7333113,-1.7124636],[-15.8070066,11.6443113,1.0485364],[-16.1450066,8.6023113,3.4265364],[-14.5830066,9.2323113,6.9075364],[-13.7140066,5.5443113,7.4765364],[-12.2800066,5.2073113,3.9285364],[-10.1730066,8.3663113,4.3295364],[-8.9980066,7.1193113,7.6855364],[-7.8060066,3.7913113,6.2945364],[-6.2230066,5.7603113,3.4315364],[-4.2960066,7.8223113,6.0215364],[-3.1080066,4.6523113,7.8365364],[-2.0520066,2.8303113,4.6125364],[-0.0440066,5.8303113,3.4305364],[1.4719934,6.3083113,6.9125364],[2.5219934,2.6783113,7.3055364],[3.9179934,2.7033113,3.7215364],[5.6829934,5.9653113,4.5585364],[7.3119934,4.3563113,7.5635364],[8.5069934,1.4383113,5.3965364],[9.9069934,3.6323113,2.5805364],[11.7229934,6.2343113,4.7615364],[13.3359934,3.3713113,6.8025364],[14.3719934,1.0463113,3.9535364],[18.0269934,1.5783113,4.9575364],[17.0869934,-0.0486887,8.3295364],[15.6729934,-3.4926887,7.3835364],[14.7289934,-4.4586887,10.9425364],[12.3449934,-1.4766887,11.0255364],[10.7459934,-2.5066887,7.7115364],[10.3969934,-6.0466887,9.1225364],[8.8919934,-4.6456887,12.3315364],[6.2569934,-2.5356887,10.6145364],[5.1639934,-5.1626887,8.0705364],[4.8349934,-7.9276887,10.6185364],[2.5449934,-5.7566887,12.7765364],[0.4849934,-4.8926887,9.7245364],[0.5809934,-8.4746887,8.4245364],[-0.5690066,-10.0436887,11.6355364],[-3.1720066,-7.3526887,12.3225364],[-4.8200066,-7.8706887,9.0325364],[-4.6880066,-11.6516887,9.4165364],[-6.1200066,-11.7766887,12.9655364],[-8.3200066,-8.7586887,13.7835364],[-9.5050066,-7.7016887,10.3195364],[-9.5010066,-11.2446887,8.8085364],[-8.5540066,-9.9776887,5.2955364],[-7.6120066,-12.6116887,2.6885364],[-3.8880066,-12.0016887,2.0075364],[-4.4340066,-11.8546887,-1.7834636],[-6.1090066,-8.4576887,-1.3074636],[-2.6110066,-7.0276887,-0.5494636],[-1.4550066,-8.1356887,-3.9964636],[-4.6040066,-6.6396887,-5.5434636],[-4.1380066,-3.3146887,-3.6674636],[-0.4770066,-3.1976887,-4.7304636],[-1.5280066,-3.5256887,-8.3374636],[-3.8950066,-0.5936887,-7.9084636],[-1.1320066,1.3563113,-6.1934636],[1.0669934,0.6653113,-9.2934636],[-1.6620066,1.7283113,-11.6964636],[-2.2360066,4.9893113,-9.7994636],[1.4929934,5.7593113,-9.5574636],[2.0249934,5.0513113,-13.2724636],[-0.8400066,7.3843113,-14.1184636],[-0.2230066,10.2343113,-11.7424636],[3.5549934,10.3453113,-11.9434636],[4.3569934,8.9063113,-15.3764636],[6.9169934,11.5873113,-16.4174636],[8.7989934,10.6453113,-13.1624636],[8.6289934,6.8603113,-13.6574636],[11.5389934,5.5173113,-15.7024636],[12.2189934,1.7493113,-15.9154636],[14.9009934,1.8813113,-13.1284636],[12.2659934,3.3313113,-10.8604636],[9.5569934,0.9273113,-12.0424636],[11.8699934,-1.9856887,-11.2244636],[12.7559934,-0.5026887,-7.8134636],[9.0549934,-0.0016887,-6.9904636],[8.3199934,-3.5656887,-8.0654636],[10.9699934,-4.8186887,-5.5634636],[9.3169934,-2.8026887,-2.8124636],[5.9979934,-4.4146887,-3.7574636],[7.5429934,-7.8806887,-3.6164636],[9.1069934,-7.0546887,-0.2864636],[5.7219934,-5.9686887,1.1225364],[3.8409934,-9.0026887,-0.1714636],[6.4319934,-11.5296887,1.0085364],[6.6699934,-10.0306887,4.5255364],[2.8659934,-9.7166887,4.8605364],[2.4769934,-13.2636887,3.4725364],[5.0409934,-14.6286887,5.9805364],[3.1449934,-12.9796887,8.8435364],[-0.0650066,-14.7786887,7.7985364],[1.7689934,-18.1666887,7.7465364],[3.2699934,-17.4126887,11.1775364],[-0.1730066,-17.4486887,12.8965364],[-3.8170066,-18.6796887,8.5275364]];
+  const breaksA = [77], breaksB = [52, 150];
+  const example = [55,44,95];
+  const sx = p => 215 + 7.65*p[0], sy = p => 136 - 7.65*p[1];
+  function path(points,gaps) {
+    return points.map((p,i) => (i===0 || gaps.includes(i) ? "M" : "L")+
+      sx(p).toFixed(2)+" "+sy(p).toFixed(2)).join("");
+  }
+  part("fixed").setAttribute("d",path(A,breaksA));
+  function element(tag,attrs) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    part("pairs").appendChild(node); return node;
+  }
+  const lines = example.map((index,k) => {
+    const p=A[index], x=sx(p), y=sy(p);
+    element("line",{x1:32,y1:y,x2:x,y2:y,stroke:"white","stroke-width":4});
+    element("line",{x1:32,y1:y,x2:x,y2:y,stroke:"#204755","stroke-width":1.45,"stroke-dasharray":"4 3"});
+    element("circle",{cx:18,cy:y,r:13.6,fill:"#204755"});
+    element("text",{x:18,y:y+5.4,fill:"white","text-anchor":"middle",
+      "font-family":"Arial,sans-serif","font-size":16,"font-weight":700}).textContent=k+1;
+    const edge = element("line",{x1:x,y1:y,stroke:"white","stroke-width":6});
+    const line = element("line",{x1:x,y1:y,stroke:"#131a1c","stroke-width":3.15});
+    element("circle",{cx:x,cy:y,r:5.7,fill:"#b21d32",stroke:"white","stroke-width":1.6});
+    const end=element("circle",{r:5.7,fill:"#ffc20f",stroke:"#774d00","stroke-width":1.45});
+    return point => {
+      for (const link of [edge,line]) {
+        link.setAttribute("x2",sx(point));link.setAttribute("y2",sy(point));
+      }
+      end.setAttribute("cx",sx(point)); end.setAttribute("cy",sy(point));
+    };
+  });
+  const fmt = new Intl.NumberFormat("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+  function update() {
+    const theta=Number(slider.value), a=(63-theta)*Math.PI/180;
+    const c=Math.cos(a), s=Math.sin(a);
+    const rotated=B.map(([x,y,z])=>[c*x+s*z,y,-s*x+c*z]);
+    part("moving").setAttribute("d",path(rotated,breaksB));
+    const squares=rotated.map((p,i)=>(p[0]-A[i][0])**2+(p[1]-A[i][1])**2+(p[2]-A[i][2])**2);
+    const total = squares.reduce((sum,n)=>sum+n,0);
+    example.forEach((index,k) => {
+      lines[k](rotated[index]);
+      part("d"+k).textContent=Math.sqrt(squares[index]).toFixed(2)+" Å";
+    });
+    slider.setAttribute("aria-valuetext",theta+" degrees");
+    part("theta").textContent=theta+"°";
+    part("total").textContent=fmt.format(total)+" Å²";
+    buttons.forEach(btn=>btn.setAttribute("aria-pressed",Number(btn.dataset.theta)===theta?"true":"false"));
+  }
+  function announce() {
+    const labels=["N57 to S75","F46 to Q62","V98 to L115"];
+    box.querySelector(".fit-sr").textContent=slider.value+" degrees. "+
+      labels.map((p,k)=>p+", "+part("d"+k).textContent).join(". ")+
+      ". Sum of squared distances for all 151 pairs, "+part("total").textContent+".";
+  }
+  slider.addEventListener("input",update);
+  slider.addEventListener("change",announce);
+  buttons.forEach(btn=>btn.addEventListener("click",()=>{
+    slider.value=btn.dataset.theta;update();announce();
+  }));
+  update();
+})();
+</script>
+</div>
+~~~

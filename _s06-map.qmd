@@ -1,0 +1,114 @@
+~~~{=html}
+<div id="s06-map" class="s66" role="group" aria-labelledby="s66-map-title">
+<style>
+.s66{background:white;color:#15364d;border:1px solid #c9dfe4;border-radius:.5rem;padding:clamp(.65rem,2vw,1.15rem);margin:1rem 0 1.5rem;font:inherit;line-height:1.36;container-type:inline-size;font-variant-numeric:tabular-nums}
+.s66 .s66-name{font-size:1.09em;font-weight:700;color:#143348}
+.s66 button{appearance:none;display:inline-block;background:#fff;color:#005961;padding:.33em .67em;border:1px solid #7eafb6;border-radius:.28rem;line-height:1.4;font-weight:600;cursor:pointer;font-size:.92em}
+.s66 button:hover{background:#e2f5f2}
+.s66 button[aria-pressed=true]{color:white;background:#075f69;border-color:#075f69}
+.s66 input{accent-color:#076c74}
+.s66 :is(input,button,canvas):focus-visible{outline:3px solid #b65722;outline-offset:3px}
+.s66 .s66-choices{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.s66 .s66-hint{font-size:.87em;color:#3d5a70}
+#s06-map .s66-columns{display:grid;grid-template-columns:1.15fr 1fr;gap:1.15rem;align-items:center;margin-top:.7rem}
+#s06-map .s66-graph{margin:0 auto;width:100%;max-width:385px}
+#s06-map canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+#s06-map .s66-fields{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.9em;margin:.55em 0}
+#s06-map .s66-fields label{flex:1;display:grid;gap:.16em}
+#s06-map input[type=number]{background:white;border:1px solid #85a9b5;color:#142a3e;border-radius:.2em;line-height:1.4;font-size:1.1em;padding:.2em .5em;width:100%;min-width:5rem}
+#s06-map input[type=range]{width:100%;margin:.65rem 0 .4rem}
+#s06-map .s66-key{display:flex;align-items:center;gap:.45em;font-size:.85em;margin:.25rem .4rem .3rem 1.85rem}
+#s06-map .s66-key i{flex:1;background:linear-gradient(to right,#101f48,#007677,#77c6bd,#d0eddd,#fff8dc,#fffdf8);height:.78em;border:1px solid #b3c9d2}
+#s06-map .s66-report{background:#edf6f6;padding:.68em .8em;border-left:3px solid #00696e;margin:.83em 0}
+#s06-map .s66-report strong{display:block;font-size:1.11em;color:#004e59}
+#s06-map .s66-report span{display:block;font-size:.94em;margin-top:.3em}
+#s06-map .s66-key[hidden]{display:none}
+@container(max-width:540px){#s06-map .s66-columns{grid-template-columns:1fr;gap:.55rem}#s06-map .s66-graph{max-width:305px}}
+</style>
+<div id="s66-map-title" class="s66-name">Find a pair in β-globin</div>
+<div class="s66-hint">2HHB, chain B. Choose a cell or enter two residue numbers. The arrow keys move one cell at a time.</div>
+<div class="s66-columns">
+<div class="s66-graph">
+<canvas width="820" height="800" tabindex="0" role="img" aria-label="Interactive map of 146 Cα positions. Red circles mark a residue pair and its reflection across the diagonal. Use the row and column fields to inspect any entry."></canvas>
+<div class="s66-key" id="s66-dist-key"><span>0</span><i></i><span>50 Å</span></div>
+<div class="s66-key" id="s66-contact-key" hidden>Dark squares indicate contacts.</div>
+</div>
+<div>
+<div class="s66-choices" role="group" aria-label="Map type"><button type="button" aria-pressed="true" data-view="0">Distance</button><button type="button" aria-pressed="false" data-view="1">Contact</button></div>
+<div class="s66-fields">
+<label>Row <input id="s66-i" type="number" min="1" max="146" step="1" value="12"></label>
+<label>Column <input id="s66-j" type="number" min="1" max="146" step="1" value="75"></label>
+</div>
+<div class="s66-choices" role="group" aria-label="Try a residue pair"><button type="button" data-j="75">12, 75</button><button type="button" data-j="13">12, 13</button><button type="button" data-j="12">12, 12</button></div>
+<div class="s66-report" aria-live="polite" aria-atomic="true"><strong id="s66-d"></strong><span id="s66-c"></span></div>
+<div id="s66-cut-controls" hidden>
+<label for="s66-cut">Contact cutoff <b id="s66-cut-label">8 Å</b></label>
+<input id="s66-cut" type="range" min="4" max="15" step=".5" value="8">
+<div class="s66-hint" id="s66-total"></div>
+</div>
+</div>
+</div>
+<noscript>Thr12 and Leu75 are 7.69 Å apart. They count as a contact at 8 Å and fall outside a 7 Å cutoff.</noscript>
+</div>
+<script>
+(()=>{
+const host=document.getElementById('s06-map'), get=id=>host.querySelector('#s66-'+id);
+const xyz=[[15.844,-7.567,41.088],[16.788,-8.936,37.762],[20.39,-8.696,36.777],[21.919,-10.764,34.06],[24.817,-12.939,35.295],[27.149,-10.6,33.493],[25.62,-7.705,35.341],[25.826,-9.46,38.677],[29.48,-10.401,38.125],[30.322,-6.794,37.167],[28.738,-5.414,40.391],[30.47,-8.033,42.563],[33.856,-7.589,40.945],[34.023,-3.783,41.473],[32.624,-4.021,44.961],[35.504,-6.299,45.972],[37.678,-3.282,45.465],[35.638,-0.965,47.714],[36.74,0.246,51.177],[33.287,0.127,52.645],[34.09,2.443,55.551],[35.669,5.129,53.41],[33.081,5.057,50.609],[30.37,5.018,53.268],[31.706,8.235,54.885],[32.156,9.873,51.497],[28.695,9.073,50.193],[26.838,10.083,53.364],[28.768,13.295,53.618],[28.303,14.244,50.006],[24.591,13.462,50.45],[24.486,16.02,53.192],[26.497,18.566,51.241],[24.831,18.347,47.795],[21.281,17.989,49.21],[21.419,19.909,52.484],[17.833,19.249,53.458],[18.884,15.648,54.251],[20.679,17.237,57.268],[17.234,17.277,58.969],[17.773,13.779,60.581],[21.286,14.521,61.869],[21.34,17.59,64.131],[22.437,15.303,67.042],[25.663,15.037,65.014],[27.262,18.455,65.724],[28.834,20.772,63.194],[27.375,20.446,59.708],[27.873,24.12,58.74],[30.371,23.772,55.921],[31.435,21.077,53.439],[34.677,20.571,55.303],[32.849,20.209,58.633],[30.488,17.642,57.202],[33.125,15.602,55.454],[35.271,15.584,58.604],[32.529,14.881,61.137],[33.114,11.569,62.832],[29.424,10.911,63.446],[28.714,11.335,59.806],[31.563,8.922,58.985],[30.229,6.396,61.511],[26.692,6.576,60.153],[28.008,6.204,56.647],[29.782,3.106,57.579],[26.789,1.571,59.13],[24.549,2.436,56.109],[27.049,1.114,53.573],[27.789,-2.089,55.517],[24.081,-2.917,55.343],[24.173,-2.057,51.678],[27.186,-4.372,51.211],[25.484,-7.237,52.945],[22.479,-6.674,50.634],[24.684,-7.245,47.56],[24.861,-10.858,48.621],[21.016,-11.15,48.339],[20.31,-9.38,45.092],[17.728,-12.161,44.438],[15.662,-10.976,47.384],[16.319,-7.425,48.538],[12.761,-6.99,49.737],[13.068,-9.762,52.224],[16.592,-8.69,53.214],[15.493,-5.091,53.897],[11.965,-5.642,55.25],[12.745,-4.932,58.888],[14.949,-1.98,58.019],[12.077,-0.634,55.888],[9.667,-0.85,58.83],[12.116,0.844,61.063],[12.83,3.701,58.736],[9.109,4.359,58.287],[7.634,3.817,61.781],[10.416,5.013,63.963],[12.877,7.111,61.977],[10.366,8.905,59.639],[12.763,9.027,56.692],[11.004,10.039,53.385],[12.12,7.265,50.971],[13.161,9.923,48.432],[16.341,10.139,50.554],[17.212,6.571,49.571],[17.113,7.538,45.898],[19.242,10.631,46.476],[21.763,8.441,48.342],[21.854,5.898,45.555],[22.64,8.615,42.982],[25.402,10.092,45.145],[26.769,6.578,45.682],[26.998,6.137,41.906],[28.891,9.484,41.608],[31.195,8.32,44.321],[31.975,5.063,42.64],[32.597,6.936,39.436],[35.025,9.297,41.144],[36.804,6.431,42.883],[37.073,4.06,39.902],[37.448,6.564,37.01],[37.489,4.781,33.711],[36.806,1.35,35.201],[33.307,2.638,36.011],[32.157,2.086,32.459],[28.647,2.862,31.065],[27.595,-0.863,31.359],[28.879,-1.063,34.905],[27.073,2.189,35.798],[23.878,0.722,34.336],[24.185,-2.395,36.527],[24.758,-0.293,39.638],[21.78,1.894,38.751],[19.597,-1.149,38.832],[21.051,-2.19,42.201],[20.637,1.168,43.783],[17.071,1.54,42.552],[16.32,-2.021,43.845],[17.705,-1.207,47.281],[15.705,2.04,47.463],[12.567,0.194,46.426],[13.187,-2.532,48.981],[13.683,-0.011,51.748],[10.516,1.814,50.756],[8.37,-1.335,50.449],[6.912,-1.483,53.94],[6.043,2.266,54.15],[2.345,2.936,55.067]], seq=["Val","His","Leu","Thr","Pro","Glu","Glu","Lys","Ser","Ala","Val","Thr","Ala","Leu","Trp","Gly","Lys","Val","Asn","Val","Asp","Glu","Val","Gly","Gly","Glu","Ala","Leu","Gly","Arg","Leu","Leu","Val","Val","Tyr","Pro","Trp","Thr","Gln","Arg","Phe","Phe","Glu","Ser","Phe","Gly","Asp","Leu","Ser","Thr","Pro","Asp","Ala","Val","Met","Gly","Asn","Pro","Lys","Val","Lys","Ala","His","Gly","Lys","Lys","Val","Leu","Gly","Ala","Phe","Ser","Asp","Gly","Leu","Ala","His","Leu","Asp","Asn","Leu","Lys","Gly","Thr","Phe","Ala","Thr","Leu","Ser","Glu","Leu","His","Cys","Asp","Lys","Leu","His","Val","Asp","Pro","Glu","Asn","Phe","Arg","Leu","Leu","Gly","Asn","Val","Leu","Val","Cys","Val","Leu","Ala","His","His","Phe","Gly","Lys","Glu","Phe","Thr","Pro","Pro","Val","Gln","Ala","Ala","Tyr","Gln","Lys","Val","Val","Ala","Gly","Val","Ala","Asn","Ala","Leu","Ala","His","Lys","Tyr","His"], n=xyz.length;
+const dist=xyz.map(a=>xyz.map(b=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])));
+const el=host.querySelector('canvas'),ctx=el.getContext('2d'),left=77,top=55,step=5,span=step*n;
+let mode=0,i=11,j=74,cut=8,contactCount=0;
+const ramp=[[16,31,72],[0,118,119],[119,198,189],[208,237,221],[255,248,220],[255,253,248]];
+const bg=document.createElement('canvas');bg.width=bg.height=span;
+const g=bg.getContext('2d');
+function rebuild(){
+  contactCount=0;
+  for(let a=0;a<n;a++)for(let b=0;b<n;b++){
+    const d=dist[a][b],hit=d<cut&&a!==b;
+    if(hit&&a<b)contactCount++;
+    const p=Math.min(4,Math.floor(d/10)),u=d/10-p;
+    const c=ramp[p].map((v,k)=>Math.round(v+(ramp[p+1][k]-v)*u));
+    g.fillStyle=mode?(hit?'#101f48':'#fffdf8'):'rgb('+c.join(',')+')';
+    g.fillRect(b*step,a*step,step,step);
+  }
+  get('total').textContent=contactCount.toLocaleString('en-US')+' distinct pairs have a Cα distance below '+cut+' Å. Each appears twice.';
+  get('dist-key').hidden=!!mode;get('contact-key').hidden=!mode;
+  get('cut-controls').hidden=!mode;
+  get('cut-label').textContent=cut+' Å';
+  for(let b of host.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',+b.dataset.view===mode);
+  draw();
+}
+function draw(){
+ ctx.clearRect(0,0,el.width,el.height);ctx.drawImage(bg,left,top);
+ ctx.strokeStyle='#7a94a5';ctx.lineWidth=1;ctx.strokeRect(left,top,span,span);
+ ctx.font='30px Arial';ctx.fillStyle='#15364d';
+ for(let q of [1,25,50,75,100,125,146]){
+   let t=(q-.5)*step;
+   ctx.textAlign='right';ctx.fillText(q,left-12,top+t+10);
+   ctx.textAlign='center';ctx.fillText(q,left+Math.min(t,span-20),top-17);
+ }
+ for(let [a,b] of i===j?[[i,j]]:[[i,j],[j,i]]){
+  let x=left+(b+.5)*step,y=top+(a+.5)*step;
+  ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=10;ctx.stroke();ctx.strokeStyle='#c52344';ctx.lineWidth=6;ctx.stroke();
+ }
+ get('i').value=i+1;get('j').value=j+1;
+ let d=dist[i][j];get('d').textContent=seq[i]+(i+1)+'–'+seq[j]+(j+1)+'   '+d.toFixed(2)+' Å';
+ const reflected='The other cell is in row '+(j+1)+', column '+(i+1)+'.';
+ if(i===j){
+   get('c').textContent=mode?'One diagonal cell. An atom cannot count as its own contact.':'One diagonal cell. The distance from an atom to itself is zero.';
+ }else{
+   const status=mode?(d<cut?'Contact':'No contact')+' at '+cut+' Å. ':'';
+   get('c').textContent=status+reflected;
+ }
+ el.setAttribute('aria-label','Row '+(i+1)+', column '+(j+1)+'. '+get('d').textContent+'. '+get('c').textContent);
+}
+function pick(v){return Math.max(0,Math.min(n-1,v))}
+for(let k of ['i','j'])get(k).onchange=()=>{let a=Number(get(k).value);if(Number.isInteger(a)&&a>=1&&a<=n){if(k==='i')i=a-1;else j=a-1}draw()};
+host.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{i=11;j=+b.dataset.j-1;draw()});
+host.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{mode=+b.dataset.view;rebuild()});
+get('cut').oninput=e=>{cut=+e.target.value;rebuild()};
+el.onclick=e=>{const r=el.getBoundingClientRect();j=pick(Math.floor(((e.clientX-r.left)*820/r.width-left)/step));i=pick(Math.floor(((e.clientY-r.top)*800/r.height-top)/step));draw()};
+el.onkeydown=e=>{let k=e.key;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))return;e.preventDefault();i=pick(i+(k==='ArrowDown')-(k==='ArrowUp'));j=pick(j+(k==='ArrowRight')-(k==='ArrowLeft'));draw()};
+rebuild();
+})();
+</script>
+~~~

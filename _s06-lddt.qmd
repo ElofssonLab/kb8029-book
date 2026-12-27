@@ -1,0 +1,46 @@
+~~~{=html}
+<div class="s66" id="s06-lddt" role="group" aria-labelledby="s66-lddt-title">
+<style>
+#s06-lddt .s66-choices button{min-width:3.85em}
+#s06-lddt .s66-board{display:grid;grid-template-columns:max-content minmax(1.9em,1fr) max-content max-content;gap:.45em .7em;align-items:center;margin:.9em 0;font-size:.95em}
+#s06-lddt .s66-track{height:1.04em;position:relative;background:#eef2f4;border-radius:.2em}
+#s06-lddt .s66-track i{position:absolute;background:var(--p);left:0;top:.16em;height:.72em;border-radius:.13em}
+#s06-lddt .s66-track b{height:1.3em;width:2px;position:absolute;top:-.13em;background:#1a3348;outline:1px solid white;left:var(--limit,10%)}
+#s06-lddt .s66-pass{color:#006044;font-weight:650}
+#s06-lddt .s66-miss{color:#9e3540;font-weight:650}
+#s06-lddt .s66-totals{border-top:1px solid #cddce0;padding-top:.7em}
+@container(max-width:390px){#s06-lddt .s66-board{font-size:.87em;gap:.5em .35em}#s06-lddt .s66-choices{gap:.3em}#s06-lddt .s66-choices button{padding:.37em .3em;min-width:3.2em}}
+</style>
+<div id="s66-lddt-title" class="s66-name">Which distances count as preserved?</div>
+<div class="s66-choices" role="group" aria-label="Tolerance in ångströms">
+<button type="button" aria-pressed="false" data-limit=".5">0.5 Å</button>
+<button type="button" aria-pressed="true" data-limit="1">1 Å</button>
+<button type="button" aria-pressed="false" data-limit="2">2 Å</button>
+<button type="button" aria-pressed="false" data-limit="4">4 Å</button>
+</div>
+<div class="s66-hint">Each bar shows an error on a 0–10 Å scale. A pair passes if its bar ends before the black line.</div>
+<div class="s66-board">
+<span>I7–F32</span><div class="s66-track"><i style="width:1%;--p:#68ae28"></i><b></b></div><span>0.1 Å</span><span class="s66-pass" data-error="0.1">Pass</span>
+<span>I7–V37</span><div class="s66-track"><i style="width:14%;--p:#dfa405"></i><b></b></div><span>1.4 Å</span><span class="s66-miss" data-error="1.4">Fail</span>
+<span>I7–F83</span><div class="s66-track"><i style="width:89%;--p:#df438c"></i><b></b></div><span>8.9 Å</span><span class="s66-miss" data-error="8.9">Fail</span>
+</div>
+<div class="s66-totals" role="status">At 1 Å, 1 of 3 pairs passes.</div>
+</div>
+<script>
+(()=>{
+const host=document.getElementById('s06-lddt'),buttons=host.querySelectorAll('button[data-limit]');
+function select(t){
+ host.style.setProperty('--limit',10*t+'%');
+ let count=0;
+ for(const b of buttons)b.setAttribute('aria-pressed',+b.dataset.limit===t);
+ for(const e of host.querySelectorAll('[data-error]')){
+ const ok=+e.dataset.error<t;
+ e.className=ok?'s66-pass':'s66-miss';e.textContent=ok?'Pass':'Fail';count+=Number(ok);
+ }
+ host.querySelector('[role=status]').textContent='At '+t+' Å, '+count+' of 3 pairs '+(count===1?'passes.':'pass.')+' I7–V37 '+(t>1.4?'passes':'fails')+' because its error is '+(t>1.4?'below':'above')+' this tolerance.';
+}
+for(const button of buttons)button.onclick=()=>select(+button.dataset.limit);
+select(1);
+})();
+</script>
+~~~

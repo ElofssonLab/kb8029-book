@@ -1,0 +1,76 @@
+~~~{=html}
+<style>
+#s06-3di-view{container-type:inline-size;margin:.45rem 0 1.15rem;font:inherit;color:#16334b;font-variant-numeric:tabular-nums}
+#s06-3di-view .s6-directions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.45rem 0 .6rem}
+#s06-3di-view .s6-pose{min-width:0;background:#f4f8fa;text-align:center;padding:.5rem .3rem .6rem;border-radius:.35rem}
+#s06-3di-view .s6-pose svg{display:block;width:100%;max-width:245px;margin:0 auto}
+#s06-3di-view .s6-pose strong{font-size:.98rem}
+#s06-3di-view .s6-line{font-size:.93rem;font-weight:600;white-space:nowrap;line-height:1.55}
+#s06-3di-view .s6-read{font-weight:600;line-height:1.42;margin-bottom:.6em}
+#s06-3di-view table{margin:.5rem 0;width:100%;font-size:.96em}
+#s06-3di-view tr>:is(th,td){padding:.23em .42em;vertical-align:middle}
+#s06-3di-view tr.s6-active td{background:#e2f5f2;color:#035956;font-weight:700}
+#s06-3di-view tbody tr{cursor:pointer}
+#s06-3di-view button{border:1px solid #78a7af;background:#fff;color:#005762;border-radius:.3em;padding:.18em .53em;font-size:inherit;line-height:1.3;min-width:5.25em;min-height:32px;font-weight:600;cursor:pointer}
+#s06-3di-view tr:hover button{border-color:#005762;background:#ebf9fc}
+#s06-3di-view button[aria-pressed=true]{background:#075f69;color:white}
+#s06-3di-view button:focus-visible{outline:3px solid #a4480c;outline-offset:2px}
+#s06-3di-view .s6-choice{color:#355266;font-size:.95em}
+@container(max-width:425px){#s06-3di-view .s6-line{font-size:.81rem}#s06-3di-view .s6-pose strong{font-size:.87rem}#s06-3di-view table{font-size:.91em}#s06-3di-view tr>:is(td,th){padding:.2em .29em}#s06-3di-view button{min-width:0}}
+@container(max-width:270px){#s06-3di-view .s6-directions{grid-template-columns:1fr}#s06-3di-view .s6-pose svg{max-width:155px}}
+</style>
+<script>
+(()=>{
+const host=document.getElementById('s06-3di-view');
+if(!host||host.querySelector('button'))return;
+const rows=Array.from(host.querySelectorAll('tbody tr'));
+if(rows.length!==7)return;
+const names=[['L60','Q61','A62','N21','I22','P23'],['L78','R79','K80','S38','E39','D40']];
+const steps=[null,[0,1],[1,2],[3,4],[4,5],[1,4]];
+const color=[null,'#006e7c','#006e7c','#416f17','#416f17','#354b64'];
+const how={
+ 12:'How far do you turn to follow the backbone through Q61 or R79?',
+ 34:'How much does the backbone turn at the partner, I22 or E39?',
+ 15:'Coming into Q61 or R79, how far would you turn to face the partner?',
+ 35:'Compare the step into the partner with the arrow pointing towards that partner. Arrow 5 keeps its original direction.',
+ 14:'Compare the step into the first residue with the step out of its partner.',
+ 23:'Compare the step out of the first residue with the step into its partner.',
+ 13:'How do the two stretches run as they enter the two residues?'
+};
+const el=document.createElement('div');
+el.setAttribute('aria-live','polite');el.setAttribute('aria-atomic','true');
+const intro=document.createElement('div');intro.className='s6-choice';
+intro.textContent='Select a pair of arrows in the table to see the angle in each protein.';
+host.prepend(el,intro);
+function picture(a,b,val,k){
+ const t=parseFloat(val)*Math.PI/180,mid=-Math.PI/2;
+ const xy=(u,r)=>[120+r*Math.cos(u),108+r*Math.sin(u)];
+ const pt=p=>p.map(x=>x.toFixed(2)).join(' ');
+ const u=mid-t/2,v=mid+t/2;
+
+ const range=(u,r=43)=>pt(xy(u,r));
+ function arrow(u,id){
+   const tip=xy(u,79), base=xy(u,65),off=(n)=>pt([base[0]-n*Math.sin(u),base[1]+n*Math.cos(u)]);
+   const c=color[id],pos=xy(u,96);
+   return '<path d="M120 108 L'+pt(base)+'" stroke="'+c+'" stroke-width="4.3" /><path d="M'+pt(tip)+' L'+off(-6)+' L'+off(6)+'Z" fill="'+c+'"/><text x="'+pos[0]+'" y="'+(pos[1]+7.5)+'" fill="'+c+'" font-size="21">'+id+'</text>';
+ }
+ const s='<svg viewBox="0 0 240 147" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="#16334b" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle"><path d="M120 108 L'+range(u)+' A43 43 0 0 1 '+range(v)+' Z" fill="#ffe5c7"/><path d="M'+range(u)+' A43 43 0 0 1 '+range(v)+'" fill="none" stroke="#a4480c" stroke-width="2.4"/>'+arrow(u,a)+arrow(v,b)+'<circle cx="120" cy="108" r="4.4" fill="#16334b"/><text x="120" y="139" fill="#923f0a" font-size="23">'+val+'</text></svg>';
+ const nm=names[k],label=k?'R79 with E39':'Q61 with I22';
+ const line=(id)=>'<div class="s6-line" style="color:'+color[id]+'">'+id+' &nbsp; '+nm[steps[id][0]]+' → '+nm[steps[id][1]]+'</div>';
+ return '<div class="s6-pose"><strong>'+label+'</strong>'+s+'<span class="visually-hidden">'+val+'. </span>'+line(a)+line(b)+'</div>';
+}
+const buttons=rows.map((r,j)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=r.cells[0].textContent.trim();
+ b.setAttribute('aria-label','Arrows '+b.textContent);
+ r.cells[0].replaceChildren(b);r.addEventListener('click',()=>pick(j));
+ return b;
+});
+function pick(j){
+ const r=rows[j],[a,b]=buttons[j].textContent.split(' and ').map(Number);
+ buttons.forEach((v,i)=>{v.setAttribute('aria-pressed',String(i===j));rows[i].classList.toggle('s6-active',i===j)});
+ el.innerHTML='<div class="s6-read">Arrows '+a+' and '+b+'. '+how[10*a+b]+'</div><div class="s6-directions">'+[0,1].map(k=>picture(a,b,r.cells[k+1].textContent.trim(),k)).join('')+'</div>';
+}
+pick(5);
+})();
+</script>
+~~~

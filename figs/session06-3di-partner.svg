@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="302" viewBox="0 0 760 302" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif"><title id="name">Which residue is closest to Q61?</title><desc id="description">Distances in the protein are measured in three dimensions. The Cα atom of A62 is closer to Q61. I22 has the closer virtual centre, so it is selected.</desc><rect width="760" height="302" fill="#fff"/><circle cx="23" cy="18" r="9" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<text text-anchor="start" x="40" y="25" font-size="20" fill="#18334e" font-weight="600">Cα atom</text>
+<path d="M171 7l11 11 -11 11 -11 -11Z" fill="#9a4606" stroke="white" stroke-width="1.5"/>
+<text text-anchor="start" x="190" y="25" font-size="20" fill="#18334e" font-weight="600">Virtual centre</text>
+<path d="M116 221 L203.877 194.752" fill="none" stroke="#8195a3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M75.851 118.059 L95.082 57.228" fill="none" stroke="#8195a3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M360.44 221 L269.894 282.162" fill="none" stroke="#8195a3" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M95.082 57.228 L203.877 194.752" fill="none" stroke="#bc8f6e" stroke-width="2.2" stroke-dasharray="none"/>
+<path d="M203.877 194.752 L269.894 282.162" fill="none" stroke="#9a4606" stroke-width="4" stroke-dasharray="none"/>
+<path d="M116 221 L75.851 118.059" fill="none" stroke="#007583" stroke-width="3.8" stroke-dasharray="none"/>
+<path d="M116 221 L360.44 221" fill="none" stroke="#354b64" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="116" cy="221" r="11" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<path d="M203.87654414536155 183.75197047037912l11 11 -11 11 -11 -11Z" fill="#9a4606" stroke="white" stroke-width="1.5"/>
+<circle cx="75.851" cy="118.059" r="11" fill="#007583" stroke="#fff" stroke-width="1.5"/>
+<path d="M95.08244812750108 46.227727762278334l11 11 -11 11 -11 -11Z" fill="#9a4606" stroke="white" stroke-width="1.5"/>
+<circle cx="360.44" cy="221" r="11" fill="#44751a" stroke="#fff" stroke-width="1.5"/>
+<path d="M269.8940381444564 271.1619477792077l11 11 -11 11 -11 -11Z" fill="#9a4606" stroke="white" stroke-width="1.5"/>
+<text text-anchor="middle" x="114" y="254" font-size="22" fill="#007583" font-weight="700">Q61</text>
+<text text-anchor="middle" x="360.44" y="254" font-size="22" fill="#44751a" font-weight="700">I22</text>
+<text text-anchor="middle" x="63.851" y="96" font-size="22" fill="#007583" font-weight="700">A62</text>
+<text text-anchor="middle" x="233" y="86" font-size="19" fill="#9a4606" font-weight="700">5.81 Å</text>
+<path d="M189 92 L160 119" fill="none" stroke="#9a4606" stroke-width="1.3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="191" y="278" font-size="19" fill="#9a4606" font-weight="700">3.15 Å</text>
+<path d="M221 259 L235 232" fill="none" stroke="#9a4606" stroke-width="1.3" stroke-dasharray="none"/>
+<path d="M402 15 L402 274" fill="none" stroke="#cadee2" stroke-width="1.4" stroke-dasharray="none"/>
+<text text-anchor="middle" x="580" y="45" font-size="23" fill="#18334e" font-weight="700">Distance from Q61</text>
+<text text-anchor="middle" x="588" y="89" font-size="19" fill="#9a4606" font-weight="700">Virtual</text>
+<text text-anchor="middle" x="588" y="111" font-size="19" fill="#9a4606" font-weight="700">centres</text>
+<text text-anchor="middle" x="705" y="89" font-size="19" fill="#007583" font-weight="700">Cα</text>
+<text text-anchor="middle" x="705" y="111" font-size="19" fill="#007583" font-weight="700">atoms</text>
+<text text-anchor="middle" x="466" y="111" font-size="19" fill="#18334e" font-weight="700">Partner</text>
+<path d="M417 125 L754 125" fill="none" stroke="#98aeb7" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="648" y="130" width="114" height="42" fill="#e0f6f7"/>
+<text text-anchor="middle" x="467" y="157" font-size="21" fill="#007583" font-weight="700">A62</text>
+<text text-anchor="middle" x="588" y="157" font-size="20" fill="#9a4606" font-weight="400">5.81 Å</text>
+<text text-anchor="middle" x="705" y="157" font-size="20" fill="#007583" font-weight="700">3.65 Å</text>
+<rect x="531" y="182" width="114" height="42" fill="#fff0dd"/>
+<text text-anchor="middle" x="467" y="209" font-size="21" fill="#44751a" font-weight="700">I22</text>
+<text text-anchor="middle" x="588" y="209" font-size="20" fill="#9a4606" font-weight="700">3.15 Å</text>
+<text text-anchor="middle" x="705" y="209" font-size="20" fill="#007583" font-weight="400">6.79 Å</text>
+<text text-anchor="middle" x="581" y="259" font-size="20" fill="#18334e" font-weight="700">Foldseek selects I22.</text>
+</svg>
