@@ -963,7 +963,7 @@ The final investigations follow a reported interaction to its experimental recor
 
 ### Submitting this lab
 
-Plan for a **three-hour lab session**, including the investigations, a short break, review and submission. This is a planning estimate; your background and database availability affect the time needed. All ten investigations are required and each leads to a graded question.
+All ten investigations are required and each leads to a graded question.
 
 Open the **Session 3: Biological Databases** module in Canvas for the instructions, ten graded questions and feedback survey. [Download the Session 3 lab notebook](notebooks/session03-lab.ipynb){download="" data-noresolveinput=""} and open it in VS Code or upload it to Colab. Uploading the downloaded file ensures that you use this revision; the notebook's Colab badge opens the published copy. You can also [read the lab notebook in your browser](notebooks/session03-lab.html){target="_blank" rel="noopener noreferrer"}. Use your outputs, source records and record log to choose the answers. Some questions ask for one answer and others ask you to select all correct answers. Each question is worth one point. Five points meets the pass threshold. Check Canvas for the deadline and feedback survey.
 
