@@ -223,8 +223,8 @@ and 11, on protein sequence.
 
 ### And it is still curated
 
-Which closes the loop with part one: in RefSeq, `NM_` is a curated gene model and `XM_` is
-one the pipeline produced and nobody checked. An annotation release has a version like
+Which closes the loop with part one: in RefSeq, `NM_` marks a curated reference mRNA and `XM_`
+one the annotation pipeline predicted. The line is about *review status*, not about truth: an `XM_` model may be perfectly correct and may well be supported by transcript evidence, and an `NM_` record carries curatorial judgement rather than an experiment behind every field in it. An annotation release has a version like
 everything else. A gene model is a **prediction about an assembly**, made by a program, at
 a date.
 

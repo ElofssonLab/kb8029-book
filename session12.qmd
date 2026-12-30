@@ -65,7 +65,7 @@ The task of this session is the step from the first level to the third, from a l
 
 Most soluble protein chains do not stay a floppy string in water. Three effects drive them into a compact fold:
 
-- **The hydrophobic effect.** Hydrophobic side chains (such as leucine, valine and phenylalanine) cannot form hydrogen bonds with water. The water around them keeps its own hydrogen bonds instead, but has to order itself to do so, and that ordering costs entropy. Burying those side chains in a **core** releases the ordered water, while polar and charged side chains stay on the surface. It is the loss of entropy in the water, rather than any breaking of its bonds, that drives this. The hydrophobic effect is the largest single contribution to the stability of soluble globular proteins, and it is visible in @fig-session12-sequence-to-structure.
+- **The hydrophobic effect.** Hydrophobic side chains (such as leucine, valine and phenylalanine) cannot form hydrogen bonds with water. The water around them keeps its own hydrogen bonds instead, but has to order itself to do so, and that ordering costs entropy. Burying those side chains in a **core** releases the ordered water, while polar and charged side chains stay on the surface. The driving force is entropic rather than a matter of breaking water's hydrogen bonds: it is the release of that ordered water on burial, which raises the entropy of the solvent, that pays for folding. The chain itself loses conformational entropy at the same time, and hydrogen bonding, packing and the remaining enthalpic and entropic terms all enter the balance, so no single contribution explains every protein. The hydrophobic effect is often the largest single contribution to the stability of soluble globular proteins (Session 6), and it is visible in @fig-session12-sequence-to-structure.
 - **Hydrogen bonds in the backbone.** The backbone's NH and C=O groups form regular hydrogen bonds with each other: between residues $i$ and $i + 4$ in an α-helix, and between neighbouring strands in a β-sheet. That is why secondary structure exists at all.
 - **Tight packing.** In the core, side chains fit together like a three-dimensional puzzle, so which residues can sit next to each other is constrained.
 
@@ -75,7 +75,7 @@ For a small globular protein that folds in one cooperative step, the folded stat
 
 **Anfinsen: the sequence determines the structure.** In the 1950s and 1960s, Christian Anfinsen unfolded the enzyme ribonuclease in the test tube with urea, which breaks the non-covalent interactions, and a reducing agent, which breaks its four disulphide bonds. When he removed the chemicals slowly, the enzyme refolded into its active shape on its own, with the right disulphide bonds out of 105 possible pairings (Anfinsen 1973, [*Science* 181:223](https://doi.org/10.1126/science.181.4096.223); Nobel Prize 1972). No cell and no template were needed: **for many small proteins the sequence alone determines the native structure**. This is what makes structure prediction possible in principle. It is not a law for every protein: some need chaperones or a binding partner to fold, some switch between states, and intrinsically disordered regions have no single fold.
 
-**Levinthal: folding is not a random search.** Cyrus Levinthal pointed out in 1969 that a protein cannot find its structure by trying every conformation. Suppose each residue of a 100-residue protein can take only three backbone conformations. That gives $3^{100} \approx 5 \times 10^{47}$ conformations of the chain. Even at $10^{13}$ conformations per second, trying them all would take about $5 \times 10^{34}$ seconds, far longer than the age of the universe (about $4 \times 10^{17}$ seconds). Yet real proteins fold in microseconds to seconds. This is **Levinthal's paradox**. Its resolution is that folding is not a random search: local structure, such as a helix, forms quickly, and every step that buries more hydrophobic groups lowers the free energy, so the chain is guided downhill towards the native state, as on the slopes of a funnel. For prediction, the paradox has a practical lesson: a computer cannot find the structure by trying every conformation either, so every method needs a smarter way to search.
+**Levinthal: folding is not a random search.** Cyrus Levinthal pointed out in 1969 that a protein cannot find its structure by trying every conformation. Suppose each residue of a 100-residue protein can take only three backbone conformations. That gives $3^{100} \approx 5 \times 10^{47}$ conformations of the chain. Even at $10^{13}$ conformations per second, trying them all would take about $5 \times 10^{34}$ seconds, far longer than the age of the universe (about $4 \times 10^{17}$ seconds). Yet real proteins fold in microseconds to seconds. This is **Levinthal's paradox**. Its resolution is that folding is not a random search: local structure, such as a helix, forms quickly, and burying hydrophobic groups tends to lower the free energy, so the chain is biased towards native-like states, as on the slopes of a funnel. The funnel describes that statistical tendency, not a fixed route downhill: real landscapes are rugged, with barriers, intermediates and traps, and a chain can move locally uphill on its way to the native state. Nor does the shape of a folded structure tell us how fast it folds. For prediction, the paradox has a practical lesson: a computer cannot find the structure by trying every conformation either, so every method needs a smarter way to search.
 
 ### Why predict structures?
 
@@ -269,8 +269,8 @@ Every step is added to its input (residual connections, Session 10's ResNet idea
 
 A predicted structure is only useful if we know how far to trust it. AlphaFold2's confidence measures are therefore as important as the structure itself, and they answer two different questions:
 
-- **pLDDT** (0-100, per residue) asks *how trustworthy is the local structure around this residue?* Above 90 is very high, 70-90 confident, and below 50 very low.
-- **PAE** (predicted aligned error, per pair of residues) asks *if I align the model on residue (or region) A, how certain is the position of B relative to A?* Low PAE within a domain and high PAE between two domains means that each domain may be right while their relative orientation is unknown. This matters for multi-domain proteins, for flexible regions and, below, for complexes.
+- **pLDDT** (0-100, per residue) asks *how trustworthy is the local structure around this residue?* It is the network's prediction of its own lDDT-Cα score (Section 6) against the true structure, not a probability that the residue is right. Above 90 is very high, 70-90 confident, 50-70 low, and below 50 very low. These bands are rules of thumb, not guarantees.
+- **PAE** (predicted aligned error, per pair of residues, in Ångström) asks *if I align the model on residue (or region) A, how certain is the position of B relative to A?* The question is directional, so the matrix need not be symmetric: aligning on a well-ordered domain and looking at a loop is not the same measurement as the reverse. Low PAE within a domain and high PAE between two domains means that each domain may be right while their relative orientation is unknown. This matters for multi-domain proteins, for flexible regions and, below, for complexes.
 
 **Low pLDDT means low confidence, not necessarily disorder.** Intrinsic disorder is one common reason, but other reasons are too little evolutionary information, several conformational states, an uncertain domain orientation, or simply the limits of the model. Moreover, **confidence is not correctness**, because a confidence score is the model's own estimate, learned from its training data. The second discussion problem tests how well pLDDT tracks the real error. Checking this on famous proteins is harder than it looks, because well-studied proteins are likely to have close relatives in the training data (Session 8).
 
@@ -313,9 +313,9 @@ How, then, can we decide when to trust a complex prediction? The lecture sorts p
 ::: {#tbl-s12-regions}
 | Region | Character | Example | Current methods |
 |------------------|------------------|------------------|------------------|
-| I, tractable | Stable interfaces, strong coevolution | Obligate heterodimers (Ephrin-A5:EphB2) | Work well |
+| I, tractable | Stable interfaces, strong coevolution | Specific interacting pairs (Ephrin-A5:EphB2) | Work well |
 | II, ambiguity and competition | A plausible interface is easy; the right partner or stoichiometry is hard | Proteasome paralogs; Izumo1 and its competing partners | Struggle to rank the correct partner |
-| III, missing coevolution | No joint selective pressure | Antibody-antigen, host-pathogen | AlphaFold3-class models help, partly through memorisation |
+| III, missing paired evidence | No informative paired alignment to read coevolution from | Antibody-antigen, host-pathogen | AlphaFold3-class models help; whether by generalising learned structural patterns or by exposure to similar complexes in training is not settled |
 | IV, missing context or dynamics | Transient, conditional, disordered | p53 transactivation domain binding MDM2 | Static structure prediction is the wrong tool |
 
 Four regions of protein-protein interactions, by how well current methods handle them (a heuristic).
@@ -323,7 +323,7 @@ Four regions of protein-protein interactions, by how well current methods handle
 
 The lab tests this heuristic. You make one AlphaFold3 Server prediction per region, all four, and check whether the model's confidence tracks how hard each problem really is.
 
-**What the scores do not tell you.** pLDDT is the confidence in the local structure, PAE the confidence in the relative position of two parts, and ipTM or ipSAE the confidence in an interface. All of them are the model's own estimates for the chains it was given. None of them shows that the proteins actually bind, that they bind each other rather than a competitor that was left out, or that the predicted complex is the one formed in the cell. A confident interface is a candidate hypothesis, to be tested with other evidence.
+**What the scores do not tell you.** pLDDT is the confidence in the local structure, PAE the confidence in the relative position of two parts, and ipTM or ipSAE the confidence in an interface. The two interface scores are not the same kind of thing: ipTM is a head the model itself outputs, whereas ipSAE is computed afterwards from the PAE matrix under a particular choice of cutoff and of how the pairs are aggregated. All of them are estimates made from the chains the model was given. None of them shows that the proteins actually bind, that they bind each other rather than a competitor that was left out, or that the predicted complex is the one formed in the cell. A confident interface is a candidate hypothesis, to be tested with other evidence.
 
 #### Further reading
 
@@ -358,7 +358,7 @@ Diffusion brings sampling into structure prediction, and this has two consequenc
 
 ### One structure, or many? Predicting ensembles
 
-Predictors are built to return the single most likely structure for a sequence, not the range of shapes a protein actually takes. Several will hand you more than one model, by changing the random seed or by sampling more widely, but a handful of coordinate sets is not the same as knowing how often the protein is in each state. A protein in a cell is not one structure: it breathes, its loops move, its domains swing, and many proteins switch between distinct states, as haemoglobin switches between T and R (Session 6). This is the limit noted above: AlphaFold may or may not find an alternative state, and nothing in its output says which state it has given you, or how likely that state is. Molecular dynamics (@sec-s12-start) simulates the motion honestly but is far too slow for routine use, so a line of work tries instead to make a predictor produce an **ensemble**, a set of structures with roughly the right proportions.
+Predictors are built to return one plausible structure for a sequence, ranked by a confidence score, not the range of shapes a protein actually takes. That ranking is the model's own ordering of its guesses; it is not a statement about how often the protein adopts that shape. Several will hand you more than one model, by changing the random seed or by sampling more widely, but a handful of coordinate sets is not the same as knowing how often the protein is in each state. A protein in a cell is not one structure: it breathes, its loops move, its domains swing, and many proteins switch between distinct states, as haemoglobin switches between T and R (Session 6). This is the limit noted above: AlphaFold may or may not find an alternative state, and nothing in its output says which state it has given you, or how likely that state is. Molecular dynamics (@sec-s12-start) simulates the motion from physics rather than from learned patterns, but it is an approximation too -- the force field, the integration and the finite length of the simulation all limit it, and it can miss a relevant state entirely or get its population wrong -- and it is far too slow for routine use, so a line of work tries instead to make a predictor produce an **ensemble**, a set of structures with roughly the right proportions.
 
 Three examples show the range of approaches:
 
@@ -414,7 +414,7 @@ The field moves fast, and three systems from 2026 show three different ways of m
 
   It has no benchmarks of its own. What it shows is what an "engine" is: a pipeline of separate models, each of which can, and should, be evaluated on its own.
 
-The contrast between open and closed systems matters for science. Open tools such as ESMFold2, Boltz-2 and OpenFold3 can be run by anyone, so their training data and their failures can be examined rather than taken on trust. Showing that a test case is genuinely new is still work in itself: when the structure was released, and how close its relatives in the training set are. A closed system, in contrast, can only be judged by what its owners choose to report.
+The contrast between open and closed systems matters for science. Open tools such as ESMFold2, Boltz-2 and OpenFold3 can be run by anyone, so their training data and their failures can be examined rather than taken on trust. Showing that a test case is genuinely new is still work in itself: when the structure was released, and how close its relatives in the training set are. A closed system, in contrast, can still be benchmarked from outside where it is accessible, by scoring its predictions on targets its owners did not pick. What stays out of reach is the training data, the weights and the runs that were not reported, so a number it publishes cannot be checked at source.
 
 ### Designing new proteins
 
@@ -423,7 +423,7 @@ The same generative machinery can also run in reverse, from a desired structure 
 1.  **RFdiffusion** (Watson et al. 2023, [*Nature* 620:1089](https://doi.org/10.1038/s41586-023-06415-8)) generates a new backbone, for example one that binds a chosen target surface;
 2.  **ProteinMPNN** (Dauparas et al. 2022, [*Science* 378:49](https://doi.org/10.1126/science.add2187)) designs a sequence for that backbone;
 3.  **AlphaFold2 or ESMFold** refolds the designed sequence, to check that it folds into the intended structure;
-4.  **experiments** test whether it does, and whether it works. Refolding is only a computational consistency check, not experimental validation. Hundreds of RFdiffusion designs were characterised in the lab, including an influenza-haemagglutinin binder whose cryo-EM structure was "nearly identical to the design model".
+4.  **experiments** test whether it does, and whether it works. Refolding is only a computational consistency check, not experimental validation.
 
 
 **ProteinMPNN: a sequence for a given backbone.** This is **inverse folding**, the opposite of the prediction problem: the structure is given and the sequence is the unknown. ProteinMPNN treats the backbone as a graph in which each residue is linked to its nearest neighbours in space. An **encoder** lets every residue gather information from its neighbours, and a **decoder** then chooses the amino acids one position at a time, each conditioned on those already chosen, as a language model writes text (Session 11). On natural backbones it recovers 52.4% of the native sequence, against 32.9% for the physics-based Rosetta, and it rescued designs that had previously failed in the laboratory.
@@ -434,6 +434,8 @@ The same generative machinery can also run in reverse, from a desired structure 
 #### Optional: autoencoders and variational autoencoders
 
 An **autoencoder** is a pair of networks: an encoder compresses an input into a small vector, the *latent* representation, and a decoder reconstructs the input from it. Training minimises the reconstruction error, so the latent vector has to keep whatever matters. A **variational autoencoder** (VAE) adds one idea: the encoder outputs a *distribution* rather than a point, and training pushes those distributions towards a standard Gaussian. Sampling a random vector from that Gaussian and decoding it then produces a *new* example, which is why a VAE is a generative model, like the diffusion models earlier in this section.
+
+Foldseek's 3Di alphabet (Session 6) came from the same family but made the opposite choice at the bottleneck. There the latent is **discrete**: every residue's geometry is snapped to one of twenty states, which is what makes the output a string a sequence search can read. A continuous Gaussian latent lets you sample smoothly between examples; a quantised one gives you an alphabet. Same idea, different thing to optimise for.
 
 ProteinMPNN is an encoder-decoder of this family, but not a VAE: it has no latent Gaussian to sample from. Its randomness comes from the decoder, which samples each amino acid from the probabilities it predicts, so running it again on the same backbone gives a different sequence. A *sampling temperature* controls how varied those sequences are, exactly as for a language model.
 :::
@@ -546,13 +548,13 @@ renderQuiz("session12-quiz", [
   {
     question: "In the four-regions framework, why is an antibody-antigen complex (Region III) harder than an obligate heterodimer (Region I)?",
     choices: [
-      "Antibody and antigen have not co-evolved, so the alignments carry no coevolutionary signal about the interface",
+      "Antibody and antigen have no naturally paired homologues, so an alignment carries no coevolutionary signal about the interface",
       "Antibodies are too large for AlphaFold",
       "Antigens are always disordered",
       "Region III complexes have no crystal structures"
     ],
     correctIndex: 0,
-    explanation: "Without coevolution, the model must rely on learned structural patterns, and gains partly trace to memorisation."
+    explanation: "With no paired alignment to read, the model must rely on structural patterns learned elsewhere. Whether that is generalisation or exposure to similar complexes in training is not settled: a confident answer is not by itself evidence of either."
   },
   {
     question: "How do RFdiffusion and ProteinMPNN divide the work of designing a new protein?",

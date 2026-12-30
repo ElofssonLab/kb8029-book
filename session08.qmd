@@ -27,7 +27,7 @@ By the end of this session you should be able to:
 
 - explain what training, validation and test sets are for, and why performance on the training data says little about a model;
 - name the ways information can leak from the test data into a model (through the samples, the preprocessing or the model choices), homologous sequences above all;
-- compute and interpret a confusion matrix, precision, recall, F1, MCC and ROC/AUROC for a classifier, and RMSE, Pearson $r$ and $R^2$ for a regression model, and explain what each of them does and does not tell you;
+- compute and interpret a confusion matrix, precision, recall, F1, MCC, ROC/AUROC and AUPR for a classifier, and RMSE, Pearson $r$ and $R^2$ for a regression model, and explain what each of them does and does not tell you;
 - tell regression from classification, and choose the output, loss and evaluation metric that go with each;
 - write (not yet train) a PyTorch `nn.Module` classifier and count its parameters.
 
@@ -100,7 +100,7 @@ Once the problem type is chosen, three things downstream follow from it:
 |------------------------|------------------------|------------------------|
 | Output unit | linear (no activation) | sigmoid (2 classes) / softmax ($K$ classes) |
 | Loss minimised in training (Session 9) | mean squared error | cross-entropy (Session 1) |
-| Evaluation metrics (@sec-s08-evaluation) | RMSE, Pearson $r$, $R^2$ | confusion matrix, precision, recall, F1, MCC, AUROC |
+| Evaluation metrics (@sec-s08-evaluation) | RMSE, Pearson $r$, $R^2$ | confusion matrix, precision, recall, F1, MCC, AUROC, AUPR |
 
 What follows from the choice between regression and classification.
 :::
@@ -203,11 +203,15 @@ $$
 \text{MCC} = \frac{TP\cdot TN - FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}
 $$
 
-MCC runs from $-1$ (perfect disagreement: every prediction inverted) through $0$ (no better than chance) to $+1$ (perfect), and it stays honest when the classes are unbalanced (see below). The formula above is for two classes. For problems with more classes, software such as scikit-learn uses a generalisation that works on the whole confusion matrix. Over all five 3×3 classes, that multi-class MCC is 0.871. $F_1$ and AUROC have no such generalisation, so with several classes we compute each one separately, taking one class as positive and the rest as negative, and then average over the classes. That is what $F_1$ and AUROC mean in every results table from here on.
+MCC runs from $-1$ (perfect disagreement: every prediction inverted) through $0$ (no measured association between prediction and truth) to $+1$ (perfect), and it stays honest when the classes are unbalanced (see below). The formula above is for two classes. For problems with more classes, software such as scikit-learn uses a generalisation that works on the whole confusion matrix. Over all five 3×3 classes, that multi-class MCC is 0.871. $F_1$ and AUROC have no such generalisation, so with several classes we compute each one separately, taking one class as positive and the rest as negative, and then average over the classes. That is what $F_1$ and AUROC mean in every results table from here on.
 
 #### ROC curves
 
-Most classifiers output a *score*, and a threshold turns it into a yes/no call. Lowering the threshold finds more true positives but also lets through more false positives, and raising it does the opposite. Choosing one cutoff is somewhat arbitrary, so it is often better to look at all thresholds at once. The **ROC curve** does this by plotting the true-positive rate against the false-positive rate, both defined above, as the threshold sweeps across all values. To turn the curve into a single number, we use the area under it, **AUROC**. This is the probability that a random positive gets a higher score than a random negative, so it is 0.5 for guessing and 1.0 for a perfect ranking. For the "cross" perceptron above, AUROC is 0.938. The same reasoning lies behind Session 5's choice of an E-value cutoff, where you also pick a point on this trade-off.
+Most classifiers output a *score*, and a threshold turns it into a yes/no call. Lowering the threshold finds more true positives but also lets through more false positives, and raising it does the opposite. Choosing one cutoff is somewhat arbitrary, so it is often better to look at all thresholds at once. The **ROC curve** does this by plotting the true-positive rate against the false-positive rate, both defined above, as the threshold sweeps across all values. To turn the curve into a single number, we use the area under it, **AUROC**. This is the probability that a random positive gets a higher score than a random negative, counting a tie as half, so it is 0.5 for guessing and 1.0 for a perfect ranking. For the "cross" perceptron above, AUROC is 0.938. The same reasoning lies behind Session 5's choice of an E-value cutoff, where you also pick a point on this trade-off.
+
+#### Precision-recall curves
+
+The ROC curve treats the two classes symmetrically, which flatters a classifier when positives are rare: with many negatives, the false-positive rate stays low even when most of the positive calls are wrong. Sweeping the same threshold but plotting **precision against recall** asks the question a user usually has, *of the cases I called positive, how many were?* The area under that curve is the **AUPR**. Its baseline is not 0.5 but the fraction of examples that are positive, so an AUPR only means something next to the prevalence it was measured at, and two AUPRs from datasets with different class balance cannot be compared directly. Session 11 uses AUPR for exactly this reason, to compare models on a rare residue label.
 
 ### Evaluating a regression model
 
@@ -223,7 +227,7 @@ The three numbers answer different questions:
 - **Pearson** $r$: do the predictions follow the ordering and linear trend of the truth?
 - $R^2$: how much better are the predictions than always predicting the mean?
 
-They can disagree sharply. A systematically biased predictor, for example one that outputs $2\hat y + 0.3$ instead of $\hat y$, keeps exactly the same correlation ($r = 0.760$), because the ordering is unchanged. But its RMSE rises from 0.159 to 0.639, and its $R^2$ falls to $-6.67$, far worse than predicting the mean. A high correlation is therefore not the same as accurate prediction, and treating it as such is one of the most common mistakes in bioinformatics papers.
+They can disagree sharply. A systematically biased predictor, for example one that outputs $2\hat y + 0.3$ instead of $\hat y$, keeps exactly the same correlation ($r = 0.760$), because Pearson's $r$ is unchanged by multiplying by a positive number and adding a constant. (It is *Spearman's* correlation that survives any transformation preserving the ordering.) But its RMSE rises from 0.159 to 0.639, and its $R^2$ falls to $-6.67$, far worse than predicting the mean. A high correlation is therefore not the same as accurate prediction, and treating it as such is one of the most common mistakes in bioinformatics papers.
 
 **Why we need held-out data, in one picture.** A model that is flexible enough can simply memorise its training data. A **1-nearest-neighbour** model is the extreme case, because it predicts the helix fraction of the most similar protein (by amino-acid composition) that it was trained on. If we train it on all 55 proteins and evaluate it on the same 55, every protein's nearest neighbour is itself, so the predictions are perfect ($R^2 = 1.00$, RMSE $= 0$). If we train it on 41 proteins and evaluate it on the other 14, it is no better than predicting the mean ($R^2 = 0.03$):
 
@@ -245,15 +249,15 @@ To answer it, we turn to a real, though still small, problem: predicting subcell
 
 A random split assumes that the examples are independent. **Proteins are not.** They come in families of homologs (Session 4) that share sequence and, often, structure, localisation and function. Suppose one family member is in the training set and another in the test set. The model can then exploit family-specific sequence similarity rather than relying only on general targeting signals. The test set then partly rewards recognising known families instead of measuring generalisation to new kinds of proteins.
 
-This effect can be measured. Clustering the 700 proteins with **MMseqs2** (a fast, BLAST-like search that groups sequences above an identity cutoff) at 30% identity gives 551 clusters. 75 clusters have more than one member, holding 224 proteins in total, and the largest has 11. Over the same ten random splits:
+This effect can be measured. Clustering the 700 proteins with **MMseqs2** (a fast, BLAST-like search that groups sequences above an identity cutoff) at 30% identity gives 551 clusters. 75 clusters have more than one member, holding 224 proteins in total, and the largest has 11. A cluster is what this procedure detected at these settings: it does not certify that every pair inside one aligns at ≥30% identity over its whole length, and a protein left in a cluster of its own has no homolog *that MMseqs2 found here*, which is not the same as having none. Over the same ten random splits:
 
-- **31.3%** of validation proteins have a ≥30%-identity homolog in the training set;
+- **31.3%** of validation proteins share a cluster with a training protein;
 - the baseline classifies those correctly **67.5%** of the time;
 - it classifies the remaining proteins correctly only **50.9%** of the time.
 
-![Left: over ten random splits, validation proteins that have a homolog (≥30% identity) in the training set are classified correctly far more often than those that do not. Right: baseline accuracy on ten random and ten homology-aware splits; each dot is one split, the black line the mean.](figs/session08-homology-leakage.png){#fig-session08-homology-leakage width="95%"}
+![Left: over ten random splits, validation proteins that share a cluster with a training protein are classified correctly far more often than those that do not. Right: baseline accuracy on ten random and ten homology-aware splits; each dot is one split, the black line the mean.](figs/session08-homology-leakage.png){#fig-session08-homology-leakage width="95%"}
 
-The fix is **homology partitioning**. We cluster first and then put whole clusters into training, validation or test, so that no cluster of sequences with ≥30% identity crosses the split. This substantially reduces homology leakage, although it cannot guarantee that no remote homolog below the cutoff remains. Averaged over ten splits of each kind, baseline accuracy drops from 0.553 (random) to 0.536 (homology-aware). The overall drop is small *here* only because 476 of the 700 proteins have no homolog in the set at all. In more redundant data, such as a whole proteome or the PDB with its thousands of near-identical structures of popular proteins, the gap can be much larger. **From this session on, the course uses the homology-aware split** (486 training / 105 validation / 109 test proteins), and Sessions 9 and 10 reuse it.
+The fix is **homology partitioning**. We cluster first and then put whole clusters into training, validation or test, so that no cluster of sequences with ≥30% identity crosses the split. This substantially reduces homology leakage, although it cannot guarantee that no remote homolog below the cutoff remains. Averaged over ten splits of each kind, baseline accuracy drops from 0.553 (random) to 0.536 (homology-aware). The overall drop is small *here* only because MMseqs2 left 476 of the 700 proteins in a cluster of their own. In more redundant data, such as a whole proteome or the PDB with its thousands of near-identical structures of popular proteins, the gap can be much larger. **From this session on, the course uses the homology-aware split** (486 training / 105 validation / 109 test proteins), and Sessions 9 and 10 reuse it.
 
 #### Other ways biological data leaks
 
@@ -262,7 +266,7 @@ Homology is the classic trap, but not the only one. Information from the test da
 - **Several samples from one individual.** Split by patient, not by sample. Otherwise the model learns to recognise the patient.
 - **Batch effects.** If all tumour samples were sequenced in one lab and all controls in another, a model can learn the lab. Keep batches balanced across classes, or split by batch.
 - **Preprocessing on the full dataset.** Normalising, selecting features or running PCA on *all* data before splitting lets test-set information in. Fit preprocessing on the training set only.
-- **Time.** A model tested on proteins annotated *before* its training data may benefit from later annotations that were themselves predicted by similar tools. **CASP** (Session 6) avoids all of this by testing on structures that are unpublished at prediction time. This truly blind test is the model for honest evaluation.
+- **Time.** A model tested on proteins annotated *before* its training data may benefit from later annotations that were themselves predicted by similar tools. **CASP** (Session 6) removes this particular leak by testing on structures that are solved but unpublished at prediction time, so no one can have fitted to the answer. That is temporal blinding, and it is not the same as homology separation: a target's relatives may still sit in the training data and the template databases, which is why CASP sorts targets by how much template information exists.
 - **Unrepresentative data.** Swiss-Prot over-represents well-studied proteins and model organisms. A model trained on human proteins may not transfer to bacteria. The training set should look like the data the model will be used on.
 
 #### Further reading

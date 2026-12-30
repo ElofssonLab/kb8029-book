@@ -16,7 +16,7 @@ commercial use. Every page names which of them it used.
 - **Dive into Deep Learning.** Zhang, A., Lipton, Z. C., Li, M., & Smola,
   A. J. <https://d2l.ai>. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   Primary source for every machine-learning session. Adapted material from
-  this source is, per that license, shared here under the same terms.
+  this source is, per that licence, shared here under the same terms.
 - **Wikipedia.** <https://en.wikipedia.org>. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   Conceptual and algorithmic depth for the bioinformatics sessions, and
   occasional historical notes elsewhere. Never assigned as reading
@@ -102,7 +102,7 @@ commercial use. Every page names which of them it used.
 - Kingma DP, Ba J (2015). Adam: A Method for Stochastic Optimization. 3rd International Conference on Learning Representations (ICLR). arXiv:1412.6980. <https://arxiv.org/abs/1412.6980> *Cited in:* [Session 9](session09.qmd).
 - Korf I, Yandell M, Bedell J (2003). BLAST. O'Reilly Media, Sebastopol CA. ISBN 978-0-596-00299-2. <https://www.oreilly.com/library/view/blast/0596002998/> *Cited in:* [Session 5](session05.qmd).
 - Krishna R, Wang J, Ahern W et al. (2024). Generalized biomolecular modeling and design with RoseTTAFold All-Atom. Science 384:eadl2528. [doi:10.1126/science.adl2528](https://doi.org/10.1126/science.adl2528). PMID:38452047. *Cited in:* [Session 12](session12.qmd).
-- Krizhevsky A, Sutskever I, Hinton GE (2012). ImageNet classification with deep convolutional neural networks. Advances in Neural Information Processing Systems 25:1097-1105. (Journal version: Commun ACM 60:84-90, 2017, [doi:10.1145/3065386.)](https://doi.org/10.1145/3065386.)) *Cited in:* [Session 10](session10.qmd).
+- Krizhevsky A, Sutskever I, Hinton GE (2012). ImageNet classification with deep convolutional neural networks. Advances in Neural Information Processing Systems 25:1097-1105. (Journal version: Commun ACM 60:84-90, 2017, [doi:10.1145/3065386](https://doi.org/10.1145/3065386)) *Cited in:* [Session 10](session10.qmd).
 - Kundrotas PJ, Zhu Z, Janin J et al. (2012). Templates are available to model nearly all complexes of structurally characterized proteins. Proc Natl Acad Sci USA 109:9438-9441. [doi:10.1073/pnas.1200678109](https://doi.org/10.1073/pnas.1200678109). PMID:22645367. *Cited in:* [Session 12](session12.qmd).
 - Kyte J, Doolittle RF (1982). A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105-132. [doi:10.1016/0022-2836(82)90515-0](https://doi.org/10.1016/0022-2836(82)90515-0). PMID:7108955. *Cited in:* [Session 10](session10.qmd).
 - Lau AM, Bordin N, Kandathil SM, et al. (2024). Exploring structural diversity across the protein universe with The Encyclopedia of Domains. Science 386:eadq4946. [doi:10.1126/science.adq4946](https://doi.org/10.1126/science.adq4946). PMID:39480926. *Cited in:* [Session 6](session06.qmd).
@@ -117,14 +117,14 @@ commercial use. Every page names which of them it used.
 - Michel M, Hayat S, Skwark MJ et al. (2014). PconsFold: improved contact predictions improve protein models. Bioinformatics 30:i482-i488. [doi:10.1093/bioinformatics/btu458](https://doi.org/10.1093/bioinformatics/btu458). PMID:25161237. *Cited in:* [Session 12](session12.qmd).
 - Michel M, Menéndez Hurtado D, Elofsson A (2019). PconsC4: fast, accurate and hassle-free contact predictions. Bioinformatics 35:2677-2679. [doi:10.1093/bioinformatics/bty1036](https://doi.org/10.1093/bioinformatics/bty1036). PMID:30590407. *Cited in:* [Session 12](session12.qmd).
 - Michel M, Skwark MJ, Menéndez Hurtado D et al. (2017). Predicting accurate contacts in thousands of Pfam domain families using PconsC3. Bioinformatics 33:2859-2866. [doi:10.1093/bioinformatics/btx332](https://doi.org/10.1093/bioinformatics/btx332). PMID:28535189. *Cited in:* [Session 12](session12.qmd).
-- Minsky M, Papert S (1969). Perceptrons: An Introduction to Computational Geometry. MIT Press, Cambridge MA. (Expanded reissue 2017, [doi:10.7551/mitpress/11301.001.0001.)](https://doi.org/10.7551/mitpress/11301.001.0001.)) *Cited in:* [Session 7](session07.qmd).
+- Minsky M, Papert S (1969). Perceptrons: An Introduction to Computational Geometry. MIT Press, Cambridge MA. (Expanded reissue 2017, [doi:10.7551/mitpress/11301.001.0001](https://doi.org/10.7551/mitpress/11301.001.0001)) *Cited in:* [Session 7](session07.qmd).
 - Mirabello C, Wallner B (2019). rawMSA: End-to-end Deep Learning using raw Multiple Sequence Alignments. PLoS One 14:e0220182. [doi:10.1371/journal.pone.0220182](https://doi.org/10.1371/journal.pone.0220182). PMID:31415569. *Cited in:* [Session 12](session12.qmd).
 - Mirdita M, Schütze K, Moriwaki Y, et al. (2022). ColabFold: making protein folding accessible to all. Nature Methods 19:679-682. [doi:10.1038/s41592-022-01488-1](https://doi.org/10.1038/s41592-022-01488-1). PMID:35637307. *Cited in:* [Schedule](schedule.qmd), [Session 12](session12.qmd).
 - Monastyrskyy B, D'Andrea D, Fidelis K et al. (2014). Evaluation of residue-residue contact prediction in CASP10. Proteins 82 Suppl 2:138-153. [doi:10.1002/prot.24340](https://doi.org/10.1002/prot.24340). PMID:23760879. *Cited in:* [Session 12](session12.qmd).
 - Monastyrskyy B, D'Andrea D, Fidelis K et al. (2016). New encouraging developments in contact prediction: Assessment of the CASP11 results. Proteins 84 Suppl 1:131-144. [doi:10.1002/prot.24943](https://doi.org/10.1002/prot.24943). PMID:26474083. *Cited in:* [Session 12](session12.qmd).
 - Morcos F, Pagnani A, Lunt B et al. (2011). Direct-coupling analysis of residue coevolution captures native contacts across many protein families. Proc Natl Acad Sci USA 108:E1293-E1301. [doi:10.1073/pnas.1111471108](https://doi.org/10.1073/pnas.1111471108). PMID:22106262. *Cited in:* [Session 12](session12.qmd).
 - Moult J, Pedersen JT, Judson R et al. (1995). A large‐scale experiment to assess protein structure prediction methods. Proteins 23:ii-v. [doi:10.1002/prot.340230303](https://doi.org/10.1002/prot.340230303). PMID:8710822. *Cited in:* [Session 12](session12.qmd).
-- Murzin AG, Brenner SE, Hubbard T, et al. (1995). SCOP: a structural classification of proteins database for the investigation of sequences and structures. J Mol Biol 247:536-540. [doi:10.1006/jmbi.1995.0159](https://doi.org/10.1006/jmbi.1995.0159). PMID:7723011. *Cited in:* [Session 6](session06.qmd).
+- Murzin AG, Brenner SE, Hubbard T, et al. (1995). SCOP: a structural classification of proteins database for the investigation of sequences and structures. J Mol Biol 247:536-540. [doi:10.1016/S0022-2836(05)80134-2](https://doi.org/10.1016/S0022-2836(05)80134-2). PMID:7723011. *Cited in:* [Session 6](session06.qmd).
 - Needleman SB, Wunsch CD (1970). A general method applicable to the search for similarities in the amino acid sequence of two proteins. J Mol Biol 48(3):443-453. [doi:10.1016/0022-2836(70)90057-4](https://doi.org/10.1016/0022-2836(70)90057-4). PMID 5420325. *Cited in:* [Session 4](session04.qmd).
 - Nielsen H, Engelbrecht J, Brunak S et al. (1997). Identification of prokaryotic and eukaryotic signal peptides and prediction of their cleavage sites. Protein Eng 10:1-6. [doi:10.1093/protein/10.1.1](https://doi.org/10.1093/protein/10.1.1). PMID:9051728. *Cited in:* [Session 11](session11.qmd).
 - Nielsen H, Teufel F, Brunak S et al. (2024). SignalP: The Evolution of a Web Server. Methods Mol Biol 2836:331-367. [doi:10.1007/978-1-0716-4007-4_17](https://doi.org/10.1007/978-1-0716-4007-4_17). PMID:38995548. *Cited in:* [Session 11](session11.qmd).
@@ -312,7 +312,7 @@ Wikipedia articles, textbook chapters, tutorials and videos suggested on each pa
 - Wikipedia. Matrix multiplication. <https://en.wikipedia.org/wiki/Matrix_multiplication>
 - Wikipedia. Matrix norm. <https://en.wikipedia.org/wiki/Matrix_norm>
 - Wikipedia. Multiple comparisons problem. <https://en.wikipedia.org/wiki/Multiple_comparisons_problem>
-- Wikipedia. Norm (mathematics). <https://en.wikipedia.org/wiki/Norm_(mathematics>) <https://en.wikipedia.org/wiki/Norm_(mathematics)>
+- Wikipedia. Norm (mathematics). <https://en.wikipedia.org/wiki/Norm_(mathematics)>
 - Wikipedia. Normal distribution. <https://en.wikipedia.org/wiki/Normal_distribution>
 - Wikipedia. P-value. <https://en.wikipedia.org/wiki/P-value>
 - Wikipedia. Pearson correlation coefficient. <https://en.wikipedia.org/wiki/Pearson_correlation_coefficient>
@@ -325,7 +325,7 @@ Wikipedia articles, textbook chapters, tutorials and videos suggested on each pa
 - Wikipedia. Transpose. <https://en.wikipedia.org/wiki/Transpose>
 - Wikipedia. Unit vector. <https://en.wikipedia.org/wiki/Unit_vector>
 - Wikipedia. Variance. <https://en.wikipedia.org/wiki/Variance>
-- Wikipedia. Volcano plot (statistics). <https://en.wikipedia.org/wiki/Volcano_plot_(statistics>) <https://en.wikipedia.org/wiki/Volcano_plot_(statistics)>
+- Wikipedia. Volcano plot (statistics). <https://en.wikipedia.org/wiki/Volcano_plot_(statistics)>
 - Wikipedia. Welch's t-test. <https://en.wikipedia.org/wiki/Welch%27s_t-test>
 - Zhang, Lipton, Li & Smola, Dive into Deep Learning (d2l.ai). Calculus. <https://d2l.ai/chapter_preliminaries/calculus.html>
 - Zhang, Lipton, Li & Smola, Dive into Deep Learning (d2l.ai). Linear Algebra. <https://d2l.ai/chapter_preliminaries/linear-algebra.html>
@@ -360,7 +360,7 @@ Wikipedia articles, textbook chapters, tutorials and videos suggested on each pa
 - NCBI. GenBank overview. <https://www.ncbi.nlm.nih.gov/genbank/>
 - NCBI. RefSeq FAQ. <https://www.ncbi.nlm.nih.gov/books/NBK50679/>
 - UniProt help: Protein existence (the five evidence levels used in every UniProtKB entry). CC BY 4.0. <https://www.uniprot.org/help/protein_existence>
-- Wikipedia. Accession number (bioinformatics). <https://en.wikipedia.org/wiki/Accession_number_(bioinformatics>) <https://en.wikipedia.org/wiki/Accession_number_(bioinformatics)>
+- Wikipedia. Accession number (bioinformatics). <https://en.wikipedia.org/wiki/Accession_number_(bioinformatics)>
 - Wikipedia. Biological database. <https://en.wikipedia.org/wiki/Biological_database>
 - Wikipedia. BioRxiv. <https://en.wikipedia.org/wiki/BioRxiv>
 - Wikipedia. Boolean search. <https://en.wikipedia.org/wiki/Boolean_search>
@@ -518,4 +518,4 @@ Wikipedia articles, textbook chapters, tutorials and videos suggested on each pa
 - **Michael Nielsen's *Neural Networks and Deep Learning*** is CC BY-NC:
   freely reusable for non-commercial teaching, but an earlier draft that
   used it was switched to *Dive into Deep Learning* throughout, to keep one
-  license without a non-commercial restriction across the whole book.
+  licence without a non-commercial restriction across the whole book.

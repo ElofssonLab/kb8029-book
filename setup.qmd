@@ -47,7 +47,7 @@ Google's **Colab** extension for VS Code (released November 2025) lets a noteboo
     print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else "")
     ```
 
-Your changes are saved in your own copy of the notebook in `kb8029-book`. If **Git: Pull** complains that a file you changed would be overwritten, keep your version under another name (for example `session04-lab-mine.ipynb`) and pull again.
+Your changes are saved in your own copy of the notebook, on your own computer, even while the code runs on a Colab machine.
 
 Things to know:
 
@@ -61,7 +61,7 @@ The course notebooks that go with each session page work exactly the same way as
 ## Part 4 (optional): Get every course notebook in one go
 
 1.  Click **[Clone the course notebooks into VS Code](vscode://vscode.git/clone?url=https%3A%2F%2Fgithub.com%2FElofssonLab%2Fkb8029-book.git)**. Your browser asks whether to open VS Code: allow it. (Or, in VS Code: Command Palette, Ctrl+Shift+P or Cmd+Shift+P → **Git: Clone** → `https://github.com/ElofssonLab/kb8029-book.git`.)
-2.  Choose where to save the folder `kb8029-book` (about 100 MB), and open it when VS Code offers to. The notebooks are in its `notebooks` folder.
+2.  Choose where to save the folder `kb8029-book` (about 400 MB, most of it the version history), and open it when VS Code offers to. The notebooks are in its `notebooks` folder.
 3.  Before each lab, get the latest version: Command Palette → **Git: Pull**. The teachers sometimes fix a lab shortly before it is used.
 4.  With a cloned folder you can open any notebook without downloading it again: in VS Code press Ctrl+P (Cmd+P on a Mac) and type its name, for example `session04-lab.ipynb`.
 

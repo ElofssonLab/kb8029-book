@@ -24,9 +24,16 @@ The final grade is 70% from the exam and 30% from the project, and you need 50% 
 
 :::
 
+**Where your results appear.** While the course runs, the **Canvas** gradebook
+shows which labs you have passed and how each of the three bonus components
+stands, so you can see where you are without asking. The final grade for the
+course is reported in **Ladok**, which is the university's official record and
+the place your grade formally exists. Canvas is for following along; Ladok is
+the record.
+
 ### Bonus points on the exam {#bonus}
 
-Up to 9 points are added to your score on the main exam (0-100), 3 for each of three things. For each, doing all of it gives 3 points, and every one you miss or do late takes away one point: the points for a category are 3 minus the number you missed, and never less than 0. Every item in a category counts the same, so, for example, being at 10 of the 12 lectures is two misses, one of which is cancelled by attending a Q&A, which leaves 2 of the 3 attendance points.
+Up to 9 points are added to your score on the main exam (0-100), 3 for each of three things. They are added to the exam score itself, so they count towards the 40% needed to pass the exam as well as towards the grade, and the total is capped at 100: nine bonus points on a score of 95 still gives 100. For each, doing all of it gives 3 points, and every one you miss or do late takes away one point: the points for a category are 3 minus the number you missed, and never less than 0. Every item in a category counts the same, so, for example, being at 10 of the 12 lectures is two misses, one of which is cancelled by attending a Q&A, which leaves 2 of the 3 attendance points.
 
 - **Questions before the lecture: up to 3 points.** Before each lecture from Session 2 on, send in on Canvas what you want explained: a question, or a topic you want more time on. One line is enough. The Canvas survey "Questions before the lecture" closes at 18:00 the day before the lecture, so that the teacher can read your questions and answer the most common ones at the start of the lecture.
 - **Being at the lectures: up to 3 points.** Every lecture has a short live quiz on [quiz.bioinfo.se](https://quiz.bioinfo.se), which you answer on your phone after logging in with your university account. Answering it counts as being present (at least three quarters of its questions); whether your answers are right or wrong is never used in grading. Sessions 0 and 1 are one lecture, so there are 12 lectures. Each of the two [Q&A sessions](#qa) you attend (by answering its check-in question when you arrive, logged in) makes up for one missed lecture.

@@ -265,8 +265,17 @@ The short-read answer, from Pevzner *et al.* (2001), turns the problem inside ou
 of comparing reads, chop every read into overlapping **k-mers**. Build a graph in which
 each (k−1)-mer is a node and each k-mer is an edge from its prefix to its suffix. An
 assembly is then a walk that uses every observed edge once — an **Eulerian path** — and
-Eulerian paths can be found in linear time, while the Hamiltonian path that
-overlap-layout-consensus is really looking for cannot.
+Eulerian paths can be found in linear time, while the Hamiltonian-path problem that
+overlap-layout-consensus resembles cannot.
+
+Both halves of that sentence are idealisations, and it is worth knowing which. A real read set
+has sequencing errors, which add edges that belong to no genome; uneven coverage, so a k-mer
+seen twice is usually the same locus read twice rather than two copies in the genome; and
+repeats longer than *k*, which collapse into one tangle no traversal can untangle. Real
+assemblers therefore clean the graph first and then take a path through what is left, rather
+than solving the clean combinatorial problem. OLC assemblers likewise do not solve a
+Hamiltonian path exactly; they use heuristics on an overlap graph, which is why the comparison
+is about the shape of the two problems, not about one being solved and the other not.
 
 The classical de Bruijn graph B(m, n) over an alphabet of *m* symbols has *mⁿ* vertices,
 one per length-*n* word, and every vertex has *m* edges in and *m* out; it is named after
@@ -303,7 +312,7 @@ long reads — even at 85% raw accuracy — changed what could be assembled.
 ### N50, read critically
 
 The usual summary statistic. Sort the contigs by length, add them up from the longest, and
-the **N50** is the length of the contig at which you pass half the total assembly length.
+the **N50** is the length of the contig at which the running total first **reaches or exceeds** half the assembly's total length. (Reaches, not passes: in the example below the sum lands exactly on half.) The denominator matters as much as the number: N50 uses the assembly's own length, while **NG50** uses an estimate of the genome's, which is the version you want when comparing two assemblies of the same organism.
 Wikipedia's worked example: contigs of 2…10 sum to 54, half is 27, and 10 + 9 + 8 = 27, so
 N50 = 8. **L50** is how many contigs that took: 3.
 

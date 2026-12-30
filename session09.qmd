@@ -270,8 +270,10 @@ told almost nothing about the loss and never move away from their starting
 values. The flat pale squares are what "the first layers barely move" looks
 like.
 
-This is also why depth only became useful after ReLU. The idea of stacking
-layers was never the obstacle.
+This is also why ReLU mattered so much for depth. It was not the only
+change that made deep networks trainable -- better initialisation,
+normalisation, residual connections (Session 10) and simply more data and
+compute all count -- but the idea of stacking layers was never the obstacle.
 :::
 :::
 

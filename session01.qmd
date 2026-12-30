@@ -541,13 +541,13 @@ Often we want to know whether two variables go together, for example the mRNA an
 - **Pearson's** $r$ measures how well the points fit a *straight line*: the covariance of $x$ and $y$ divided by the product of their standard deviations, $$
   r = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_i (x_i - \bar{x})^2}\,\sqrt{\sum_i (y_i - \bar{y})^2}}
   $$
-- **Spearman's** $\rho$ is Pearson's $r$ computed on the *ranks* of the values instead of the values themselves. It measures whether $y$ tends to increase when $x$ does (a monotonic relationship), whether or not along a straight line, and a single extreme value cannot dominate it.
+- **Spearman's** $\rho$ is Pearson's $r$ computed on the *ranks* of the values instead of the values themselves. It measures whether $y$ tends to increase when $x$ does (a monotonic relationship), whether or not along a straight line. Because only the ranks enter, how far out an extreme value lies stops mattering -- though a point that is extreme in its *position* still carries weight, and tied values need a convention of their own.
 
 **Worked example.** Five genes have mRNA levels $(1, 2, 3, 4, 100)$ and protein levels $(2, 4, 6, 8, 10)$. Every increase in mRNA goes with an increase in protein, so Spearman's $\rho = 1$. Pearson's $r$, however, is only 0.72, because the one extreme value does not lie on the line through the others. With 5 instead of 100, it would be exactly 1.
 
 Three cautions apply to any correlation, and all of them are used in Session 2:
 
-- **Plot first.** Both coefficients are 0 for a U-shaped relationship, and a single number can hide what a scatter plot shows at once.
+- **Plot first.** A U-shaped relationship that is symmetric about the mean gives both coefficients 0, and a lopsided one gives some value that says nothing useful either. A single number can hide what a scatter plot shows at once.
 - **A correlation has a p-value too**, and it depends on the number of points. A strong-looking correlation from five points can easily arise by chance.
 - **Correlation is not causation.** Two variables can move together because both depend on a third.
 
@@ -672,7 +672,7 @@ The same formula, with a different constant and natural logarithms, is the entro
 
 ### p-values and hypothesis testing
 
-Statistical testing starts from a **null hypothesis** ($H_0$), the assumption that there is no real effect and that any observed difference is due to chance. A **p-value** is the probability of seeing a result at least as extreme as the one actually observed, *if the null hypothesis were true*. By convention, $p < 0.05$ is often treated as "statistically significant", but this threshold is a convention, not a law of nature. What the threshold guarantees is the following. If the null hypothesis is true and the assumptions of the test hold, a test with a significance threshold of 0.05 rejects the null hypothesis with a probability of 5%.
+Statistical testing starts from a **null hypothesis** ($H_0$), the hypothesis the test is actually built around. Often that is "no real effect, and any observed difference is chance", but it need not be: a null can specify a particular effect size, or a particular distribution, and the test then asks about departures from *that*. A **p-value** is the probability of seeing a result at least as extreme as the one actually observed, *if the null hypothesis were true*. By convention, $p < 0.05$ is often treated as "statistically significant", but this threshold is a convention, not a law of nature. What the threshold guarantees is the following. If the null hypothesis is true and the assumptions of the test hold, a test with a significance threshold of 0.05 rejects the null hypothesis with a probability of 5%.
 
 It follows that a p-value is a conditional probability, $P(\text{data this extreme} \mid H_0)$, and *not* $P(H_0 \mid \text{data})$. Confusing the two is the direction error from the conditional-probability section. A small p-value tells you that the data would be surprising if there were truly no effect. It does not, by itself, tell you the probability that there is no effect.
 
@@ -680,7 +680,7 @@ It follows that a p-value is a conditional probability, $P(\text{data this extre
 
 ### The multiple testing problem
 
-A p-value threshold of 0.05 means that, if the null hypothesis is true and the test's assumptions hold, there is a 5% chance of a false positive *for that one test*. That is a reasonable risk to accept once. The situation is very different when the same test runs on every gene in a genome. If we simulate 2000 genes, none of which is actually differentially expressed, and test each one at $p<0.05$, we get roughly $2000 \times 0.05 = 100$ "significant" genes purely by chance. The result is a wall of false positives, not a list of real findings.
+A p-value threshold of 0.05 means that, if the null hypothesis is true and the test's assumptions hold, there is at most a 5% chance of a false positive *for that one test* (exactly 5% for a continuous test statistic; less for a discrete one, where the achievable levels come in steps). That is a reasonable risk to accept once. The situation is very different when the same test runs on every gene in a genome. If we simulate 2000 genes, none of which is actually differentially expressed, and test each one at $p<0.05$, we get roughly $2000 \times 0.05 = 100$ "significant" genes purely by chance. The result is a wall of false positives, not a list of real findings.
 
 The solution is a **multiple testing correction**. Bonferroni's correction is the simplest: it divides the significance threshold by the number of tests. For genomics, where thousands of tests are routine, it is often needlessly conservative. The standard alternative is to control the **false discovery rate (FDR)**. Instead of the chance of *any* false positive, the FDR is the *expected proportion* of false positives among everything called significant. The Benjamini-Hochberg procedure is the common way to control it. It does so under specified assumptions (independent or positively correlated tests), and it stays informative even with tens of thousands of tests.
 

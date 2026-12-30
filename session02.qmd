@@ -14,7 +14,7 @@
 :::
 
 ::: callout-important
-**Set up first.** This course runs its notebooks on Google Colab. The lab is done in VS Code, with the notebook running on a Colab machine through Google's Colab extension; the course notebook can also be opened in Colab in the browser. If you have not done so yet, follow [Setup](setup.qmd): install VS Code, git and the Colab extension, clone the course notebooks, and check that you can run a notebook on a Colab machine.
+**Set up first.** This course runs its notebooks in VS Code on your own computer. A lab is one file: you download it, open it in VS Code and run it there. If you have not done so yet, follow Parts 1 and 2 of [Setup](setup.qmd): install VS Code and its extensions, download a lab notebook, and check that its first cells run.
 :::
 
 ::: {.callout-tip icon="false"}
@@ -48,7 +48,7 @@ By the end of this session you should be able to:
 
 ## Notebooks: what they are and why we use them
 
-Every notebook in this book runs on Google Colab: the labs from VS Code, the course notebooks also in the browser, as described in [Setup](setup.qmd). Before we use them, it is worth knowing what a notebook is and where its pitfalls lie.
+Every notebook in this book runs in VS Code on your own computer, as described in [Setup](setup.qmd); only the labs that need a GPU switch the kernel to Colab. Before we use them, it is worth knowing what a notebook is and where its pitfalls lie.
 
 A **notebook** (a `.ipynb` file, the Jupyter format) mixes three things in one document. It holds **text** (explanations, like this page), **code cells**, and the **output** of each cell (numbers, tables, plots, error messages), shown directly underneath it. You run one cell at a time, in whatever order you choose.
 
@@ -99,7 +99,7 @@ Python objects for biological data, what they represent and what they are useful
 
 Choosing the right object therefore matters. On a list, `lengths * 2` silently does something you did not mean, whereas on an array it does the maths you expect and multiplies every number by 2.
 
-**Looking ahead: tensors and autograd.** A PyTorch **tensor** is the array of deep learning, and its extra trick is **automatic differentiation**. PyTorch records every operation on a tensor, and `.backward()` replays them in reverse, applying Session 1's chain rule at each step. As a result, Session 1's gradient practice problem, done by hand there, takes only a few lines of PyTorch code:
+**Looking ahead: tensors and autograd.** A PyTorch **tensor** is the array of deep learning, and its extra trick is **automatic differentiation**. PyTorch records the operations it needs for differentiation -- when gradient tracking is on and at least one tensor involved was created with `requires_grad=True` -- and `.backward()` replays them in reverse, applying Session 1's chain rule at each step. As a result, Session 1's gradient practice problem, done by hand there, takes only a few lines of PyTorch code:
 
 ``` python
 import torch
@@ -114,7 +114,7 @@ From Session 7 onwards you therefore never write a derivative by hand again. You
 
 ## Exploring a biological dataset {#sec-s02-explore}
 
-With the objects in place, we can turn to real data. The first dataset comes from a mouse-liver RNA-seq experiment (Becares et al., 2019). All the mice were fed a high-fat/high-cholesterol diet, and the livers of mice carrying a mutant form of the transcription factor LXRα (S196A, which cannot be phosphorylated at that site) are compared with those of wild-type mice, three per group. The data have already been analysed with DESeq2, so here we explore the resulting table. It contains one row per gene, with the gene's mean expression (`baseMean`), log2 fold change, p-value and adjusted p-value.
+With the objects in place, we can turn to real data. The first dataset comes from a mouse-liver RNA-seq experiment (Becares et al., 2019). All the mice were fed a high-fat/high-cholesterol diet, and the livers of mice carrying a mutant form of the transcription factor LXRα (S196A, which cannot be phosphorylated at that site) are compared with those of wild-type mice, three per group. The data have already been analysed with DESeq2, so here we explore the resulting table. It contains one row per gene, with the gene's mean **normalised count** across the samples (`baseMean`, which is neither a raw count nor TPM), the log2 fold change for mutant relative to wild type, the standard error of that estimate (`lfcSE`), and a p-value with its multiple-testing adjustment.
 
 ``` python
 url = "https://raw.githubusercontent.com/JoachimGoedhart/VolcaNoseR/master/Becares-diffgenes_HFHC.csv"
@@ -125,7 +125,7 @@ df.head()           # the first five rows
 df.describe()       # count, mean, spread and range of every numeric column
 ```
 
-**Summaries tell you how the data were made.** `describe()` shows that the largest p-value in the file is 0.12, and the largest adjusted p-value 0.50. Under the null hypothesis raw p-values are spread evenly between 0 and 1, so a genome-wide table would reach close to 1, and this file almost certainly does not contain all genes. It is most likely a pre-filtered list of the 3,001 genes with $p < 0.12$, and any conclusion about "all genes" drawn from it would be wrong. Always look at the summaries before you look at a result.
+**Summaries tell you how the data were made.** `describe()` shows that the largest p-value in the file is 0.12, and the largest adjusted p-value 0.50. Under the null hypothesis raw p-values are spread evenly between 0 and 1, so a genome-wide table would reach close to 1, and this file almost certainly does not contain all genes. What we can say is that it is a selection. We cannot read the selection rule off the maximum: 0.12 is the largest p-value that *survived*, which is not the same as the threshold applied, and the rows could as easily have been chosen by rank, by adjusted p-value or by expression level. Either way, any conclusion about "all genes" drawn from this file would be wrong. Always look at the summaries before you look at a result.
 
 **Selecting and filtering** use conditions on columns:
 
@@ -454,7 +454,7 @@ conda install -c conda-forge pandas  # add a package to the active environment
 conda deactivate                     # go back to where you were
 ```
 
-**The environment file is the part that matters for reproducibility.** An environment built by typing `conda install` twenty times over a term exists only on your laptop, and is gone with it. An environment described by a file can be rebuilt by anyone, on any machine, including by you a year later. The file is YAML, the same format as the metadata at the top of this book's pages, and it lists the channels to fetch from and the packages to install:
+**The environment file is the part that matters for reproducibility.** An environment built by typing `conda install` twenty times over a term exists only on your laptop, and is gone with it. An environment described by a file can be rebuilt by anyone, on any machine, including by you a year later. "Rebuilt" is not quite "identical": unless every version is pinned, the solver may pick newer packages later on, and a few builds differ between operating systems. It is the difference between a record and a guess, which is the part that matters. The file is YAML, the same format as the metadata at the top of this book's pages, and it lists the channels to fetch from and the packages to install:
 
 ``` yaml
 name: kb8029
@@ -500,7 +500,7 @@ scp kb8029-server:~/data/genes.csv .   # ... and a file back to the current fold
 VS Code's Remote-SSH uses the same connection. Never share or copy your private key.
 :::
 
-One tool outside Python is part of everyday work. **git** keeps the history of a folder (a *repository*) as a series of snapshots (*commits*). You can therefore see what changed, go back to a version that worked, and share work through GitHub. In this course you run git on your own laptop, in VS Code's terminal: clone the course repository there, open its notebooks in VS Code, and run them on a Colab machine. Keep in mind that the files you commit are the ones on your laptop, while anything a notebook writes while it runs ends up on the Colab machine (see [Setup](setup.qmd)).
+One tool outside Python is part of everyday work. **git** keeps the history of a folder (a *repository*) as a series of snapshots (*commits*). You can therefore see what changed, go back to a version that worked, and share work through GitHub. In this course you run git on your own laptop, in VS Code's terminal, to keep your own work under version control. If you would rather have every course notebook in one go than download them one at a time, you can clone the course repository as well (Part 4 of [Setup](setup.qmd)). Keep in mind that when a lab runs on a Colab machine for a GPU session, the files you commit are the ones on your laptop, while anything that notebook writes ends up on the Colab machine.
 
 ``` bash
 git clone https://github.com/ElofssonLab/kb8029-book.git   # a copy of the course notebooks

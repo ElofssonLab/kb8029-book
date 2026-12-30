@@ -2,10 +2,10 @@
 **Sources for this page:** the project brief and grading rubric are
 adapted from `slides/Secondary_structure_prediction_project_2025.pdf`
 (Arne's own assignment text, reused directly since it's this course's
-own material, not an external source); the dataset structure below was
-verified by downloading and inspecting the real training data linked
-below (1,200 real entries, three file formats, checked directly — not
-assumed from a folder name).
+own material, not an external source); the data contract below was
+measured on 30 December 2026 by downloading `dataset.zip` and reading all
+1,200 entries, including the row sums, the label alphabet and the two
+entries whose files disagree.
 :::
 
 # Capstone Project: Secondary Structure Prediction {.unnumbered}
@@ -39,32 +39,156 @@ you is itself a natural thing to report on.
 
 ### Training data
 
-A real, verified dataset of 1,200 protein domains, provided as three
-parallel folders sharing the same base filename per entry:
+A dataset of 1,200 protein domains, provided as three parallel folders
+that share the same base filename per entry. The base names are
+ASTRAL/SCOP domain identifiers (`d1a12a_`, `d2ciwa1`), not PDB codes.
 
 ```
 dataset/
-├── fasta/   # 1,200 files — plain amino-acid sequence, FASTA format
-├── dssp/    # 1,200 files — per-residue H/E/C label string (DSSP-derived)
-└── pssm/    # 1,200 files — CSV, one row per residue, one column per
-             # amino acid (order: A,R,N,D,C,Q,E,G,H,I,L,K,M,F,P,S,T,W,Y,V),
-             # values are the position-specific scoring matrix's
-             # weighted observed percentages
+├── fasta/   # 1,200 files — <id>.fasta, amino-acid sequence
+├── dssp/    # 1,200 files — <id>.dssp, an H/E/C string, also in FASTA format
+└── pssm/    # 1,200 files — <id>.csv, a header row, then one row per residue
 ```
 
-Example entry (`d1g2ra_`): a 96-residue domain, its FASTA sequence, a
-DSSP label string of matching length (`CCCCCC...HHHHHHHHHH...`), and a
-96-row × 20-column PSSM CSV — all three files verified to correspond to
-the same protein.
+Example entry (`d1g2ra_`): a 94-residue domain, a 94-character H/E/C
+string, and a CSV with a header row and 94 data rows.
+
+#### The data contract
+
+Check these before you train on anything. They are quick, and two of the
+1,200 entries break the last one.
+
+- `pssm/<id>.csv` opens with a **header row**, the same in all 1,200
+  files: `A,R,N,D,C,Q,E,G,H,I,L,K,M,F,P,S,T,W,Y,V`. Read it rather than
+  assuming an order, and remember it is not alphabetical.
+- The values are **integer percentages** of the weighted observed residue
+  frequencies at each position, so divide by 100 for frequencies. Despite
+  the folder's name, this is a **frequency profile, not the log-odds
+  PSSM** of Session 5. Both summarise the same alignment, but the
+  log-odds matrix you built there is a different object, and this is not it.
+- Rows do **not** reliably sum to 100. The percentages are rounded, and
+  over all 198,142 rows the sums run from 50 to 105, with only 59% landing
+  exactly on 100. Do not assume otherwise, and do not call a row a
+  probability distribution without saying what you did to make it one.
+- `dssp/<id>.dssp` holds a string over exactly `H`, `E` and `C`. There is
+  no gap, mask or unknown character: the eight-state-to-three-state
+  reduction has already been applied, so which DSSP states were merged
+  cannot be recovered from these files.
+- Sequences use the 20 standard residues plus **X**, at three positions in
+  the whole set. Decide what your encoding does with X, and say so.
+- For every entry, sequence length = label length = number of PSSM data
+  rows. **Two entries break this**: `d2ciwa1` has 299 residues and 298
+  PSSM rows, and `d3u81a_` has 219 and 218. Test the invariant yourself,
+  and report whether you excluded them or handled them another way.
+
+The three classes are not balanced: of the 198,142 residues, 42.4% are C,
+35.5% H and 22.1% E. A classifier that answers C everywhere therefore
+scores 42.4%, which is the floor any result has to clear. Domains run from
+31 to 759 residues, so they are not all the same length.
 
 **[Download the dataset](https://drive.google.com/drive/folders/1gnxfXXYysCk4L4FYztzeejPVXJaMnxQw?usp=sharing)**
 (Google Drive — `dataset.zip`, ~3 MB, 1,200 entries × 3 formats).
 
+**Provenance.** The set was assembled for this course in March 2025. Which
+structure release the domains were drawn from, which database and search
+method produced the profiles, how the domains were selected, and the exact
+DSSP-to-three-state convention used are **not recorded in the files**, and
+this page does not guess at them. If your report turns on one of these,
+ask rather than assume: an unsupported claim about where data came from
+costs more marks than saying you do not know.
+
+### How to split the data
+
+**Split by domain, never by residue or by window.** This is the single
+easiest way to ruin the project. If you cut 198,142 residues into train
+and test at random, nearly every test residue has neighbours from the
+same chain in training, and overlapping windows share most of their
+input. You would then be measuring how well the model recognises
+proteins it has already seen, which is exactly Session 8's trap, in its
+most extreme form. Draw the split over the 1,200 identifiers, then take
+all residues of a domain with it.
+
+**You do not need to run a clustering pipeline.** The 1,200 domains are
+already non-redundant. Clustering them with MMseqs2 at 30% identity and
+80% coverage gives 1,200 clusters, one per domain; relaxing it to 20%
+identity and 30% coverage still gives 1,197. So a random split *of
+domains* does not put close homologues on both sides, and a homology
+partitioning step would change almost nothing here. (Checked 30 December
+2026 with MMseqs2 18; the same `easy-cluster` command as Session 8.)
+
+That is a statement about detectable sequence similarity in this set, not
+a guarantee of independence. Remote relatives below the threshold may
+remain, and whatever searched the databases to build the profiles saw far
+more sequence than you do. Say what you checked, not that the split is
+clean.
+
+What still applies, all of it from Session 8:
+
+- Fit anything data-dependent -- scaling, feature choices, class weights
+  -- on the training domains alone.
+- Choose the architecture, stopping point and hyperparameters on the
+  **validation** set.
+- Use the **test** set once, on the model you had already chosen.
+- Record the seed and the three identifier lists, and report the number of
+  domains, the number of residues and the class balance in each split.
+  These are what make your numbers reproducible.
+
+### Shapes, padding and masking
+
+Proteins have different lengths, which the fixed-size images of Sessions
+9 and 10 did not prepare you for. The interface is the part worth
+stating; the model is yours to design.
+
+| Quantity | Example shape |
+|---|---|
+| One encoded domain | `[L, 20]` |
+| Padded minibatch for a 1D CNN | `[B, 20, Lmax]` |
+| Target classes, as integer indices for H/E/C | `[B, Lmax]` |
+| Three-class logits | `[B, 3, Lmax]` |
+| Valid-residue mask | `[B, Lmax]` |
+
+Padded positions are not observations. If you batch, give the padded
+targets an ignore index (PyTorch's cross-entropy uses `-100` by default)
+so they contribute no loss, **and leave them out of every metric as
+well** -- padding counted as correct is a surprisingly popular way to
+report 90% accuracy. If you use attention, mask the padding there too.
+
+Handling one protein at a time, or building fixed windows around each
+residue, is perfectly acceptable instead, as long as the split and the
+evaluation are right.
+
+### Baselines and what to report
+
+A number means nothing without something to compare it against.
+
+- **The majority-class baseline.** Answering C everywhere scores 42.4% on
+  this data. Any model has to beat that, and quoting it shows you know
+  what the floor is. A linear per-residue or per-window model, which is
+  Session 7's material, is a more informative second baseline.
+- **Define Q3 explicitly.** Q3 here is correctly classified residues
+  divided by all evaluated residues, pooled over the test set. That is
+  not the same as averaging per-protein accuracies, which weights a
+  31-residue domain like a 759-residue one. Say which you report.
+- **One number hides the failure modes.** Give a three-class confusion
+  matrix and per-class recall, or multiclass MCC. E is the minority class
+  at 22.1% and is usually where a predictor quietly fails.
+- **Write an error-analysis paragraph.** Which class is hardest, whether
+  length or composition affects the result, and what the split does and
+  does not let you claim.
+
 ## Deliverables
 
-1. **A public Colab notebook** containing the code that produces your
-   results — reproducibility (does it actually rerun and reproduce your
-   numbers, with a fixed random seed) is graded explicitly.
+1. **Your notebook, submitted through Canvas**, containing the code that
+   produces your
+   results — reproducibility is graded explicitly: does it rerun from a
+   clean start and produce the results you reported? Set and record a
+   random seed, and record the environment it ran in. A seed does not
+   make runs identical across different hardware, library versions or
+   nondeterministic operations, so what is marked is whether someone else
+   can rerun your notebook and reach the same conclusions, not whether
+   the last decimal matches. Write it wherever suits you -- locally in VS
+   Code, as in the rest of the course, or on Colab if you want a GPU --
+   but hand in the `.ipynb` through Canvas rather than publishing it.
 2. **A short written report as a single PDF**, structured as a research
    paper: introduction, materials/methods, results, conclusion/discussion,
    supplementary material if needed. **Maximum 1000 words** (including
@@ -73,7 +197,7 @@ the same protein.
      the same evaluation toolkit Session 8 introduced), with training and
      validation loss curves.
    - At least one **ablation study** — how performance changes when you
-     vary something about the model (regularization, dropout, which
+     vary something about the model (regularisation, dropout, which
      input features you use, number of layers, ...).
 3. **An oral presentation of your code to a teaching assistant** (~15
    minutes: 10 minutes walking through your model architecture and
@@ -83,7 +207,7 @@ the same protein.
    in.
 
 This is not an exam — look up papers, discuss with peers, revisit
-earlier labs and notes. Just don't plagiarize; reports are checked with
+earlier labs and notes. Just don't plagiarise; reports are checked with
 plagiarism software.
 
 ## Grading
@@ -94,7 +218,7 @@ plagiarism software.
 |---|---|---|
 | Format and coherence | 10% | Clear intro/methods/results/discussion structure; stays within 1000 words |
 | Answered all required elements | 30% | Every point above is addressed, with figures *and* accompanying written explanation |
-| Critical thinking / discussion | 30% | Reasoning about your results, whatever they turned out to be — a honest, well-argued negative result can score well here |
+| Critical thinking / discussion | 30% | Reasoning about your results, whatever they turned out to be — an honest, well-argued negative result can score well here |
 | Figures | 15% | Legible, referenced in the main text (no stand-alone figures), captions written as complete, self-contained sentences |
 | Overall impression | 15% | Understanding of the assignment and effort put in; answering beyond the minimum can help here |
 

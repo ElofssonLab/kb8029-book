@@ -85,7 +85,9 @@ The split is homology-aware (Session 8). The proteins fall into 3,205 MMseqs2 cl
 | MCC | 0.539 | 0.620 | 0.631 | **0.820** |
 | AUPR | 0.681 | 0.770 | 0.767 | **0.920** |
 
-Per-residue signal-peptide labelling on the test set.
+Per-residue signal-peptide labelling on the test set. MCC and AUPR are defined in
+Session 8; both suit a rare label better than accuracy does, and the AUPR baseline is
+the fraction of residues that are in a signal peptide, not 0.5.
 :::
 
 ![Residue-level comparison of the four models on the homology-aware test set: summary metrics (left) and precision-recall curves (right).](figs/session11-model-comparison.png){#fig-session11-model-comparison width="100%"}
